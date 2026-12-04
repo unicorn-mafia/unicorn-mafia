@@ -1,4 +1,12 @@
 import React from "react";
+import { pageMetadata } from "../_lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Birthday Photo Booth",
+  description: "Photo booth for the Unicorn Mafia birthday party.",
+  path: "/birthday",
+  noindex: true,
+});
 
 const BIRTHDAY_APP_URL =
   process.env.NEXT_PUBLIC_BIRTHDAY_APP_URL ||

@@ -1,4 +1,49 @@
 import Image from "next/image";
+import { SITE_URL, jsonLd, pageMetadata } from "../_lib/seo";
+
+const DESCRIPTION =
+  "Big Tony is Unicorn Mafia's AI bouncer on WhatsApp. Message Big Tony to apply to join the London developer community. Josh Warwick built it on Wassist.";
+
+export const metadata = pageMetadata({
+  title: "Big Tony, the WhatsApp Bouncer",
+  description: DESCRIPTION,
+  path: "/bt",
+  keywords: [
+    "Big Tony",
+    "Unicorn Mafia bouncer",
+    "join Unicorn Mafia",
+    "WhatsApp AI agent",
+    "Wassist",
+  ],
+});
+
+const bigTonyLd = jsonLd({
+  "@type": "WebPage",
+  url: `${SITE_URL}/bt`,
+  name: "Big Tony, the WhatsApp Bouncer",
+  description: DESCRIPTION,
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+  about: {
+    "@type": "SoftwareApplication",
+    name: "Big Tony",
+    description:
+      "An AI agent on WhatsApp that screens people applying to join Unicorn Mafia.",
+    applicationCategory: "CommunicationApplication",
+    operatingSystem: "WhatsApp",
+    url: `${SITE_URL}/bt`,
+    creator: {
+      "@type": "Person",
+      name: "Josh Warwick",
+      sameAs: "https://www.linkedin.com/in/joshwarwick/",
+    },
+    isBasedOn: {
+      "@type": "SoftwareApplication",
+      name: "Wassist",
+      url: "https://wassist.app/",
+    },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  },
+});
 
 type FeatureCardData = {
   title: string;
@@ -86,6 +131,7 @@ function CheckItem({ text }: { text: string }) {
 export default function BigTony() {
   return (
     <div className="min-h-screen bg-white flex items-center justify-center px-6 my-4">
+      <script type="application/ld+json" dangerouslySetInnerHTML={bigTonyLd} />
       <div className="max-w-md w-full">
         <div className="border border-black p-8 md:p-12 text-center space-y-8">
           <div className="space-y-4">

@@ -7,6 +7,14 @@ import GallopingHorseFrame from "./_components/horse/galloping-horse-frame";
 import PreloaderWrapper from "./_components/preloader/preloader-wrapper";
 import TerminalEasterEgg from "./_components/terminal/terminal-easter-egg";
 import { Analytics } from "@vercel/analytics/next";
+import {
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_IMAGE,
+  SAME_AS,
+  X_HANDLE,
+  jsonLd,
+} from "./_lib/seo";
 
 const ppNeueBit = localFont({
   src: "../../public/fonts/PPNeueBit-Bold.otf",
@@ -60,50 +68,47 @@ const ppNeueMontrealMono = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://unicrnmafia.com"),
-  title: "Unicorn Mafia. London's elite developer community.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Unicorn Mafia | London's Developer Community",
+    template: "%s | Unicorn Mafia",
+  },
   description:
-    "Where the best developers build together. Join London's most selective community of engineers and founders.",
+    "Unicorn Mafia is a community of 1,000+ developers and founders in London. Our members have 500+ hackathon wins and have built 30+ companies.",
+  applicationName: SITE_NAME,
   keywords: [
     "developer community London",
-    "tech community",
-    "software engineers",
+    "London hackathons",
+    "London tech community",
+    "AI builders London",
     "startup founders",
-    "London tech",
-    "engineering community",
-    "unicorn startups",
+    "software engineers",
   ],
-  authors: [{ name: "Unicorn Mafia" }],
-  creator: "Unicorn Mafia",
-  publisher: "Unicorn Mafia",
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
   openGraph: {
-    title: "Unicorn Mafia. London's elite developer community.",
+    title: "Unicorn Mafia | London's Developer Community",
     description:
-      "Where the best developers build together. Join London's most selective community of engineers and founders.",
-    url: "https://unicrnmafia.com",
-    siteName: "Unicorn Mafia",
-    images: [
-      {
-        url: "/social-preview.png",
-        width: 1200,
-        height: 630,
-        alt: "Unicorn Mafia",
-      },
-    ],
+      "A community of 1,000+ developers and founders in London. Our members have 500+ hackathon wins and have built 30+ companies.",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    images: [SOCIAL_IMAGE],
     locale: "en_GB",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Unicorn Mafia",
-    description: "Where the best developers build together.",
-    creator: "@unicornmafia",
-    images: ["/social-preview.png"],
+    title: "Unicorn Mafia | London's Developer Community",
+    description:
+      "A community of 1,000+ developers and founders in London. Our members have 500+ hackathon wins and have built 30+ companies.",
+    site: X_HANDLE,
+    images: [SOCIAL_IMAGE.url],
   },
   robots: {
     index: true,
@@ -117,9 +122,33 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://unicrnmafia.com",
+    canonical: SITE_URL,
   },
 };
+
+const organizationLd = jsonLd({
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/um-logo.svg`,
+      description:
+        "A community of 1,000+ developers and founders in London that runs hackathons, demo nights and events.",
+      areaServed: { "@type": "City", name: "London" },
+      sameAs: SAME_AS,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      inLanguage: "en-GB",
+    },
+  ],
+});
 
 export default function RootLayout({
   children,
@@ -132,6 +161,10 @@ export default function RootLayout({
       className={`${ppNeueBit.variable} ${ppNeueMontrealMono.variable} ${pressStart2P.variable}`}
     >
       <body className="antialiased bg-gray-300 min-h-screen">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={organizationLd}
+        />
         <TerminalEasterEgg />
         <PreloaderWrapper>
           {/* Animated horse background */}

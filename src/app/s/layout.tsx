@@ -1,46 +1,17 @@
 import { ReactNode } from "react";
-import type { Metadata } from "next";
+import { pageMetadata } from "../_lib/seo";
 
-export const metadata: Metadata = {
-  title: "Sponsors | Unicorn Mafia",
+export const metadata = pageMetadata({
+  title: "Sponsors & Partners",
   description:
-    "Companies and partners that support the Unicorn Mafia community. Partner with one of London's most active AI and tech communities reaching 500+ builders, founders, and engineers.",
+    "These companies sponsor Unicorn Mafia's hackathons and events in London. Sponsor us to put your brand in front of 1,000+ developers and founders.",
+  path: "/s",
   keywords: [
-    "tech community sponsors",
+    "tech community sponsorship",
+    "sponsor a hackathon London",
     "developer community partners",
-    "London tech sponsors",
-    "startup community sponsors",
-    "tech partnership opportunities",
   ],
-  openGraph: {
-    title: "Sponsors | Unicorn Mafia",
-    description:
-      "Companies and partners that support the Unicorn Mafia community. Partner with London's elite developer community.",
-    url: "https://unicrnmafia.com/s",
-    siteName: "Unicorn Mafia",
-    locale: "en_GB",
-    type: "website",
-    images: [
-      {
-        url: "/social-preview.png",
-        width: 1200,
-        height: 630,
-        alt: "Unicorn Mafia Sponsors",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Sponsors | Unicorn Mafia",
-    description:
-      "Companies and partners that support the Unicorn Mafia community.",
-    creator: "@unicornmafia",
-    images: ["/social-preview.png"],
-  },
-  alternates: {
-    canonical: "https://unicrnmafia.com/s",
-  },
-};
+});
 
 export default function Layout({ children }: { children: ReactNode }) {
   return <div>{children}</div>;
