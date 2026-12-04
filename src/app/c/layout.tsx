@@ -1,47 +1,18 @@
 import { ReactNode } from "react";
-import type { Metadata } from "next";
+import { pageMetadata } from "../_lib/seo";
 
-export const metadata: Metadata = {
-  title: "Member Companies | Unicorn Mafia",
+export const metadata = pageMetadata({
+  title: "Companies Built by Our Members",
   description:
-    "Companies founded, co-founded, or where Unicorn Mafia members hold key positions. Explore the ventures built by London's elite developer community.",
+    "Unicorn Mafia members have founded 30+ companies or hold key roles in them. See what each company builds and which members work there.",
+  path: "/c",
   keywords: [
-    "startup companies London",
-    "tech startups",
-    "developer companies",
-    "AI startups",
-    "London tech companies",
+    "London startups",
+    "AI startups London",
+    "companies founded by developers",
     "Unicorn Mafia companies",
   ],
-  openGraph: {
-    title: "Member Companies | Unicorn Mafia",
-    description:
-      "Companies founded, co-founded, or where Unicorn Mafia members hold key positions.",
-    url: "https://unicrnmafia.com/c",
-    siteName: "Unicorn Mafia",
-    locale: "en_GB",
-    type: "website",
-    images: [
-      {
-        url: "/social-preview.png",
-        width: 1200,
-        height: 630,
-        alt: "Unicorn Mafia Member Companies",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Member Companies | Unicorn Mafia",
-    description:
-      "Companies founded, co-founded, or where Unicorn Mafia members hold key positions.",
-    creator: "@unicornmafia",
-    images: ["/social-preview.png"],
-  },
-  alternates: {
-    canonical: "https://unicrnmafia.com/c",
-  },
-};
+});
 
 export default function Layout({ children }: { children: ReactNode }) {
   return <div>{children}</div>;

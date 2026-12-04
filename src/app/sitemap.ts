@@ -1,34 +1,32 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "./_lib/seo";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://unicrnmafia.com";
+const ROUTES: {
+  path: string;
+  changeFrequency: "daily" | "weekly" | "monthly";
+  priority: number;
+}[] = [
+  { path: "", changeFrequency: "weekly", priority: 1 },
+  { path: "/e", changeFrequency: "daily", priority: 0.8 },
+  { path: "/h", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/c", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/d", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/d/1", changeFrequency: "monthly", priority: 0.5 },
+  { path: "/t", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/n", changeFrequency: "weekly", priority: 0.6 },
+  { path: "/l", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/s", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/sponsors", changeFrequency: "monthly", priority: 0.5 },
+  { path: "/bt", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/brand", changeFrequency: "monthly", priority: 0.4 },
+  { path: "/linkedin", changeFrequency: "monthly", priority: 0.3 },
+  { path: "/spritegen", changeFrequency: "monthly", priority: 0.3 },
+];
 
-  // Static pages
-  const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: "2025-08-24T12:40:22.841Z",
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/c`,
-      lastModified: "2025-08-24T12:40:22.841Z",
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/h`,
-      lastModified: "2025-08-24T12:40:22.841Z",
-      changeFrequency: "weekly",
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/cal`,
-      lastModified: new Date().toISOString(),
-      changeFrequency: "daily",
-      priority: 0.6,
-    },
-  ];
-  return staticPages;
+export default function sitemap(): MetadataRoute.Sitemap {
+  return ROUTES.map(({ path, changeFrequency, priority }) => ({
+    url: `${SITE_URL}${path}`,
+    changeFrequency,
+    priority,
+  }));
 }
