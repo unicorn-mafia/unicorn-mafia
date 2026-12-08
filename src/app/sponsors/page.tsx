@@ -1,74 +1,14 @@
 import Image from "next/image";
 import { pageMetadata } from "../_lib/seo";
+import { SPONSORS } from "../_data/sponsors";
 
 export const metadata = pageMetadata({
-  title: "Sponsors: Wassist, Halkin, Pydantic and More",
+  title: "Current and Past Sponsors: Anthropic, ElevenLabs and More",
   description:
-    "Wassist, Halkin, Pydantic, ElevenLabs, Render and Cognition AI are among the companies that sponsor Unicorn Mafia, the London developer community.",
+    "Anthropic, ElevenLabs, OpenAI, Cognition AI, Pydantic and Render are among the current and past sponsors of Unicorn Mafia's hackathons and events in London.",
   path: "/sponsors",
   keywords: ["Unicorn Mafia sponsors", "hackathon sponsors London"],
 });
-
-interface Sponsor {
-  name: string;
-  logo: string;
-  href: string;
-  label?: string;
-  labelColor?: string;
-  logoSize?: string; // tailwind max-w class override
-}
-
-const sponsors: Sponsor[] = [
-  // ── Labelled — top row ────────────────────────────────────────────────────
-  {
-    name: "Wassist",
-    logo: "/sponsors/wassist.svg",
-    href: "https://wassist.app",
-    label: "Big Tony",
-    labelColor: "#EE1701",
-  },
-  {
-    name: "Halkin",
-    logo: "/companies/halkin.svg",
-    href: "https://www.halkin.com",
-    label: "stable sponsor",
-    labelColor: "#3198F1",
-  },
-  {
-    name: "Mubit",
-    logo: "/sponsors/mubit2.png",
-    href: "https://mubit.co.uk",
-  },
-  // ── Unlabelled ────────────────────────────────────────────────────────────
-  {
-    name: "Pydantic",
-    logo: "/sponsors/pydantic2.png",
-    href: "https://pydantic.dev",
-    logoSize: "max-w-full max-h-[240px]",
-  },
-  {
-    name: "ElevenLabs",
-    logo: "/elevenlabs-logo.svg",
-    href: "https://elevenlabs.io",
-  },
-  {
-    name: "Render",
-    logo: "/sponsors/render.png",
-    href: "https://render.com",
-    logoSize: "max-w-full max-h-[140px]",
-  },
-  {
-    name: "Expedite",
-    logo: "/sponsors/expedite.png",
-    href: "https://expedite.com",
-    logoSize: "max-w-full max-h-[140px]",
-  },
-  {
-    name: "Cognition AI",
-    logo: "/sponsors/cognition.png",
-    href: "https://cognition.ai",
-  },
-];
 
 export default function SponsorsPage() {
   return (
@@ -77,10 +17,11 @@ export default function SponsorsPage() {
       <section className="py-10 px-6 md:px-12 lg:px-20 border-b border-neutral-200">
         <div className="max-w-5xl mx-auto">
           <h1 className="font-title text-4xl sm:text-5xl tracking-tight text-neutral-900 mb-3">
-            sponsors
+            current and past sponsors
           </h1>
           <p className="font-mono text-sm text-neutral-500 max-w-xl leading-relaxed">
-            The companies that back our mission.{" "}
+            The companies that have backed our hackathons, demo nights and
+            events.{" "}
             <a
               href="mailto:hello@unicornmafia.dev"
               className="text-neutral-900 underline underline-offset-2"
@@ -96,7 +37,7 @@ export default function SponsorsPage() {
       <section className="py-16 px-6 md:px-12 lg:px-20">
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-px bg-neutral-200">
-            {sponsors.map((s) => (
+            {SPONSORS.map((s) => (
               <a
                 key={s.name}
                 href={s.href}
@@ -116,13 +57,19 @@ export default function SponsorsPage() {
                     {s.label}
                   </span>
                 )}
-                <Image
-                  src={s.logo}
-                  alt={s.name}
-                  width={200}
-                  height={80}
-                  className={`w-full h-auto object-contain opacity-75 group-hover:opacity-100 transition-opacity duration-200 ${s.logoSize ?? "max-w-[150px] max-h-[64px]"}`}
-                />
+                {s.logo ? (
+                  <Image
+                    src={s.logo}
+                    alt={s.name}
+                    width={200}
+                    height={80}
+                    className={`w-full h-auto object-contain opacity-75 group-hover:opacity-100 transition-opacity duration-200 ${s.logoSize ?? "max-w-[150px] max-h-[64px]"}`}
+                  />
+                ) : (
+                  <span className="font-title text-xl sm:text-2xl tracking-tight text-center text-neutral-900 opacity-75 group-hover:opacity-100 transition-opacity duration-200">
+                    {s.name}
+                  </span>
+                )}
               </a>
             ))}
           </div>
