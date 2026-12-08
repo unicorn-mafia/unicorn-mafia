@@ -21,13 +21,6 @@ interface Sponsor {
 const sponsors: Sponsor[] = [
   // ── Labelled — top row ────────────────────────────────────────────────────
   {
-    name: "60x",
-    logo: "/sponsors/60x.svg",
-    href: "https://60x.ai",
-    label: "headline sponsor",
-    labelColor: "#B307EB",
-  },
-  {
     name: "Wassist",
     logo: "/sponsors/wassist.svg",
     href: "https://wassist.app",
