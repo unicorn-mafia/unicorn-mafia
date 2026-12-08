@@ -50,7 +50,11 @@ export const SPONSORS: Sponsor[] = [
     href: "https://render.com",
     logoSize: "max-w-full max-h-[140px]",
   },
-  { name: "JetBrains", href: "https://www.jetbrains.com" },
+  {
+    name: "JetBrains",
+    logo: "/sponsors/jetbrains.svg",
+    href: "https://www.jetbrains.com",
+  },
   { name: "VEED", logo: "/companies/veed.svg", href: "https://www.veed.io" },
   {
     name: "incident.io",
@@ -63,14 +67,27 @@ export const SPONSORS: Sponsor[] = [
     href: "https://www.recurse.ml",
   },
   { name: "LocalGlobe", href: "https://localglobe.vc" },
-  { name: "Entrepreneurs First", href: "https://www.joinef.com" },
-  { name: "Axiometa", href: "https://www.axiometa.io" },
+  {
+    name: "Entrepreneurs First",
+    logo: "/sponsors/entrepreneurs-first.svg",
+    href: "https://www.joinef.com",
+    logoSize: "max-w-full max-h-[64px]",
+  },
+  {
+    name: "Axiometa",
+    logo: "/sponsors/axiometa.svg",
+    href: "https://www.axiometa.io",
+  },
   {
     name: "Coral Protocol",
     logo: "/hackathons-events/stickers/coral.png",
     href: "https://www.coralos.ai",
   },
-  { name: "Fyxer AI", href: "https://www.fyxer.com" },
+  {
+    name: "Fyxer AI",
+    logo: "/sponsors/fyxer.webp",
+    href: "https://www.fyxer.com",
+  },
   {
     name: "Expedite",
     logo: "/sponsors/expedite.png",
@@ -83,8 +100,21 @@ export const SPONSORS: Sponsor[] = [
     href: "https://www.livetheresidency.com",
   },
   { name: "Mubit", logo: "/sponsors/mubit2.png", href: "https://mubit.co.uk" },
-  { name: "Encode Club", href: "https://www.encodeclub.com" },
-  { name: "BuilderBase", href: "https://builderbase.com" },
-  { name: "Aptura", href: "https://aptura.ai" },
-  { name: "Zo Computer", href: "https://zo.computer" },
+  {
+    name: "Encode Club",
+    logo: "/sponsors/encode-club.png",
+    href: "https://www.encodeclub.com",
+    logoSize: "max-w-full max-h-[80px]",
+  },
+  {
+    name: "BuilderBase",
+    logo: "/sponsors/builderbase.svg",
+    href: "https://builderbase.com",
+  },
+  { name: "Aptura", logo: "/sponsors/aptura.svg", href: "https://aptura.ai" },
+  {
+    name: "Zo Computer",
+    logo: "/sponsors/zo.svg",
+    href: "https://zo.computer",
+  },
 ];
