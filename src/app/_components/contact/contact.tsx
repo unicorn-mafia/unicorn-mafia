@@ -2,9 +2,19 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import posthog from "posthog-js";
 import styles from "./contact.module.css";
 import ContactForm from "@/components/contact-form";
+
+// Pages the navbar leaves out. Linking them here lets crawlers reach them.
+const FOOTER_PAGES = [
+  { label: "Companies", href: "/c" },
+  { label: "Big Tony", href: "/bt" },
+  { label: "London Map", href: "/l" },
+  { label: "LinkedIn Badge", href: "/linkedin" },
+  { label: "Brand", href: "/brand" },
+];
 
 export default function Contact() {
   return (
@@ -96,9 +106,11 @@ export default function Contact() {
           className="w-auto max-w-[min(4.5rem,15vw)] h-auto object-contain object-right object-top opacity-30 [image-rendering:pixelated]"
         />
         <div className="flex flex-row flex-wrap justify-center text-white font-title font-medium text-md gap-4 mt-4">
-          <a href="/brand" className="hover:underline">
-            Brand
-          </a>
+          {FOOTER_PAGES.map((page) => (
+            <Link key={page.href} href={page.href} className="hover:underline">
+              {page.label}
+            </Link>
+          ))}
           <a
             href="https://www.halkin.com/"
             target="_blank"

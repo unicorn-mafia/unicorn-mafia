@@ -2,9 +2,9 @@ import Image from "next/image";
 import { pageMetadata } from "../_lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Sponsors: 60x, Wassist, Halkin and More",
+  title: "Sponsors: Wassist, Halkin, Pydantic and More",
   description:
-    "60x, Wassist, Halkin, Pydantic, ElevenLabs, Render and Cognition AI are among the companies that sponsor Unicorn Mafia, the London developer community.",
+    "Wassist, Halkin, Pydantic, ElevenLabs, Render and Cognition AI are among the companies that sponsor Unicorn Mafia, the London developer community.",
   path: "/sponsors",
   keywords: ["Unicorn Mafia sponsors", "hackathon sponsors London"],
 });
