@@ -9,10 +9,7 @@ import ContactForm from "@/components/contact-form";
 
 // Pages the navbar leaves out. Linking them here lets crawlers reach them.
 const FOOTER_PAGES = [
-  { label: "Companies", href: "/c" },
   { label: "Big Tony", href: "/bt" },
-  { label: "London Map", href: "/l" },
-  { label: "LinkedIn Badge", href: "/linkedin" },
   { label: "Brand", href: "/brand" },
 ];
 
@@ -111,14 +108,6 @@ export default function Contact() {
               {page.label}
             </Link>
           ))}
-          <a
-            href="https://www.halkin.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:underline"
-          >
-            Office
-          </a>
           <div>UM ©2026</div>
         </div>
       </div>
