@@ -3,8 +3,8 @@ export interface Sponsor {
   href: string;
   // Sponsors without a logo file render their name as a wordmark.
   logo?: string;
-  label?: string;
-  labelColor?: string;
+  // One object so a badge can never have text without a colour.
+  label?: { text: string; color: string };
   logoSize?: string;
 }
 
@@ -14,15 +14,13 @@ export const SPONSORS: Sponsor[] = [
     name: "Wassist",
     logo: "/sponsors/wassist.svg",
     href: "https://wassist.app",
-    label: "Big Tony",
-    labelColor: "#EE1701",
+    label: { text: "Big Tony", color: "#EE1701" },
   },
   {
     name: "Halkin",
     logo: "/companies/halkin.svg",
     href: "https://www.halkin.com",
-    label: "stable sponsor",
-    labelColor: "#3198F1",
+    label: { text: "stable sponsor", color: "#3198F1" },
   },
   {
     name: "Anthropic",

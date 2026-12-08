@@ -49,12 +49,12 @@ export default function SponsorsPage() {
                   <span
                     className="absolute top-3 left-3 font-title text-[11px] tracking-widest uppercase leading-none px-2.5 py-1.5"
                     style={{
-                      color: s.labelColor,
-                      background: `${s.labelColor}18`,
-                      border: `1px solid ${s.labelColor}50`,
+                      color: s.label.color,
+                      background: `${s.label.color}18`,
+                      border: `1px solid ${s.label.color}50`,
                     }}
                   >
-                    {s.label}
+                    {s.label.text}
                   </span>
                 )}
                 {s.logo ? (
