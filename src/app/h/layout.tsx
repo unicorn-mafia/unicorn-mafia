@@ -1,47 +1,18 @@
 import { ReactNode } from "react";
-import type { Metadata } from "next";
+import { pageMetadata } from "../_lib/seo";
 
-export const metadata: Metadata = {
-  title: "Hackathon Wins | Unicorn Mafia",
+export const metadata = pageMetadata({
+  title: "Hackathon Wins by Our Members",
   description:
-    "Awarded projects and wins by Unicorn Mafia members across hackathons. Discover the innovative projects built by London's elite developer community.",
+    "Unicorn Mafia members have 500+ hackathon wins. Browse them by category; each win links to the winner's post on LinkedIn.",
+  path: "/h",
   keywords: [
     "hackathon wins",
-    "tech hackathons",
-    "developer hackathons London",
-    "startup hackathons",
+    "London hackathons",
     "AI hackathons",
-    "Unicorn Mafia hackathons",
+    "hackathon projects",
   ],
-  openGraph: {
-    title: "Hackathon Wins | Unicorn Mafia",
-    description:
-      "Awarded projects and wins by Unicorn Mafia members across hackathons.",
-    url: "https://unicrnmafia.com/h",
-    siteName: "Unicorn Mafia",
-    locale: "en_GB",
-    type: "website",
-    images: [
-      {
-        url: "/social-preview.png",
-        width: 1200,
-        height: 630,
-        alt: "Unicorn Mafia Hackathon Wins",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Hackathon Wins | Unicorn Mafia",
-    description:
-      "Awarded projects and wins by Unicorn Mafia members across hackathons.",
-    creator: "@unicornmafia",
-    images: ["/social-preview.png"],
-  },
-  alternates: {
-    canonical: "https://unicrnmafia.com/h",
-  },
-};
+});
 
 export default function Layout({ children }: { children: ReactNode }) {
   return <div>{children}</div>;

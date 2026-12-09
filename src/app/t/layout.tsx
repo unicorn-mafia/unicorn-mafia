@@ -1,39 +1,13 @@
 import { ReactNode } from "react";
-import type { Metadata } from "next";
+import { pageMetadata } from "../_lib/seo";
 
-export const metadata: Metadata = {
-  title: "Team | Unicorn Mafia",
-  description: "Unicorn Mafia team.",
-  openGraph: {
-    title: "Team | Unicorn Mafia",
-    description: "Unicorn Mafia team.",
-    url: "https://unicrnmafia.com/t",
-    locale: "en_GB",
-    type: "website",
-    images: [
-      {
-        url: "https://unicrnmafia.com/social-preview.png",
-        width: 841,
-        height: 686,
-        alt: "Unicorn Mafia Open Graph",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Team | Unicorn Mafia",
-    description: "Unicorn Mafia team.",
-    images: [
-      {
-        url: "https://unicrnmafia.com/social-preview.png",
-        width: 841,
-        height: 686,
-        alt: "Unicorn Mafia",
-      },
-    ],
-  },
-  applicationName: "Unicorn Mafia",
-};
+export const metadata = pageMetadata({
+  title: "Meet the Team",
+  description:
+    "Meet the people who run Unicorn Mafia, the London developer community. Each person has a trading card with their role and links.",
+  path: "/t",
+  keywords: ["Unicorn Mafia team", "Unicorn Mafia founders"],
+});
 
 export default function Layout({ children }: { children: ReactNode }) {
   return <div>{children}</div>;
