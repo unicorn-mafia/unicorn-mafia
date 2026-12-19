@@ -3,6 +3,10 @@ import type { EuropeanEvent } from "../_types/european-events";
 // Dates checked against each `source` page on this day. Update both together.
 export const LAST_CHECKED = "2026-12-19";
 
+// The year this list covers. Calendar feed UIDs use it, so an edition keeps
+// its UID even if its dates move into the next year.
+export const EDITION_YEAR = 2027;
+
 export const EUROPEAN_EVENTS: EuropeanEvent[] = [
   {
     slug: "dld-munich",

@@ -39,12 +39,23 @@ export function EventsExplorer({ events }: { events: EuropeanEvent[] }) {
 
   // A tab left open overnight would otherwise keep showing events that ended.
   useEffect(() => {
-    const refresh = () => setToday(new Date().toISOString().slice(0, 10));
+    let timer: ReturnType<typeof setTimeout>;
+    const refresh = () => {
+      const now = new Date();
+      setToday(now.toISOString().slice(0, 10));
+      clearTimeout(timer);
+      const nextUtcMidnight = Date.UTC(
+        now.getUTCFullYear(),
+        now.getUTCMonth(),
+        now.getUTCDate() + 1,
+      );
+      timer = setTimeout(refresh, nextUtcMidnight - now.getTime() + 1000);
+    };
     refresh();
-    const timer = setInterval(refresh, 60_000);
+    // Timers are throttled in background tabs, so also refresh on return.
     window.addEventListener("focus", refresh);
     return () => {
-      clearInterval(timer);
+      clearTimeout(timer);
       window.removeEventListener("focus", refresh);
     };
   }, []);

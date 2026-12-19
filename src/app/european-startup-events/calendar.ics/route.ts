@@ -1,4 +1,4 @@
-import { EUROPEAN_EVENTS } from "../../_data/european-events";
+import { EDITION_YEAR, EUROPEAN_EVENTS } from "../../_data/european-events";
 import { EVENTS_PATH, countryName, nextDay } from "../../_lib/european-events";
 import { SITE_URL } from "../../_lib/seo";
 
@@ -43,9 +43,9 @@ export function GET() {
     if (e.status !== "confirmed") continue;
     lines.push(
       "BEGIN:VEVENT",
-      // Keyed on the edition year, not the start date, so a corrected date
-      // updates the subscriber's existing entry instead of adding a second one.
-      `UID:${e.slug}-${e.start.slice(0, 4)}@unicornmafia.ai`,
+      // Keyed on the edition, not the dates, so a corrected date updates the
+      // subscriber's existing entry instead of adding a second one.
+      `UID:${e.slug}-${EDITION_YEAR}@unicornmafia.ai`,
       `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${e.start.replaceAll("-", "")}`,
       `DTEND;VALUE=DATE:${nextDay(e.end).replaceAll("-", "")}`,
