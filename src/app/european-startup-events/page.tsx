@@ -37,6 +37,8 @@ const eventsLd = jsonLd({
   ),
 });
 
+const FEED_URL = `${SITE_URL}${EVENTS_PATH}/calendar.ics`;
+
 const lastChecked = new Date(`${LAST_CHECKED}T00:00:00Z`).toLocaleDateString(
   "en-GB",
   { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" },
@@ -68,12 +70,38 @@ export default function EuropeanStartupEvents() {
             </p>
           </div>
           <div className="flex flex-col items-start md:items-end gap-1 text-[10px] font-body tracking-wide uppercase shrink-0">
-            <a
-              href={`${EVENTS_PATH}/calendar.ics`}
-              className="border border-neutral-900 px-3 py-1.5 text-neutral-900 hover:bg-neutral-900 hover:text-white transition-colors"
-            >
-              subscribe (.ics)
-            </a>
+            <details className="group md:text-right">
+              <summary className="list-none cursor-pointer border border-neutral-900 px-3 py-1.5 text-neutral-900 hover:bg-neutral-900 hover:text-white transition-colors">
+                subscribe in your calendar
+              </summary>
+              <div className="mt-2 border border-neutral-300 p-3 normal-case tracking-normal text-[11px] text-neutral-600 text-left max-w-xs leading-relaxed space-y-2">
+                <p>
+                  <a
+                    href={`webcal://${FEED_URL.replace(/^https:\/\//, "")}`}
+                    className="underline text-neutral-900"
+                  >
+                    Apple Calendar or Outlook
+                  </a>
+                  : opens a subscription that stays up to date.
+                </p>
+                <p>
+                  Google Calendar: Other calendars → + → From URL, then paste:
+                </p>
+                <code className="block break-all bg-neutral-50 border border-neutral-200 px-2 py-1 select-all">
+                  {FEED_URL}
+                </code>
+                <p>
+                  <a
+                    href={`${EVENTS_PATH}/calendar.ics`}
+                    download
+                    className="underline"
+                  >
+                    Download .ics
+                  </a>{" "}
+                  for a one-off import that will not update.
+                </p>
+              </div>
+            </details>
             <span className="text-neutral-400">
               confirmed dates only · checked {lastChecked}
             </span>

@@ -46,6 +46,10 @@ export function YearTimeline({
   today: string | null;
 }) {
   const days = dayOfYear(`${year + 1}-01-01`, year);
+  // Bars are placed by day, so each month column must be as wide as its days.
+  const monthColumns = MONTHS.map(
+    (_, i) => `${new Date(Date.UTC(year, i + 1, 0)).getUTCDate()}fr`,
+  ).join(" ");
   const inYear = events.filter(
     (e) =>
       Number(lastDay(e).slice(0, 4)) >= year &&
@@ -70,7 +74,10 @@ export function YearTimeline({
       <div className="min-w-[560px]">
         <div className="grid grid-cols-[150px_1fr] md:grid-cols-[220px_1fr] text-[10px] font-body text-neutral-400 uppercase tracking-wider">
           <div />
-          <div className="grid grid-cols-12 border-b border-neutral-300">
+          <div
+            className="grid border-b border-neutral-300"
+            style={{ gridTemplateColumns: monthColumns }}
+          >
             {MONTHS.map((m, i) => (
               <div key={i} className="pl-1 pb-1 border-l border-neutral-200">
                 <span className="md:hidden">{m}</span>
@@ -107,7 +114,10 @@ export function YearTimeline({
                 <span className="truncate pr-3 py-1 text-[11px] font-body text-neutral-700 group-hover:text-neutral-900">
                   {countryFlag(e.country)} {e.name}
                 </span>
-                <span className="relative h-5 grid grid-cols-12">
+                <span
+                  className="relative h-5 grid"
+                  style={{ gridTemplateColumns: monthColumns }}
+                >
                   {MONTHS.map((_, i) => (
                     <span key={i} className="border-l border-neutral-100" />
                   ))}

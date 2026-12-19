@@ -43,7 +43,9 @@ export function GET() {
     if (e.status !== "confirmed") continue;
     lines.push(
       "BEGIN:VEVENT",
-      `UID:${e.slug}-${e.start}@unicornmafia.ai`,
+      // Keyed on the edition year, not the start date, so a corrected date
+      // updates the subscriber's existing entry instead of adding a second one.
+      `UID:${e.slug}-${e.start.slice(0, 4)}@unicornmafia.ai`,
       `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${e.start.replaceAll("-", "")}`,
       `DTEND;VALUE=DATE:${nextDay(e.end).replaceAll("-", "")}`,

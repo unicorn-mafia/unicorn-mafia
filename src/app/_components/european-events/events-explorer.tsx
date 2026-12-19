@@ -37,8 +37,16 @@ export function EventsExplorer({ events }: { events: EuropeanEvent[] }) {
   // Unknown until mount, so the server render lists every event for crawlers.
   const [today, setToday] = useState<string | null>(null);
 
+  // A tab left open overnight would otherwise keep showing events that ended.
   useEffect(() => {
-    setToday(new Date().toISOString().slice(0, 10));
+    const refresh = () => setToday(new Date().toISOString().slice(0, 10));
+    refresh();
+    const timer = setInterval(refresh, 60_000);
+    window.addEventListener("focus", refresh);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", refresh);
+    };
   }, []);
 
   const sorted = useMemo(
