@@ -1,0 +1,226 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import posthog from "posthog-js";
+import type { EuropeanEvent, EventTopic } from "../../_types/european-events";
+import { EVENT_TOPICS } from "../../_types/european-events";
+import {
+  countryFlag,
+  countryName,
+  eventMonth,
+  lastDay,
+  monthLabel,
+  sortKey,
+} from "../../_lib/european-events";
+import { YearTimeline } from "./year-timeline";
+import { EventRow } from "./event-row";
+
+const TOPIC_LABELS: Record<EventTopic, string> = {
+  general: "General",
+  ai: "AI",
+  developers: "Developers",
+  investors: "Investors",
+  fintech: "Fintech",
+  deeptech: "Deep tech",
+  climate: "Climate",
+  crypto: "Crypto",
+  hackathon: "Hackathons",
+  mobile: "Mobile",
+  marketing: "Marketing",
+};
+
+export function EventsExplorer({ events }: { events: EuropeanEvent[] }) {
+  const [query, setQuery] = useState("");
+  const [topics, setTopics] = useState<EventTopic[]>([]);
+  const [country, setCountry] = useState("all");
+  const [showPast, setShowPast] = useState(false);
+  // Unknown until mount, so the server render lists every event for crawlers.
+  const [today, setToday] = useState<string | null>(null);
+
+  useEffect(() => {
+    setToday(new Date().toISOString().slice(0, 10));
+  }, []);
+
+  const sorted = useMemo(
+    () => [...events].sort((a, b) => sortKey(a).localeCompare(sortKey(b))),
+    [events],
+  );
+
+  // Timeline covers the year most events fall in; the list still shows every event.
+  const year = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const e of events) {
+      const y = sortKey(e).slice(0, 4);
+      counts.set(y, (counts.get(y) ?? 0) + 1);
+    }
+    return Number([...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0]);
+  }, [events]);
+
+  const usedTopics = useMemo(
+    () => EVENT_TOPICS.filter((t) => events.some((e) => e.topics.includes(t))),
+    [events],
+  );
+
+  const countries = useMemo(
+    () =>
+      [...new Set(events.map((e) => e.country))].sort((a, b) =>
+        countryName(a).localeCompare(countryName(b)),
+      ),
+    [events],
+  );
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return sorted.filter((e) => {
+      if (!showPast && today && lastDay(e) < today) return false;
+      if (country !== "all" && e.country !== country) return false;
+      if (topics.length && !topics.some((t) => e.topics.includes(t)))
+        return false;
+      if (
+        q &&
+        ![e.name, e.city, countryName(e.country), e.description]
+          .join(" ")
+          .toLowerCase()
+          .includes(q)
+      )
+        return false;
+      return true;
+    });
+  }, [sorted, query, topics, country, showPast, today]);
+
+  const byMonth = useMemo(() => {
+    const groups = new Map<string, EuropeanEvent[]>();
+    for (const e of filtered) {
+      const m = eventMonth(e);
+      if (!groups.has(m)) groups.set(m, []);
+      groups.get(m)!.push(e);
+    }
+    return [...groups.entries()];
+  }, [filtered]);
+
+  const pastCount = today ? sorted.filter((e) => lastDay(e) < today).length : 0;
+
+  const toggleTopic = (t: EventTopic) => {
+    posthog.capture("european_events_topic_toggled", { topic: t });
+    setTopics((cur) =>
+      cur.includes(t) ? cur.filter((x) => x !== t) : [...cur, t],
+    );
+  };
+
+  const filtersActive = query || topics.length || country !== "all";
+
+  return (
+    <>
+      <section className="px-6 md:px-12 lg:px-20 py-4 border-b border-neutral-300">
+        <div className="max-w-6xl mx-auto flex flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="search events or cities"
+              aria-label="Search events"
+              className="border border-neutral-300 px-3 py-1.5 text-xs font-body w-full sm:w-64 focus:outline-none focus:border-neutral-900"
+            />
+            <select
+              value={country}
+              onChange={(e) => setCountry(e.target.value)}
+              aria-label="Filter by country"
+              className="border border-neutral-300 px-2 py-1.5 text-xs font-body bg-white focus:outline-none focus:border-neutral-900"
+            >
+              <option value="all">All countries</option>
+              {countries.map((c) => (
+                <option key={c} value={c}>
+                  {countryFlag(c)} {countryName(c)}
+                </option>
+              ))}
+            </select>
+            {pastCount > 0 && (
+              <label className="flex items-center gap-1.5 text-[10px] font-body tracking-wide text-neutral-600 uppercase cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={showPast}
+                  onChange={(e) => setShowPast(e.target.checked)}
+                  className="accent-neutral-900"
+                />
+                show past ({pastCount})
+              </label>
+            )}
+            {filtersActive ? (
+              <button
+                onClick={() => {
+                  setQuery("");
+                  setTopics([]);
+                  setCountry("all");
+                }}
+                className="text-[10px] font-body tracking-wide uppercase text-neutral-500 underline hover:text-neutral-900"
+              >
+                clear
+              </button>
+            ) : null}
+          </div>
+          <div
+            className="flex flex-wrap gap-1.5"
+            role="group"
+            aria-label="Topics"
+          >
+            {usedTopics.map((t) => {
+              const on = topics.includes(t);
+              return (
+                <button
+                  key={t}
+                  onClick={() => toggleTopic(t)}
+                  aria-pressed={on}
+                  className={`px-2.5 py-1 text-[10px] font-body tracking-wide uppercase border transition-colors ${
+                    on
+                      ? "bg-neutral-900 text-white border-neutral-900"
+                      : "border-neutral-300 text-neutral-600 hover:border-neutral-600"
+                  }`}
+                >
+                  {TOPIC_LABELS[t]}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 md:px-12 lg:px-20 py-6 border-b border-neutral-300">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-xs font-body tracking-widest uppercase text-neutral-500 mb-3">
+            {year} at a glance
+          </h2>
+          <YearTimeline events={filtered} year={year} today={today} />
+        </div>
+      </section>
+
+      <section className="px-6 md:px-12 lg:px-20 py-6">
+        <div className="max-w-6xl mx-auto">
+          {byMonth.length === 0 ? (
+            <p className="text-sm font-body text-neutral-500 py-12 text-center">
+              No events match these filters.
+            </p>
+          ) : (
+            byMonth.map(([month, list]) => (
+              <div key={month} className="mb-8">
+                <h2 className="text-xs font-body tracking-widest uppercase text-neutral-900 border-b border-neutral-900 pb-1 mb-1 flex justify-between">
+                  <span>{monthLabel(month)}</span>
+                  <span className="text-neutral-400">{list.length}</span>
+                </h2>
+                <ul>
+                  {list.map((e) => (
+                    <EventRow
+                      key={e.slug}
+                      event={e}
+                      topicLabels={TOPIC_LABELS}
+                    />
+                  ))}
+                </ul>
+              </div>
+            ))
+          )}
+        </div>
+      </section>
+    </>
+  );
+}

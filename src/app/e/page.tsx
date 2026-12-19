@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { loadEvents } from "../_lib/calendar-data";
 import type { CalendarEvent } from "../_types/calendar";
 import { EventListItem } from "../_components/calendar/event-list-item";
@@ -271,6 +272,12 @@ export default function EventsPage() {
                     CLEAR DATE
                   </button>
                 )}
+                <Link
+                  href="/european-startup-events"
+                  className="ml-3 text-neutral-400 hover:text-neutral-900 underline"
+                >
+                  BIG EUROPEAN EVENTS →
+                </Link>
               </p>
             </div>
 
