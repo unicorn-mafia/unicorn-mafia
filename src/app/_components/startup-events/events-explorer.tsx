@@ -249,7 +249,7 @@ export function EventsExplorer({ events }: { events: StartupEvent[] }) {
 
       <section className="px-6 md:px-12 lg:px-20 py-6 border-b border-neutral-300">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-xs font-body tracking-widest uppercase text-neutral-500 mb-3 flex justify-between">
+          <h2 className="text-xs font-body tracking-widest uppercase text-neutral-500 mb-3 flex flex-wrap justify-between gap-x-4 gap-y-1">
             <span>where</span>
             <span className="normal-case tracking-normal text-neutral-400">
               filled pin: dates confirmed · hollow pin: TBC
