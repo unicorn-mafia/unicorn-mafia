@@ -8,6 +8,11 @@ const ROUTES: {
 }[] = [
   { path: "", changeFrequency: "weekly", priority: 1 },
   { path: "/e", changeFrequency: "daily", priority: 0.8 },
+  {
+    path: "/startup-events",
+    changeFrequency: "weekly",
+    priority: 0.8,
+  },
   { path: "/h", changeFrequency: "weekly", priority: 0.8 },
   { path: "/c", changeFrequency: "monthly", priority: 0.7 },
   { path: "/d", changeFrequency: "monthly", priority: 0.7 },
