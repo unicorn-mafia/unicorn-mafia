@@ -1,5 +1,5 @@
-import { EDITION_YEAR, EUROPEAN_EVENTS } from "../../_data/european-events";
-import { EVENTS_PATH, countryName, nextDay } from "../../_lib/european-events";
+import { EDITION_YEAR, STARTUP_EVENTS } from "../../_data/startup-events";
+import { EVENTS_PATH, countryName, nextDay } from "../../_lib/startup-events";
 import { SITE_URL } from "../../_lib/seo";
 
 export const dynamic = "force-static";
@@ -32,14 +32,14 @@ export function GET() {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Unicorn Mafia//European Startup Events//EN",
+    "PRODID:-//Unicorn Mafia//Startup Events//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
-    "X-WR-CALNAME:European startup events (Unicorn Mafia)",
-    `X-WR-CALDESC:${escape(`Big European startup and tech events. ${SITE_URL}${EVENTS_PATH}`)}`,
+    "X-WR-CALNAME:Startup events (Unicorn Mafia)",
+    `X-WR-CALDESC:${escape(`Big startup and tech events in Europe and the US. ${SITE_URL}${EVENTS_PATH}`)}`,
   ];
 
-  for (const e of EUROPEAN_EVENTS) {
+  for (const e of STARTUP_EVENTS) {
     if (e.status !== "confirmed") continue;
     lines.push(
       "BEGIN:VEVENT",
@@ -62,7 +62,7 @@ export function GET() {
   return new Response(lines.map(fold).join("\r\n") + "\r\n", {
     headers: {
       "Content-Type": "text/calendar; charset=utf-8",
-      "Content-Disposition": 'inline; filename="european-startup-events.ics"',
+      "Content-Disposition": 'inline; filename="startup-events.ics"',
     },
   });
 }

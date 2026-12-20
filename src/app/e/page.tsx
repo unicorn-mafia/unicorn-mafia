@@ -273,10 +273,10 @@ export default function EventsPage() {
                   </button>
                 )}
                 <Link
-                  href="/european-startup-events"
+                  href="/startup-events"
                   className="ml-3 text-neutral-400 hover:text-neutral-900 underline"
                 >
-                  BIG EUROPEAN EVENTS →
+                  BIG EU & US EVENTS →
                 </Link>
               </p>
             </div>

@@ -1,10 +1,10 @@
-import type { EuropeanEvent, EventTopic } from "../../_types/european-events";
+import type { StartupEvent, EventTopic } from "../../_types/startup-events";
 import {
   countryFlag,
   countryName,
   formatDates,
   googleCalendarUrl,
-} from "../../_lib/european-events";
+} from "../../_lib/startup-events";
 
 function formatAttendees(n: number): string {
   return n >= 1000
@@ -16,7 +16,7 @@ export function EventRow({
   event: e,
   topicLabels,
 }: {
-  event: EuropeanEvent;
+  event: StartupEvent;
   topicLabels: Record<EventTopic, string>;
 }) {
   const gcal = googleCalendarUrl(e);

@@ -6,7 +6,7 @@
 
 - [Home](https://www.unicornmafia.ai/): what Unicorn Mafia is and how to join
 - [Events](https://www.unicornmafia.ai/e): London tech events, including the ones Unicorn Mafia hosts
-- [European startup events](https://www.unicornmafia.ai/european-startup-events): dates for the big European startup and tech conferences
+- [Startup events](https://www.unicornmafia.ai/startup-events): dates for the big startup and tech conferences in Europe and the US
 - [Hackathon wins](https://www.unicornmafia.ai/h): 500+ hackathon wins by members
 - [Companies](https://www.unicornmafia.ai/c): 30+ companies that members founded or hold key roles in
 - [Demo nights](https://www.unicornmafia.ai/d): demo nights where members show what they have built

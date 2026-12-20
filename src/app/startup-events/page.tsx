@@ -1,15 +1,15 @@
 import Link from "next/link";
-import { EUROPEAN_EVENTS, LAST_CHECKED } from "../_data/european-events";
-import { EventsExplorer } from "../_components/european-events/events-explorer";
-import { EVENTS_PATH, countryName } from "../_lib/european-events";
+import { STARTUP_EVENTS, LAST_CHECKED } from "../_data/startup-events";
+import { EventsExplorer } from "../_components/startup-events/events-explorer";
+import { EVENTS_PATH, countryName } from "../_lib/startup-events";
 import { SITE_URL, jsonLd } from "../_lib/seo";
 
 // Google requires a start date on Event markup, so estimated events stay out.
 const eventsLd = jsonLd({
   "@type": "ItemList",
-  name: "European startup events",
+  name: "Startup events in Europe and the US",
   url: `${SITE_URL}${EVENTS_PATH}`,
-  itemListElement: EUROPEAN_EVENTS.filter((e) => e.status === "confirmed").map(
+  itemListElement: STARTUP_EVENTS.filter((e) => e.status === "confirmed").map(
     (e, i) => ({
       "@type": "ListItem",
       position: i + 1,
@@ -44,10 +44,10 @@ const lastChecked = new Date(`${LAST_CHECKED}T00:00:00Z`).toLocaleDateString(
   { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" },
 );
 
-export default function EuropeanStartupEvents() {
-  const confirmed = EUROPEAN_EVENTS.filter((e) => e.status === "confirmed");
-  const cities = new Set(EUROPEAN_EVENTS.map((e) => e.city));
-  const countries = new Set(EUROPEAN_EVENTS.map((e) => e.country));
+export default function StartupEvents() {
+  const confirmed = STARTUP_EVENTS.filter((e) => e.status === "confirmed");
+  const cities = new Set(STARTUP_EVENTS.map((e) => e.city));
+  const countries = new Set(STARTUP_EVENTS.map((e) => e.country));
 
   return (
     <div className="bg-white min-h-screen">
@@ -56,13 +56,14 @@ export default function EuropeanStartupEvents() {
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div>
             <h1 className="text-2xl font-medium font-body text-neutral-900 tracking-wide">
-              European startup events
+              Startup events: Europe and the US
             </h1>
             <p className="text-xs font-body text-neutral-600 mt-2 max-w-2xl leading-relaxed">
-              The big startup and tech conferences across Europe, on one
-              calendar. {EUROPEAN_EVENTS.length} events in {cities.size} cities
-              and {countries.size} countries; {confirmed.length} have confirmed
-              dates. For smaller London meetups and hackathons, see{" "}
+              The big startup and tech conferences across Europe and North
+              America, on one calendar. {STARTUP_EVENTS.length} events in{" "}
+              {cities.size} cities and {countries.size} countries;{" "}
+              {confirmed.length} have confirmed dates. For smaller London
+              meetups and hackathons, see{" "}
               <Link href="/e" className="underline hover:text-neutral-900">
                 our London events calendar
               </Link>
@@ -109,7 +110,7 @@ export default function EuropeanStartupEvents() {
         </div>
       </section>
 
-      <EventsExplorer events={EUROPEAN_EVENTS} />
+      <EventsExplorer events={STARTUP_EVENTS} />
 
       <section className="px-6 md:px-12 lg:px-20 py-6 border-t border-neutral-300 bg-neutral-50">
         <div className="max-w-6xl mx-auto text-xs font-body text-neutral-600 leading-relaxed max-w-2xl">

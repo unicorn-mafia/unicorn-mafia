@@ -1,5 +1,5 @@
-import type { EuropeanEvent } from "../../_types/european-events";
-import { countryFlag, formatDates, lastDay } from "../../_lib/european-events";
+import type { StartupEvent } from "../../_types/startup-events";
+import { countryFlag, formatDates, lastDay } from "../../_lib/startup-events";
 
 const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 const MONTHS_LONG = [
@@ -26,7 +26,7 @@ function dayOfYear(iso: string, year: number): number {
   return Math.round((d - Date.UTC(year, 0, 1)) / 86_400_000);
 }
 
-function span(e: EuropeanEvent, year: number, days: number) {
+function span(e: StartupEvent, year: number, days: number) {
   const start = e.status === "confirmed" ? e.start : `${e.month}-01`;
   const startDay = Math.max(0, dayOfYear(start, year));
   const endDay = Math.min(days - 1, dayOfYear(lastDay(e), year));
@@ -41,7 +41,7 @@ export function YearTimeline({
   year,
   today,
 }: {
-  events: EuropeanEvent[];
+  events: StartupEvent[];
   year: number;
   today: string | null;
 }) {

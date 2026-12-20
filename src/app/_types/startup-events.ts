@@ -45,4 +45,4 @@ export type EstimatedEvent = EventBase & {
   lastEdition?: { start: string; end: string };
 };
 
-export type EuropeanEvent = ConfirmedEvent | EstimatedEvent;
+export type StartupEvent = ConfirmedEvent | EstimatedEvent;

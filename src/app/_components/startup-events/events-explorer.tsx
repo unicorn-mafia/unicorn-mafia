@@ -1,19 +1,32 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import posthog from "posthog-js";
-import type { EuropeanEvent, EventTopic } from "../../_types/european-events";
-import { EVENT_TOPICS } from "../../_types/european-events";
+import type { StartupEvent, EventTopic } from "../../_types/startup-events";
+import { EVENT_TOPICS } from "../../_types/startup-events";
 import {
   countryFlag,
   countryName,
   eventMonth,
   lastDay,
   monthLabel,
+  regionOf,
+  REGION_LABELS,
+  REGIONS,
   sortKey,
-} from "../../_lib/european-events";
+  type Region,
+} from "../../_lib/startup-events";
 import { YearTimeline } from "./year-timeline";
 import { EventRow } from "./event-row";
+
+// Leaflet reads window on import, so the map renders on the client only.
+const EventsMap = dynamic(() => import("./events-map"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-[320px] md:h-[400px] bg-neutral-100 border border-neutral-300" />
+  ),
+});
 
 const TOPIC_LABELS: Record<EventTopic, string> = {
   general: "General",
@@ -29,10 +42,11 @@ const TOPIC_LABELS: Record<EventTopic, string> = {
   marketing: "Marketing",
 };
 
-export function EventsExplorer({ events }: { events: EuropeanEvent[] }) {
+export function EventsExplorer({ events }: { events: StartupEvent[] }) {
   const [query, setQuery] = useState("");
   const [topics, setTopics] = useState<EventTopic[]>([]);
   const [country, setCountry] = useState("all");
+  const [region, setRegion] = useState<Region | "all">("all");
   const [showPast, setShowPast] = useState(false);
   // Unknown until mount, so the server render lists every event for crawlers.
   const [today, setToday] = useState<string | null>(null);
@@ -82,16 +96,17 @@ export function EventsExplorer({ events }: { events: EuropeanEvent[] }) {
 
   const countries = useMemo(
     () =>
-      [...new Set(events.map((e) => e.country))].sort((a, b) =>
-        countryName(a).localeCompare(countryName(b)),
-      ),
-    [events],
+      [...new Set(events.map((e) => e.country))]
+        .filter((c) => region === "all" || regionOf(c) === region)
+        .sort((a, b) => countryName(a).localeCompare(countryName(b))),
+    [events, region],
   );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return sorted.filter((e) => {
       if (!showPast && today && lastDay(e) < today) return false;
+      if (region !== "all" && regionOf(e.country) !== region) return false;
       if (country !== "all" && e.country !== country) return false;
       if (topics.length && !topics.some((t) => e.topics.includes(t)))
         return false;
@@ -105,10 +120,10 @@ export function EventsExplorer({ events }: { events: EuropeanEvent[] }) {
         return false;
       return true;
     });
-  }, [sorted, query, topics, country, showPast, today]);
+  }, [sorted, query, topics, region, country, showPast, today]);
 
   const byMonth = useMemo(() => {
-    const groups = new Map<string, EuropeanEvent[]>();
+    const groups = new Map<string, StartupEvent[]>();
     for (const e of filtered) {
       const m = eventMonth(e);
       if (!groups.has(m)) groups.set(m, []);
@@ -120,19 +135,46 @@ export function EventsExplorer({ events }: { events: EuropeanEvent[] }) {
   const pastCount = today ? sorted.filter((e) => lastDay(e) < today).length : 0;
 
   const toggleTopic = (t: EventTopic) => {
-    posthog.capture("european_events_topic_toggled", { topic: t });
+    posthog.capture("startup_events_topic_toggled", { topic: t });
     setTopics((cur) =>
       cur.includes(t) ? cur.filter((x) => x !== t) : [...cur, t],
     );
   };
 
-  const filtersActive = query || topics.length || country !== "all";
+  const filtersActive =
+    query || topics.length || country !== "all" || region !== "all";
+
+  const chooseRegion = (r: Region | "all") => {
+    posthog.capture("startup_events_region_selected", { region: r });
+    setRegion(r);
+    setCountry("all");
+  };
 
   return (
     <>
       <section className="px-6 md:px-12 lg:px-20 py-4 border-b border-neutral-300">
         <div className="max-w-6xl mx-auto flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-2">
+            <div
+              className="flex border border-neutral-900"
+              role="group"
+              aria-label="Region"
+            >
+              {(["all", ...REGIONS] as const).map((r) => (
+                <button
+                  key={r}
+                  onClick={() => chooseRegion(r)}
+                  aria-pressed={region === r}
+                  className={`px-3 py-1.5 text-[10px] font-body tracking-wide uppercase transition-colors ${
+                    region === r
+                      ? "bg-neutral-900 text-white"
+                      : "text-neutral-700 hover:bg-neutral-100"
+                  }`}
+                >
+                  {r === "all" ? "Everywhere" : REGION_LABELS[r]}
+                </button>
+              ))}
+            </div>
             <input
               type="search"
               value={query}
@@ -171,6 +213,7 @@ export function EventsExplorer({ events }: { events: EuropeanEvent[] }) {
                   setQuery("");
                   setTopics([]);
                   setCountry("all");
+                  setRegion("all");
                 }}
                 className="text-[10px] font-body tracking-wide uppercase text-neutral-500 underline hover:text-neutral-900"
               >
@@ -201,6 +244,18 @@ export function EventsExplorer({ events }: { events: EuropeanEvent[] }) {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      <section className="px-6 md:px-12 lg:px-20 py-6 border-b border-neutral-300">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-xs font-body tracking-widest uppercase text-neutral-500 mb-3 flex justify-between">
+            <span>where</span>
+            <span className="normal-case tracking-normal text-neutral-400">
+              filled pin: dates confirmed · hollow pin: TBC
+            </span>
+          </h2>
+          <EventsMap events={filtered} />
         </div>
       </section>
 
