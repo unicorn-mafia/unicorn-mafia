@@ -35,7 +35,7 @@ function generateLinkedInUrl(year: number, monthIndex: number): string {
     name: "Community Member",
     issueYear: year.toString(),
     issueMonth: (monthIndex + 1).toString(),
-    certUrl: "https://www.unicornmafia.ai",
+    certUrl: "https://www.unicornmafia.dev",
     organizationId: "108478332",
   });
   return `https://www.linkedin.com/profile/add?${params.toString()}`;

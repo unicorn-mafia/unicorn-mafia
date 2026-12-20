@@ -53,7 +53,7 @@ export function getEventLink(event: CalendarEvent): string | undefined {
   try {
     const url = new URL(event.externalUrl);
     if (!url.searchParams.has("utm_source")) {
-      url.searchParams.set("utm_source", "unicrnmafia.com");
+      url.searchParams.set("utm_source", "unicornmafia.dev");
       url.searchParams.set("utm_medium", "referral");
     }
     return url.toString();
