@@ -52,16 +52,22 @@ export function EventsExplorer({ events }: { events: StartupEvent[] }) {
   const [showPast, setShowPast] = useState(false);
   // Unknown until mount, so the server render lists every event for crawlers.
   const [today, setToday] = useState<string | null>(null);
+  // The timeline's "today" marker shows the visitor's own date instead.
+  const [localToday, setLocalToday] = useState<string | null>(null);
 
   // "Today" is the date at UTC-12 (Anywhere on Earth): an event hides only
   // once its last day has ended in every timezone, so a Las Vegas event is not
   // hidden while it is still running there. A tab left open overnight
-  // refreshes at each AoE midnight (12:00 UTC).
+  // refreshes at whichever comes first: AoE midnight or local midnight.
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     const refresh = () => {
-      const aoe = new Date(Date.now() - AOE_OFFSET_MS);
+      const now = new Date();
+      const aoe = new Date(now.getTime() - AOE_OFFSET_MS);
       setToday(aoe.toISOString().slice(0, 10));
+      setLocalToday(
+        `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`,
+      );
       clearTimeout(timer);
       const nextAoeMidnight =
         Date.UTC(
@@ -69,7 +75,13 @@ export function EventsExplorer({ events }: { events: StartupEvent[] }) {
           aoe.getUTCMonth(),
           aoe.getUTCDate() + 1,
         ) + AOE_OFFSET_MS;
-      timer = setTimeout(refresh, nextAoeMidnight - Date.now() + 1000);
+      const nextLocalMidnight = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + 1,
+      ).getTime();
+      const next = Math.min(nextAoeMidnight, nextLocalMidnight);
+      timer = setTimeout(refresh, next - now.getTime() + 1000);
     };
     refresh();
     // Timers are throttled in background tabs, so also refresh on return.
@@ -270,7 +282,7 @@ export function EventsExplorer({ events }: { events: StartupEvent[] }) {
           <h2 className="text-xs font-body tracking-widest uppercase text-neutral-500 mb-3">
             {year} at a glance
           </h2>
-          <YearTimeline events={filtered} year={year} today={today} />
+          <YearTimeline events={filtered} year={year} today={localToday} />
         </div>
       </section>
 
