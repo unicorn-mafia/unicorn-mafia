@@ -42,6 +42,8 @@ const TOPIC_LABELS: Record<EventTopic, string> = {
   marketing: "Marketing",
 };
 
+const AOE_OFFSET_MS = 12 * 60 * 60 * 1000;
+
 export function EventsExplorer({ events }: { events: StartupEvent[] }) {
   const [query, setQuery] = useState("");
   const [topics, setTopics] = useState<EventTopic[]>([]);
@@ -51,19 +53,23 @@ export function EventsExplorer({ events }: { events: StartupEvent[] }) {
   // Unknown until mount, so the server render lists every event for crawlers.
   const [today, setToday] = useState<string | null>(null);
 
-  // A tab left open overnight would otherwise keep showing events that ended.
+  // "Today" is the date at UTC-12 (Anywhere on Earth): an event hides only
+  // once its last day has ended in every timezone, so a Las Vegas event is not
+  // hidden while it is still running there. A tab left open overnight
+  // refreshes at each AoE midnight (12:00 UTC).
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     const refresh = () => {
-      const now = new Date();
-      setToday(now.toISOString().slice(0, 10));
+      const aoe = new Date(Date.now() - AOE_OFFSET_MS);
+      setToday(aoe.toISOString().slice(0, 10));
       clearTimeout(timer);
-      const nextUtcMidnight = Date.UTC(
-        now.getUTCFullYear(),
-        now.getUTCMonth(),
-        now.getUTCDate() + 1,
-      );
-      timer = setTimeout(refresh, nextUtcMidnight - now.getTime() + 1000);
+      const nextAoeMidnight =
+        Date.UTC(
+          aoe.getUTCFullYear(),
+          aoe.getUTCMonth(),
+          aoe.getUTCDate() + 1,
+        ) + AOE_OFFSET_MS;
+      timer = setTimeout(refresh, nextAoeMidnight - Date.now() + 1000);
     };
     refresh();
     // Timers are throttled in background tabs, so also refresh on return.
