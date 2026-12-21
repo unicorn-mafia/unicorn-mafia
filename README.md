@@ -17,7 +17,7 @@ _"The highest signal community of developers in London."_
 
 ### Contact
 
-- **Email**: [stable@unicrnmafia.com](mailto:stable@unicrnmafia.com)
+- **Email**: [stable@unicornmafia.dev](mailto:stable@unicornmafia.dev)
 - **GitHub**: [github.com/unicorn-mafia](https://github.com/unicorn-mafia)
 - **Events**: [lu.ma/mafia](https://lu.ma/mafia?period=past)
 
