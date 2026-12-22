@@ -1,8 +1,12 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
+import PixelArt, { ICONS } from "../pixel/pixel-art";
 import type { LondonLocation } from "../../_types/london";
 import { CATEGORY_META } from "../../_types/london";
+
+const FOCUS =
+  "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-black";
 
 interface LocationCardProps {
   location: LondonLocation | null;
@@ -10,6 +14,9 @@ interface LocationCardProps {
 }
 
 export function LocationCard({ location, onClose }: LocationCardProps) {
+  const detail = location?.stages
+    ? `Invests in ${location.stages}`
+    : location?.tagline;
   return (
     <AnimatePresence>
       {location && (
@@ -18,108 +25,57 @@ export function LocationCard({ location, onClose }: LocationCardProps) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
           transition={{ type: "spring", stiffness: 400, damping: 30 }}
-          className="absolute bottom-14 left-4 right-4 md:bottom-4 md:right-auto md:w-80 z-[1000] bg-white border border-neutral-300 shadow-lg"
+          className="absolute inset-x-4 bottom-4 z-[1000] grid gap-4 rounded-control bg-white p-6 md:right-auto md:w-80"
         >
-          {/* Accent bar */}
-          <div
-            className="h-[3px] w-full"
-            style={{
-              backgroundColor: CATEGORY_META[location.category].color,
-            }}
-          />
+          <div className="flex items-center justify-between">
+            <span className="flex items-center gap-2 text-sm font-medium">
+              <span
+                className="size-2 rounded-[2px]"
+                style={{
+                  backgroundColor: CATEGORY_META[location.category].color,
+                }}
+              />
+              {CATEGORY_META[location.category].label}
+            </span>
+            <button
+              type="button"
+              aria-label="Close"
+              onClick={onClose}
+              className={`-m-2 flex size-10 cursor-pointer items-center justify-center rounded-control hover:bg-fog ${FOCUS}`}
+            >
+              <PixelArt cells={ICONS.close} className="size-4" />
+            </button>
+          </div>
 
-          <div className="p-4">
-            {/* Category + close */}
-            <div className="flex items-center justify-between mb-2">
-              <div className="flex items-center gap-2">
-                <div
-                  className="w-2 h-2 rounded-full"
-                  style={{
-                    backgroundColor: CATEGORY_META[location.category].color,
-                  }}
-                />
-                <span className="text-[10px] font-mono font-medium text-neutral-400 tracking-widest">
-                  {CATEGORY_META[location.category].label}
-                </span>
-              </div>
-              <button
-                onClick={onClose}
-                className="text-neutral-400 hover:text-neutral-900 transition-colors"
-              >
-                <svg
-                  viewBox="0 0 16 16"
-                  fill="currentColor"
-                  className="w-3 h-3"
-                >
-                  <path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z" />
-                </svg>
-              </button>
-            </div>
-
-            {/* Name */}
-            <h3 className="text-sm font-mono font-bold text-neutral-900 tracking-wide mb-1">
-              {location.name}
-            </h3>
-
-            {/* Area */}
-            <p className="text-[11px] font-mono text-neutral-500 tracking-wide mb-1">
-              {location.area}
-            </p>
-
-            {/* Stages (VCs) */}
-            {location.stages && (
-              <p className="text-[10px] font-mono text-neutral-500 tracking-wide mb-1.5">
-                <span className="text-neutral-400">STAGES</span>{" "}
-                {location.stages}
-              </p>
-            )}
-
-            {/* Tagline (non-VCs) */}
-            {location.tagline && !location.stages && (
-              <p className="text-[11px] font-mono text-neutral-400 tracking-wide mb-1.5">
-                {location.tagline}
-              </p>
-            )}
-
-            {/* Twitter handles */}
+          <div className="text-[15px] leading-5">
+            <h3 className="text-xl leading-6 font-semibold">{location.name}</h3>
+            <p className="mt-1 text-soft">{location.area}</p>
+            {detail && <p className="mt-3">{detail}</p>}
             {location.twitter && location.twitter.length > 0 && (
-              <div className="flex items-center gap-2 mb-3 flex-wrap">
+              <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
                 {location.twitter.map((handle) => (
                   <a
                     key={handle}
                     href={`https://x.com/${handle}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[10px] font-mono text-neutral-400 hover:text-neutral-900 tracking-wide transition-colors"
+                    className={`underline underline-offset-4 hover:no-underline ${FOCUS}`}
                   >
                     @{handle}
                   </a>
                 ))}
-              </div>
+              </p>
             )}
-
-            {/* Spacer when no twitter */}
-            {(!location.twitter || location.twitter.length === 0) && (
-              <div className="mb-1.5" />
-            )}
-
-            {/* CTA */}
-            <a
-              href={location.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3 py-1.5 bg-neutral-900 text-white text-[10px] font-mono tracking-widest hover:bg-neutral-700 transition-colors"
-            >
-              {CATEGORY_META[location.category].cta}
-              <svg
-                viewBox="0 0 16 16"
-                fill="currentColor"
-                className="w-2.5 h-2.5"
-              >
-                <path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5H4.56l7.72 7.72a.75.75 0 1 1-1.06 1.06L3.5 4.56v2.69a.75.75 0 0 1-1.5 0v-3.5A1.75 1.75 0 0 1 3.75 2Zm9.5 3.25a.75.75 0 0 1 .75.75v6.25A1.75 1.75 0 0 1 12.25 14H6a.75.75 0 0 1 0-1.5h6.25a.25.25 0 0 0 .25-.25V6a.75.75 0 0 1 .75-.75Z" />
-              </svg>
-            </a>
           </div>
+
+          <a
+            href={location.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`pill justify-self-start ${FOCUS}`}
+          >
+            {CATEGORY_META[location.category].cta}
+          </a>
         </motion.div>
       )}
     </AnimatePresence>

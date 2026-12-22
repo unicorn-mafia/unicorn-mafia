@@ -2,6 +2,9 @@
 
 import { useRef, useState, useCallback, useEffect } from "react";
 import Image from "next/image";
+import { cn } from "@/lib/utils";
+import PageHeader from "../_components/page/page-header";
+import Segmented from "../_components/page/segmented";
 
 // ── Tool / sponsor types (defined early so helpers can reference them) ──────
 
@@ -612,6 +615,91 @@ async function drawLogo(
 
 // ── Component ───────────────────────────────────────────────────────────────
 
+const FOCUS =
+  "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-black";
+
+const TEAM_SIZES = [
+  { value: "1", label: "Solo" },
+  { value: "2", label: "Duo" },
+  { value: "3", label: "Trio" },
+] as const;
+
+const STAGES = (["Ideating", "Building", "Shipping", "Shipped"] as const).map(
+  (s) => ({ value: s, label: s }),
+);
+
+const SLEEP_LEVELS = [
+  { value: "Full", label: "Full" },
+  { value: "Low", label: "Low" },
+  { value: "Fumes", label: "On fumes" },
+] as const;
+
+const PLATFORMS = [
+  { value: "x", label: "X" },
+  { value: "linkedin", label: "LinkedIn" },
+] as const;
+
+const VIBES = [
+  { value: "0", label: "Hype" },
+  { value: "1", label: "Punchy" },
+  { value: "2", label: "Minimal" },
+] as const;
+
+function Step({
+  number,
+  title,
+  hint,
+  className,
+  children,
+}: {
+  number: number;
+  title: string;
+  hint?: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section
+      className={cn("grid gap-6 rounded-tile bg-fog p-4 md:p-8", className)}
+    >
+      <div className="grid gap-4">
+        <h2 className="bit-m">
+          {number}. {title}
+        </h2>
+        {hint && <p className="text-[17px] leading-6">{hint}</p>}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function Field({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="grid justify-items-start gap-2">
+      <p className="text-[15px] font-semibold">{label}</p>
+      {children}
+    </div>
+  );
+}
+
+/** Same bar the sprite's game HUD will show. */
+function Meter({ value, color }: { value: number; color: string }) {
+  return (
+    <div className="h-2 w-full overflow-hidden rounded-full bg-white">
+      <div
+        className="h-full rounded-full transition-[width] duration-300"
+        style={{ width: `${value * 100}%`, backgroundColor: color }}
+      />
+    </div>
+  );
+}
+
 export default function SpriteGenPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
@@ -630,10 +718,12 @@ export default function SpriteGenPage() {
   const [teamSize, setTeamSize] = useState(1);
   const [stage, setStage] = useState<Stage>("Building");
   const [sleep, setSleep] = useState<Sleep>("Low");
-  const [elapsed, setElapsed] = useState(getElapsed);
+  // Set after load: the server's clock would not match the visitor's
+  const [elapsed, setElapsed] = useState<{ h: number; m: number } | null>(null);
 
   // Live-update the timer every minute
   useEffect(() => {
+    setElapsed(getElapsed());
     const id = setInterval(() => setElapsed(getElapsed()), 60_000);
     return () => clearInterval(id);
   }, []);
@@ -735,445 +825,284 @@ export default function SpriteGenPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#14120B]">
-      <div className="max-w-xl mx-auto px-6 py-12">
-        {/* Header */}
-        <div className="mb-10">
-          <h1 className="font-title text-3xl md:text-4xl text-white tracking-tight mb-2">
-            HACKER SPRITE
-            <br />
-            GENERATOR
-          </h1>
-          <p className="font-body text-sm text-[#888880]">
-            Generate your cyberpunk sprite in 4 quick steps.
-          </p>
-          {/* Horn bar */}
-          <div className="mt-4 h-[3px] w-full flex">
-            <div className="flex-1 bg-[#B307EB]" />
-            <div className="flex-1 bg-[#3198F1]" />
-            <div className="flex-1 bg-[#4EF9BD]" />
-            <div className="flex-1 bg-[#EE1701]" />
-          </div>
-        </div>
+    <div className="wrap page">
+      <PageHeader title="Hacker sprite generator">
+        <p>Generate your cyberpunk sprite, then share it.</p>
+      </PageHeader>
 
-        {/* Step 1 — Upload */}
-        <div className="mb-4 border border-[#2a2820] border-l-[3px] border-l-[#B307EB] p-5">
-          <p className="font-body text-xs text-[#888880] mb-1">01</p>
-          <h2 className="font-title text-sm text-white uppercase tracking-wider mb-4">
-            Upload your photo
-          </h2>
-
-          {!previewSrc ? (
-            <label
-              className="flex flex-col items-center justify-center gap-2 border border-dashed border-[#2a2820] p-8 cursor-pointer transition-colors hover:border-[#B307EB] text-center"
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={handleDrop}
-            >
-              <span className="text-2xl text-[#B307EB]">⬆</span>
-              <span className="font-body text-sm text-white">
-                Click to choose a file
-              </span>
-              <span className="font-body text-xs text-[#888880]">
-                PNG, JPG, or WEBP
-              </span>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-                className="hidden"
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  if (f) handleFile(f);
-                }}
-              />
-            </label>
-          ) : (
-            <div className="flex items-center gap-4">
-              <Image
-                src={previewSrc}
-                alt="Preview"
-                width={80}
-                height={80}
-                className="object-cover border border-[#2a2820] [image-rendering:pixelated]"
-              />
-              <button
-                onClick={() => {
-                  setPreviewSrc(null);
-                  setUploadedFile(null);
-                }}
-                className="font-body text-xs text-[#888880] border border-[#2a2820] px-3 py-1 transition-colors hover:border-[#EE1701]"
+      <div className="grid items-start gap-3 tab:gap-6 wide:grid-cols-2">
+        <div className="grid min-w-0 gap-3 tab:gap-6">
+          <Step number={1} title="Upload your photo">
+            {!previewSrc ? (
+              <label
+                className="grid cursor-pointer justify-items-center gap-2 rounded-control bg-white p-12 text-center hover:bg-fog-deep has-focus-visible:outline-3 has-focus-visible:outline-black"
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={handleDrop}
               >
-                ✕ Remove
-              </button>
-            </div>
-          )}
-        </div>
-
-        {/* Step 2 — Tool selection */}
-        <div className="mb-4 border border-[#2a2820] border-l-[3px] border-l-[#EE1701] p-5">
-          <p className="font-body text-xs text-[#888880] mb-1">02</p>
-          <h2 className="font-title text-sm text-white uppercase tracking-wider mb-1">
-            Choose your tools
-          </h2>
-          <p className="font-body text-xs text-[#888880] mb-4">
-            What are you building with? Select 1–3 sponsors.
-          </p>
-
-          <div className="grid grid-cols-3 gap-2">
-            {TOOL_OPTIONS.map(({ id, label, iconFile, uiInvert }) => {
-              const isSelected = selectedTools.includes(id);
-              return (
+                <span className="text-[17px] font-semibold">
+                  Choose a file or drop it here
+                </span>
+                <span className="text-[15px] text-soft">PNG, JPG or WEBP</span>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  className="sr-only"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (f) handleFile(f);
+                  }}
+                />
+              </label>
+            ) : (
+              <div className="flex items-center gap-4">
+                <Image
+                  src={previewSrc}
+                  alt="Your photo"
+                  width={96}
+                  height={96}
+                  className="size-24 rounded-inner object-cover [image-rendering:pixelated]"
+                />
                 <button
-                  key={id}
-                  onClick={() => toggleTool(id)}
-                  className={`flex flex-col items-center gap-2 p-3 border transition-all ${
-                    isSelected
-                      ? "border-[#B307EB] bg-[#B307EB]/10"
-                      : "border-[#2a2820] hover:border-[#B307EB]/50"
-                  }`}
+                  type="button"
+                  onClick={() => {
+                    setPreviewSrc(null);
+                    setUploadedFile(null);
+                  }}
+                  className={cn("pill pill-light", FOCUS)}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`/sponsors/${iconFile}`}
-                    alt={label}
-                    className="h-8 w-auto object-contain"
-                    style={uiInvert ? { filter: "invert(1)" } : undefined}
-                  />
-                  <span className="font-body text-xs text-[#888880] text-center leading-tight">
-                    {label}
-                  </span>
-                  {isSelected && (
-                    <span className="font-body text-[10px] text-[#B307EB] uppercase tracking-wider">
-                      ✓ selected
-                    </span>
-                  )}
+                  Remove
                 </button>
-              );
-            })}
-          </div>
+              </div>
+            )}
+          </Step>
 
-          {selectedTools.length > 0 && (
-            <p className="font-body text-xs text-[#B307EB] mt-3">
-              {selectedTools.length} tool{selectedTools.length > 1 ? "s" : ""}{" "}
-              selected →{" "}
-              {selectedTools.length >= 3
-                ? "spinning roundhouse kick"
-                : selectedTools.length === 2
-                  ? "double-fist slam"
-                  : "devastating uppercut"}
-            </p>
-          )}
-        </div>
-
-        {/* Step 3 — Hackathon stats */}
-        <div className="mb-4 border border-[#2a2820] border-l-[3px] border-l-[#4EF9BD] p-5">
-          <p className="font-body text-xs text-[#888880] mb-1">03</p>
-          <h2 className="font-title text-sm text-white uppercase tracking-wider mb-1">
-            Your stats
-          </h2>
-          <p className="font-body text-xs text-[#888880] mb-5">
-            Shows on your sprite as a game HUD.
-          </p>
-
-          {/* Live timer */}
-          <div className="mb-5">
-            <p className="font-body text-xs text-[#888880] mb-1 uppercase tracking-wider">
-              Time in
-            </p>
-            <p className="font-title text-2xl text-[#4EF9BD]">
-              {String(elapsed.h).padStart(2, "0")}:
-              {String(elapsed.m).padStart(2, "0")}
-            </p>
-            <p className="font-body text-[10px] text-[#555550]">
-              Since 11:00 AM · updates live
-            </p>
-          </div>
-
-          {/* Sector */}
-          <div className="mb-5">
-            <label className="font-body text-xs text-[#888880] uppercase tracking-wider block mb-2">
-              Sector
-            </label>
-            <input
-              type="text"
-              placeholder="e.g. AI, Fintech, HealthTech…"
-              maxLength={20}
-              value={sector}
-              onChange={(e) => setSector(e.target.value)}
-              className="w-full font-body text-sm text-white bg-black border border-[#2a2820] px-3 py-2 focus:outline-none focus:border-[#4EF9BD] placeholder-[#444440]"
-            />
-          </div>
-
-          {/* Team size */}
-          <div className="mb-5">
-            <label className="font-body text-xs text-[#888880] uppercase tracking-wider block mb-2">
-              Team size
-            </label>
-            <div className="flex gap-2">
-              {[1, 2, 3].map((n) => (
-                <button
-                  key={n}
-                  onClick={() => setTeamSize(n)}
-                  className={`font-title text-xs uppercase tracking-wider px-4 py-2 border transition-all ${
-                    teamSize === n
-                      ? "border-[#4EF9BD] bg-[#4EF9BD]/10 text-[#4EF9BD]"
-                      : "border-[#2a2820] text-[#888880] hover:border-[#4EF9BD]/50"
-                  }`}
-                >
-                  {n === 1 ? "Solo" : n === 2 ? "Duo" : "Trio"}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Stage */}
-          <div className="mb-5">
-            <label className="font-body text-xs text-[#888880] uppercase tracking-wider block mb-2">
-              Stage
-            </label>
-            <div className="flex gap-2 flex-wrap">
-              {(["Ideating", "Building", "Shipping", "Shipped"] as Stage[]).map(
-                (s) => (
-                  <button
-                    key={s}
-                    onClick={() => setStage(s)}
-                    className={`font-title text-xs uppercase tracking-wider px-3 py-2 border transition-all ${
-                      stage === s
-                        ? "border-[#4EF9BD] bg-[#4EF9BD]/10 text-[#4EF9BD]"
-                        : "border-[#2a2820] text-[#888880] hover:border-[#4EF9BD]/50"
-                    }`}
-                  >
-                    {s}
-                  </button>
-                ),
-              )}
-            </div>
-            {/* Mini progress preview */}
-            <div className="mt-2 h-1.5 w-full bg-[#1a1a18] flex">
-              <div
-                className="bg-[#4EF9BD] transition-all duration-300"
-                style={{ width: `${STAGE_PROGRESS[stage] * 100}%` }}
-              />
-            </div>
-          </div>
-
-          {/* Sleep */}
-          <div className="mb-1">
-            <label className="font-body text-xs text-[#888880] uppercase tracking-wider block mb-2">
-              Sleep level
-            </label>
-            <div className="flex gap-2">
-              {(["Full", "Low", "Fumes"] as Sleep[]).map((s) => (
-                <button
-                  key={s}
-                  onClick={() => setSleep(s)}
-                  className={`font-title text-xs uppercase tracking-wider px-3 py-2 border transition-all ${
-                    sleep === s
-                      ? s === "Fumes"
-                        ? "border-[#EE1701] bg-[#EE1701]/10 text-[#EE1701]"
-                        : s === "Low"
-                          ? "border-[#ffcc00] bg-[#ffcc00]/10 text-[#ffcc00]"
-                          : "border-[#4EF9BD] bg-[#4EF9BD]/10 text-[#4EF9BD]"
-                      : "border-[#2a2820] text-[#888880] hover:border-[#4EF9BD]/50"
-                  }`}
-                >
-                  {s === "Fumes" ? "Running on fumes" : s}
-                </button>
-              ))}
-            </div>
-            {/* Mini health bar preview */}
-            <div className="mt-2 h-1.5 w-full bg-[#1a1a18] flex">
-              <div
-                className="transition-all duration-300"
-                style={{
-                  width: `${SLEEP_FILL[sleep] * 100}%`,
-                  backgroundColor:
-                    SLEEP_FILL[sleep] > 0.6
-                      ? "#4EF9BD"
-                      : SLEEP_FILL[sleep] > 0.3
-                        ? "#ffcc00"
-                        : "#EE1701",
-                }}
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Step 4 — Generate */}
-        <div className="mb-4 border border-[#2a2820] border-l-[3px] border-l-[#3198F1] p-5">
-          <p className="font-body text-xs text-[#888880] mb-1">04</p>
-          <h2 className="font-title text-sm text-white uppercase tracking-wider mb-4">
-            Generate sprite
-          </h2>
-
-          <button
-            onClick={handleGenerate}
-            disabled={!uploadedFile || selectedTools.length === 0 || loading}
-            className="font-title text-sm uppercase tracking-wider px-6 py-3 bg-[#3198F1] text-black transition-colors disabled:opacity-30"
+          <Step
+            number={2}
+            title="Choose your tools"
+            hint="What are you building with? Select 1 to 3 sponsors."
           >
-            {loading ? "Generating…" : "Generate Asset"}
-          </button>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {TOOL_OPTIONS.map(({ id, label, iconFile, uiInvert }) => {
+                const isSelected = selectedTools.includes(id);
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => toggleTool(id)}
+                    className={cn(
+                      "grid cursor-pointer justify-items-center gap-4 rounded-inner bg-white p-4 text-sm font-medium",
+                      isSelected
+                        ? "outline-3 -outline-offset-3 outline-horn-purple"
+                        : "hover:bg-fog-deep",
+                      FOCUS,
+                    )}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`/sponsors/${iconFile}`}
+                      alt=""
+                      className={cn(
+                        "h-8 w-full mix-blend-multiply",
+                        // Square files with wide margins: crop to the logo
+                        id === "pydantic" || id === "render"
+                          ? "object-cover"
+                          : "object-contain",
+                        uiInvert && "invert",
+                      )}
+                    />
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+            {selectedTools.length > 0 && (
+              <p className="text-[17px] leading-6">
+                Your move:{" "}
+                <span className="font-semibold">
+                  {selectedTools.length >= 3
+                    ? "spinning roundhouse kick"
+                    : selectedTools.length === 2
+                      ? "double-fist slam"
+                      : "devastating uppercut"}
+                </span>
+              </p>
+            )}
+          </Step>
 
-          {!uploadedFile && (
-            <p className="font-body text-xs text-[#888880] mt-2">
-              Upload a photo first.
-            </p>
-          )}
-          {uploadedFile && selectedTools.length === 0 && (
-            <p className="font-body text-xs text-[#888880] mt-2">
-              Select at least one tool above.
-            </p>
-          )}
-
-          {status && (
-            <p className="font-body text-xs text-[#888880] mt-3">{status}</p>
-          )}
-
-          {resultUrl && (
-            <div className="mt-4">
-              <Image
-                src={resultUrl}
-                alt="Generated sprite"
-                width={400}
-                height={400}
-                className="w-full max-w-sm border border-[#2a2820] [image-rendering:pixelated]"
-                unoptimized
+          <Step
+            number={3}
+            title="Your stats"
+            hint="Shows on your sprite as a game HUD."
+          >
+            <Field label="Time in, since 11:00 on 25 April">
+              <p className="bit-l tabular-nums">
+                {elapsed
+                  ? `${String(elapsed.h).padStart(2, "0")}:${String(elapsed.m).padStart(2, "0")}`
+                  : "00:00"}
+              </p>
+            </Field>
+            <Field label="Sector">
+              <input
+                type="text"
+                aria-label="Sector"
+                placeholder="AI, Fintech, HealthTech"
+                maxLength={20}
+                value={sector}
+                onChange={(e) => setSector(e.target.value)}
+                className="h-12 w-full rounded-inner bg-white px-4 text-base placeholder:text-soft focus:outline-3 focus:outline-horn-blue"
               />
-              <a
-                href={downloadUrl ?? ""}
-                download="unicorn-mafia-sprite.png"
-                className="inline-block mt-3 font-title text-sm uppercase tracking-wider px-5 py-2 border border-[#4EF9BD] text-[#4EF9BD] transition-colors"
+            </Field>
+            <Field label="Team size">
+              <Segmented
+                onFog
+                label="Team size"
+                options={TEAM_SIZES}
+                value={String(teamSize) as "1" | "2" | "3"}
+                onChange={(v) => setTeamSize(Number(v))}
+              />
+            </Field>
+            <Field label="Stage">
+              <Segmented
+                onFog
+                label="Stage"
+                options={STAGES}
+                value={stage}
+                onChange={setStage}
+              />
+              <Meter value={STAGE_PROGRESS[stage]} color="#4EF9BD" />
+            </Field>
+            <Field label="Sleep level">
+              <Segmented
+                onFog
+                label="Sleep level"
+                options={SLEEP_LEVELS}
+                value={sleep}
+                onChange={setSleep}
+              />
+              <Meter
+                value={SLEEP_FILL[sleep]}
+                color={
+                  SLEEP_FILL[sleep] > 0.6
+                    ? "#4EF9BD"
+                    : SLEEP_FILL[sleep] > 0.3
+                      ? "#ffcc00"
+                      : "#EE1701"
+                }
+              />
+            </Field>
+          </Step>
+        </div>
+
+        <div className="grid min-w-0 gap-3 tab:gap-6">
+          <Step number={4} title="Generate sprite">
+            <div className="grid justify-items-start gap-4">
+              <button
+                type="button"
+                onClick={handleGenerate}
+                disabled={
+                  !uploadedFile || selectedTools.length === 0 || loading
+                }
+                className={cn("pill", FOCUS)}
               >
-                ↓ Download sprite
+                {loading ? "Generating…" : "Generate sprite"}
+              </button>
+              {!uploadedFile ? (
+                <p>Upload a photo first.</p>
+              ) : (
+                selectedTools.length === 0 && (
+                  <p>Select at least one tool in step 2.</p>
+                )
+              )}
+              <p role="status" className="empty:hidden">
+                {status}
+              </p>
+            </div>
+            {resultUrl && (
+              <div className="grid justify-items-start gap-4">
+                <Image
+                  src={resultUrl}
+                  alt="Your sprite"
+                  width={400}
+                  height={400}
+                  className="w-full rounded-control [image-rendering:pixelated]"
+                  unoptimized
+                />
+                <a
+                  href={downloadUrl ?? ""}
+                  download="unicorn-mafia-sprite.png"
+                  className={cn("pill pill-light", FOCUS)}
+                >
+                  Download sprite
+                </a>
+              </div>
+            )}
+          </Step>
+
+          <Step
+            number={5}
+            title="Copy your post"
+            hint="Pick a platform and vibe, then share."
+          >
+            <div className="flex flex-wrap gap-2">
+              <Segmented
+                onFog
+                label="Platform"
+                options={PLATFORMS}
+                value={platform}
+                onChange={setPlatform}
+              />
+              <Segmented
+                onFog
+                label="Vibe"
+                options={VIBES}
+                value={String(selectedVariant) as "0" | "1" | "2"}
+                onChange={(v) => setSelectedVariant(Number(v))}
+              />
+            </div>
+            <textarea
+              readOnly
+              aria-label="Post text"
+              rows={10}
+              value={activePost}
+              className="w-full resize-none rounded-inner bg-white p-4 text-base leading-6 focus:outline-3 focus:outline-horn-blue"
+            />
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={handleCopy}
+                className={cn("pill", FOCUS)}
+              >
+                {copied ? "Copied" : "Copy text"}
+              </button>
+              <a
+                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(xVariants[selectedVariant] ?? xVariants[0])}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn("pill pill-light", FOCUS)}
+              >
+                Share on X
+              </a>
+              <a
+                href="https://www.linkedin.com/feed/"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  navigator.clipboard.writeText(
+                    linkedInVariants[selectedVariant] ?? linkedInVariants[0],
+                  )
+                }
+                className={cn("pill pill-light", FOCUS)}
+              >
+                Share on LinkedIn
               </a>
             </div>
-          )}
-        </div>
-
-        {/* Step 5 — Copy post */}
-        <div className="border border-[#2a2820] border-l-[3px] border-l-[#B307EB] p-5">
-          <p className="font-body text-xs text-[#888880] mb-1">05</p>
-          <h2 className="font-title text-sm text-white uppercase tracking-wider mb-2">
-            Copy your post text
-          </h2>
-          <p className="font-body text-xs text-[#888880] mb-4">
-            Pick a platform and vibe, then share.
-          </p>
-
-          {/* Platform selector */}
-          <div className="flex gap-2 mb-4">
-            {(["x", "linkedin"] as const).map((p) => (
-              <button
-                key={p}
-                onClick={() => setPlatform(p)}
-                className={`font-title text-xs uppercase tracking-wider px-4 py-2 border transition-all flex items-center gap-2 ${
-                  platform === p
-                    ? "border-[#B307EB] bg-[#B307EB]/10 text-[#B307EB]"
-                    : "border-[#2a2820] text-[#888880] hover:border-[#B307EB]/50"
-                }`}
-              >
-                {p === "x" ? (
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                  </svg>
-                ) : (
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                  </svg>
-                )}
-                {p === "x" ? "X" : "LinkedIn"}
-              </button>
-            ))}
-          </div>
-
-          {/* Variant selector */}
-          <div className="flex gap-2 mb-4">
-            {["Hype", "Punchy", "Minimal"].map((label, i) => (
-              <button
-                key={i}
-                onClick={() => setSelectedVariant(i)}
-                className={`font-title text-xs uppercase tracking-wider px-3 py-1 border transition-all ${
-                  selectedVariant === i
-                    ? "border-[#4EF9BD] bg-[#4EF9BD]/10 text-[#4EF9BD]"
-                    : "border-[#2a2820] text-[#888880] hover:border-[#4EF9BD]/50"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          <textarea
-            readOnly
-            rows={10}
-            value={activePost}
-            className="w-full font-body text-sm text-[#e0e0e0] bg-black p-3 border border-[#2a2820] resize-none focus:outline-none focus:border-[#4EF9BD] mb-3"
-          />
-
-          <div className="flex flex-wrap gap-2">
-            <button
-              onClick={handleCopy}
-              className={`font-title text-sm uppercase tracking-wider px-5 py-2 border border-[#4EF9BD] transition-colors ${
-                copied
-                  ? "bg-[#4EF9BD] text-black"
-                  : "bg-transparent text-[#4EF9BD]"
-              }`}
-            >
-              {copied ? "Copied!" : "Copy text"}
-            </button>
-
-            <a
-              href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(xVariants[selectedVariant] ?? xVariants[0])}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-title text-sm uppercase tracking-wider px-5 py-2 border border-[#888880] text-[#888880] hover:border-white hover:text-white transition-colors flex items-center gap-2"
-            >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-              </svg>
-              Share on X
-            </a>
-            <a
-              href="https://www.linkedin.com/feed/"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                navigator.clipboard.writeText(
-                  linkedInVariants[selectedVariant] ?? linkedInVariants[0],
-                )
-              }
-              className="font-title text-sm uppercase tracking-wider px-5 py-2 border border-[#888880] text-[#888880] hover:border-[#0A66C2] hover:text-[#0A66C2] transition-colors flex items-center gap-2"
-            >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-              </svg>
-              Share on LinkedIn
-            </a>
-          </div>
-          <p className="font-body text-[10px] text-[#444440] mt-2">
-            LinkedIn: text copied to clipboard — paste into your post and attach
-            your downloaded sprite.
-          </p>
+            <p className="text-[15px] leading-5 text-soft">
+              Sharing on LinkedIn copies the text. Paste it into your post and
+              attach your downloaded sprite.
+            </p>
+          </Step>
         </div>
       </div>
     </div>

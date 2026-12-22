@@ -1,5 +1,6 @@
 @keyframes colorCycle {
-  0% {
+  0%,
+  100% {
     fill: #b307eb;
   }
   25% {
@@ -11,30 +12,19 @@
   75% {
     fill: #ee1701;
   }
-  100% {
-    fill: #b307eb;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo:hover :is([data-c="p"], [data-c="b"], [data-c="m"], [data-c="r"]) {
+    animation: colorCycle 2s ease-in-out infinite;
   }
-}
-
-.logo:hover .horn1,
-.logo:hover .horn2,
-.logo:hover .horn3,
-.logo:hover .horn4 {
-  animation: colorCycle 2s ease-in-out infinite;
-}
-
-.logo:hover .horn1 {
-  animation-delay: 0s;
-}
-
-.logo:hover .horn2 {
-  animation-delay: 0.15s;
-}
-
-.logo:hover .horn3 {
-  animation-delay: 0.3s;
-}
-
-.logo:hover .horn4 {
-  animation-delay: 0.45s;
+  .logo:hover [data-c="b"] {
+    animation-delay: 0.15s;
+  }
+  .logo:hover [data-c="m"] {
+    animation-delay: 0.3s;
+  }
+  .logo:hover [data-c="r"] {
+    animation-delay: 0.45s;
+  }
 }

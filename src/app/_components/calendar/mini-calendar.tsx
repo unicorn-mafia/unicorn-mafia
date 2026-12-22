@@ -1,7 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import { cn } from "@/lib/utils";
 import type { CalendarEvent } from "../../_types/calendar";
+import { eventStart, isSameDay } from "../../_lib/calendar-data";
+import { ArrowButton } from "./arrow-button";
 
 interface MiniCalendarProps {
   events: CalendarEvent[];
@@ -22,14 +25,6 @@ function getMonthDays(year: number, month: number) {
   return days;
 }
 
-function isSameDay(a: Date, b: Date): boolean {
-  return (
-    a.getFullYear() === b.getFullYear() &&
-    a.getMonth() === b.getMonth() &&
-    a.getDate() === b.getDate()
-  );
-}
-
 export function MiniCalendar({
   events,
   selectedDate,
@@ -40,11 +35,12 @@ export function MiniCalendar({
   const [viewYear, setViewYear] = useState(today.getFullYear());
 
   const days = getMonthDays(viewYear, viewMonth);
-  const weekDays = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
+  const weekDays = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 
-  const monthLabel = new Date(viewYear, viewMonth)
-    .toLocaleDateString("en-GB", { month: "long", year: "numeric" })
-    .toUpperCase();
+  const monthLabel = new Date(viewYear, viewMonth).toLocaleDateString("en-GB", {
+    month: "long",
+    year: "numeric",
+  });
 
   // Build a set of dates that have events, tracking if UM or community
   const eventDates = new Map<
@@ -52,7 +48,7 @@ export function MiniCalendar({
     { hasUM: boolean; hasCommunity: boolean }
   >();
   events.forEach((event) => {
-    const d = new Date(event.start.dateTime || event.start.date || "");
+    const d = eventStart(event);
     const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
     const existing = eventDates.get(key) || {
       hasUM: false,
@@ -82,107 +78,75 @@ export function MiniCalendar({
   };
 
   return (
-    <div className="border border-neutral-300 bg-white p-4">
-      {/* Month nav */}
-      <div className="flex items-center justify-between mb-3">
-        <button
+    <div className="rounded-tile bg-fog p-4">
+      <div className="mb-4 flex items-center justify-between">
+        <ArrowButton
+          direction="left"
+          label="Previous month"
           onClick={prevMonth}
-          className="text-neutral-400 hover:text-neutral-900 text-sm font-body px-1"
-        >
-          &larr;
-        </button>
-        <span className="text-xs font-body font-medium tracking-wide text-neutral-900">
-          {monthLabel}
-        </span>
-        <button
-          onClick={nextMonth}
-          className="text-neutral-400 hover:text-neutral-900 text-sm font-body px-1"
-        >
-          &rarr;
-        </button>
+        />
+        <span className="text-[15px] font-semibold">{monthLabel}</span>
+        <ArrowButton direction="right" label="Next month" onClick={nextMonth} />
       </div>
 
-      {/* Day headers */}
-      <div className="grid grid-cols-7 gap-0">
+      <div className="grid grid-cols-7">
         {weekDays.map((d) => (
-          <div
-            key={d}
-            className="text-center text-[9px] font-body text-neutral-400 tracking-wide py-1"
-          >
+          <div key={d} className="py-2 text-center text-xs text-soft">
             {d}
           </div>
         ))}
 
-        {/* Calendar cells */}
         {days.map((day, i) => {
-          if (!day) {
-            return <div key={`empty-${i}`} className="py-1.5" />;
-          }
+          if (!day) return <div key={`empty-${i}`} />;
 
           const key = `${day.getFullYear()}-${day.getMonth()}-${day.getDate()}`;
           const eventInfo = eventDates.get(key);
-          const hasEvent = !!eventInfo;
-          const isToday = isSameDay(day, today);
-          const isSelected = selectedDate && isSameDay(day, selectedDate);
+          const isSelected = !!selectedDate && isSameDay(day, selectedDate);
 
           return (
             <button
               key={key}
-              onClick={() => {
-                if (isSelected) {
-                  onSelectDate(null);
-                } else {
-                  onSelectDate(day);
-                }
-              }}
-              className={`relative flex flex-col items-center py-1.5 text-xs font-body transition-colors ${
+              type="button"
+              aria-pressed={isSelected}
+              aria-label={day.toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "long",
+              })}
+              onClick={() => onSelectDate(isSelected ? null : day)}
+              className={cn(
+                "relative flex aspect-square cursor-pointer items-center justify-center rounded-control text-sm focus-visible:outline-3 focus-visible:outline-black",
                 isSelected
-                  ? "bg-neutral-900 text-white"
-                  : isToday
-                    ? "text-neutral-900 font-bold"
-                    : "text-neutral-600 hover:bg-neutral-100"
-              }`}
+                  ? "bg-black text-white"
+                  : isSameDay(day, today)
+                    ? "bg-white font-semibold"
+                    : "hover:bg-fog-deep",
+              )}
             >
               {day.getDate()}
-              {hasEvent && (
-                <div className="flex gap-0.5 mt-0.5">
+              {eventInfo && (
+                <span className="absolute bottom-1 flex gap-0.5">
                   {eventInfo.hasUM && (
-                    <div
-                      className="w-1 h-1 rounded-full"
-                      style={{
-                        backgroundColor: isSelected ? "#fff" : "#B307EB",
-                      }}
-                    />
+                    <span className="size-1 rounded-[1px] bg-horn-purple" />
                   )}
                   {eventInfo.hasCommunity && (
-                    <div
-                      className="w-1 h-1 rounded-full"
-                      style={{
-                        backgroundColor: isSelected ? "#fff" : "#3198F1",
-                      }}
-                    />
+                    <span className="size-1 rounded-[1px] bg-horn-blue" />
                   )}
-                </div>
+                </span>
               )}
             </button>
           );
         })}
       </div>
 
-      {/* Legend */}
-      <div className="flex items-center gap-4 mt-3 pt-3 border-t border-neutral-200">
-        <div className="flex items-center gap-1.5">
-          <div className="w-1.5 h-1.5 rounded-full bg-[#B307EB]" />
-          <span className="text-[9px] font-body text-neutral-500 tracking-wide">
-            UM
-          </span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <div className="w-1.5 h-1.5 rounded-full bg-[#3198F1]" />
-          <span className="text-[9px] font-body text-neutral-500 tracking-wide">
-            COMMUNITY
-          </span>
-        </div>
+      <div className="mt-4 flex gap-4 text-xs text-soft">
+        <span className="flex items-center gap-2">
+          <span className="size-2 rounded-[2px] bg-horn-purple" />
+          Hosted by us
+        </span>
+        <span className="flex items-center gap-2">
+          <span className="size-2 rounded-[2px] bg-horn-blue" />
+          Community
+        </span>
       </div>
     </div>
   );

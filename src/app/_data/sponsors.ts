@@ -5,7 +5,9 @@ export interface Sponsor {
   logo?: string;
   // One object so a badge can never have text without a colour.
   label?: { text: string; color: string };
-  logoSize?: string;
+  /** padded: square file with wide margins. solid: file with its own filled background.
+   * mark: square symbol without a name. */
+  logoFit?: "padded" | "solid" | "mark";
 }
 
 // Current and past sponsors, taken from the Unicorn Mafia Luma event pages.
@@ -32,7 +34,12 @@ export const SPONSORS: Sponsor[] = [
     logo: "/elevenlabs-logo.svg",
     href: "https://elevenlabs.io",
   },
-  { name: "OpenAI", logo: "/companies/openai.svg", href: "https://openai.com" },
+  {
+    name: "OpenAI",
+    logo: "/companies/openai.svg",
+    href: "https://openai.com",
+    logoFit: "padded",
+  },
   {
     name: "Cognition AI",
     logo: "/sponsors/cognition.png",
@@ -42,13 +49,13 @@ export const SPONSORS: Sponsor[] = [
     name: "Pydantic",
     logo: "/sponsors/pydantic2.png",
     href: "https://pydantic.dev",
-    logoSize: "max-w-full max-h-[240px]",
+    logoFit: "padded",
   },
   {
     name: "Render",
     logo: "/sponsors/render.png",
     href: "https://render.com",
-    logoSize: "max-w-full max-h-[140px]",
+    logoFit: "padded",
   },
   {
     name: "JetBrains",
@@ -71,7 +78,7 @@ export const SPONSORS: Sponsor[] = [
     name: "Entrepreneurs First",
     logo: "/sponsors/entrepreneurs-first.svg",
     href: "https://www.joinef.com",
-    logoSize: "max-w-full max-h-[64px]",
+    logoFit: "padded",
   },
   {
     name: "Axiometa",
@@ -82,6 +89,7 @@ export const SPONSORS: Sponsor[] = [
     name: "Coral Protocol",
     logo: "/hackathons-events/stickers/coral.png",
     href: "https://www.coralos.ai",
+    logoFit: "mark",
   },
   {
     name: "Fyxer AI",
@@ -92,19 +100,20 @@ export const SPONSORS: Sponsor[] = [
     name: "Expedite",
     logo: "/sponsors/expedite.png",
     href: "https://expedite.com",
-    logoSize: "max-w-full max-h-[140px]",
+    logoFit: "solid",
   },
   {
     name: "The Residency",
     logo: "/sponsors/residency.png",
     href: "https://www.livetheresidency.com",
+    logoFit: "mark",
   },
   { name: "Mubit", logo: "/sponsors/mubit2.png", href: "https://mubit.co.uk" },
   {
     name: "Encode Club",
     logo: "/sponsors/encode-club.png",
     href: "https://www.encodeclub.com",
-    logoSize: "max-w-full max-h-[80px]",
+    logoFit: "solid",
   },
   {
     name: "BuilderBase",

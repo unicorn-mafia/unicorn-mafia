@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Press_Start_2P } from "next/font/google";
+import { Figtree, Press_Start_2P } from "next/font/google";
 import "./globals.css";
 import Navbar from "./_components/navbar/navbar";
-import GallopingHorseFrame from "./_components/horse/galloping-horse-frame";
-import PreloaderWrapper from "./_components/preloader/preloader-wrapper";
-import TerminalEasterEgg from "./_components/terminal/terminal-easter-egg";
+import Footer from "./_components/footer/footer";
 import { Analytics } from "@vercel/analytics/next";
 import {
   SITE_NAME,
@@ -18,11 +16,19 @@ import {
 
 const ppNeueBit = localFont({
   src: "../../public/fonts/PPNeueBit-Bold.otf",
+  // Without this, Safari adds fake bold on top of the bold file
+  weight: "700",
   display: "swap",
   variable: "--font-title",
 });
 
-// Press Start 2P — used for deck cards, stats bar, and any retro pixel UI
+const figtree = Figtree({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-read",
+});
+
+// Press Start 2P — still used by the team deck cards
 const pressStart2P = Press_Start_2P({
   weight: "400",
   subsets: ["latin"],
@@ -150,6 +156,25 @@ const organizationLd = jsonLd({
   ],
 });
 
+/** Blur then re-sharpen the alpha channel: rounds pixel corners, keeps steps. */
+function BitRoundFilter() {
+  return (
+    <svg width="0" height="0" className="absolute" aria-hidden="true">
+      <filter
+        id="bit-round"
+        x="-2%"
+        y="-40%"
+        width="104%"
+        height="180%"
+        colorInterpolationFilters="sRGB"
+      >
+        <feGaussianBlur stdDeviation={0.7} />
+        <feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 4 -1.6" />
+      </filter>
+    </svg>
+  );
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -158,28 +183,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${ppNeueBit.variable} ${ppNeueMontrealMono.variable} ${pressStart2P.variable}`}
+      className={`${ppNeueBit.variable} ${ppNeueMontrealMono.variable} ${pressStart2P.variable} ${figtree.variable}`}
     >
-      <body className="antialiased bg-gray-300 min-h-screen">
+      <body className="min-h-screen bg-white text-black antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={organizationLd}
         />
-        <TerminalEasterEgg />
-        <PreloaderWrapper>
-          {/* Animated horse background */}
-          <GallopingHorseFrame />
-
-          {/* Header box */}
-          <header className="relative z-10 mx-8 md:mx-20 lg:mx-32 mt-4 md:mt-6 lg:mt-8 bg-white">
-            <Navbar />
-          </header>
-
-          {/* Main content box - gap created by mt-2 md:mt-3 lg:mt-4 */}
-          <main className="relative z-10 mx-8 md:mx-20 lg:mx-32 mt-2 md:mt-3 lg:mt-4 mb-4 md:mb-6 lg:mb-8 bg-white min-h-[calc(100vh-10rem)] border border-black overflow-hidden">
-            {children}
-          </main>
-        </PreloaderWrapper>
+        <BitRoundFilter />
+        <Navbar />
+        <main className="relative overflow-x-clip">{children}</main>
+        <Footer />
         <Analytics />
       </body>
     </html>

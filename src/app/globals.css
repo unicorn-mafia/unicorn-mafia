@@ -11,12 +11,28 @@ html {
 @theme {
   --text-10xl: 9rem;
   --tracking-tightest: -0.08em;
+
+  /* Design system: flat surfaces, horn accents, black bands for emphasis */
+  --color-fog: #f1f4f8;
+  --color-fog-deep: #e3e8ef;
+  --color-soft: #56606b;
+  --color-horn-purple: #b307eb;
+  --color-horn-blue: #3198f1;
+  --color-horn-mint: #4ef9bd;
+  --color-horn-red: #ee1701;
+  --color-ink: #08090a;
+  --color-ink-soft: #a3a8b0;
+  --breakpoint-tab: 53.8125rem;
+  --breakpoint-wide: 68.75rem;
+  --breakpoint-desk: 75.0625rem;
+  --radius-tile: 20px;
+  --radius-control: 12px;
+  --radius-inner: 8px;
 }
 
 @layer base {
   :root {
-    --font-sans: var(--font-mono);
-    --font-title: var(--font-title);
+    --font-sans: var(--font-read);
     /* --font-deck-pixel comes from Press Start 2P via layout.tsx — do not override */
   }
 
@@ -27,8 +43,13 @@ html {
   }
 
   body {
-    font-family: var(--font-mono);
+    font-family: var(--font-read);
     overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-horn-blue);
+    outline-offset: 3px;
   }
 }
 
@@ -38,7 +59,179 @@ html {
 }
 
 .font-body {
-  font-family: var(--font-mono);
+  font-family: var(--font-read);
+}
+
+@layer components {
+  /*
+   * Bit headlines. The filter (defined in layout.tsx) rounds the pixel corners
+   * but leaves the steps visible. Set the size with text utilities.
+   */
+  .bit,
+  .bit-h,
+  .bit-l,
+  .bit-m {
+    font-family: var(--font-title);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .bit {
+    filter: url(#bit-round);
+  }
+  /* Headings inside a page. Trimmed to cap height and baseline, so gaps
+     measure what they look like */
+  .bit-l,
+  .bit-m {
+    text-box: trim-both cap alphabetic;
+  }
+  /* Smaller sizes turn blotchy on low-density screens, so stay square there */
+  @media (min-resolution: 1.5dppx) {
+    .bit-h,
+    .bit-l,
+    .bit-m {
+      filter: url(#bit-round);
+    }
+  }
+  /* Home section headings. The font sits on a 28-unit grid, so multiples of 14
+     keep every stroke the same width */
+  .bit-h {
+    font-size: 42px;
+    line-height: 42px;
+    letter-spacing: 0;
+  }
+  .bit-l {
+    font-size: 28px;
+    line-height: 30px;
+  }
+  .bit-m {
+    font-size: 24px;
+    line-height: 24px;
+  }
+  @media (min-width: 861px) {
+    .bit-h {
+      font-size: 56px;
+      line-height: 48px;
+    }
+    .bit-l {
+      font-size: 36px;
+      line-height: 36px;
+    }
+    .bit-m {
+      font-size: 28px;
+      line-height: 28px;
+    }
+  }
+
+  /* Page width and side gutters */
+  .wrap {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  /* Every page except home: header, then content */
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+    padding-block: 64px 128px;
+  }
+  @media (min-width: 861px) {
+    .wrap {
+      padding-inline: 48px;
+    }
+    .page {
+      gap: 72px;
+      padding-block: 120px 208px;
+    }
+  }
+
+  /*
+   * Tile whose bottom right corner drops away in pixel steps. --r is the corner
+   * radius and --step the size of one pixel. Browsers without shape() get the
+   * same steps with square corners.
+   */
+  .cut {
+    --r: 20px;
+    --step: 10px;
+    --q: calc(var(--step) * 0.32);
+    border-radius: var(--r);
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - 4 * var(--step)),
+      calc(100% - var(--step)) calc(100% - 4 * var(--step)),
+      calc(100% - var(--step)) calc(100% - 2 * var(--step)),
+      calc(100% - 2 * var(--step)) calc(100% - 2 * var(--step)),
+      calc(100% - 2 * var(--step)) calc(100% - var(--step)),
+      calc(100% - 4 * var(--step)) calc(100% - var(--step)),
+      calc(100% - 4 * var(--step)) 100%,
+      0 100%
+    );
+    clip-path: shape(
+      from var(--r) 0,
+      hline to calc(100% - var(--r)),
+      arc to 100% var(--r) of var(--r) cw,
+      vline to calc(100% - 4 * var(--step) - var(--q)),
+      arc to calc(100% - var(--q)) calc(100% - 4 * var(--step)) of var(--q) cw,
+      hline to calc(100% - var(--step) + var(--q)),
+      arc to calc(100% - var(--step)) calc(100% - 4 * var(--step) + var(--q)) of
+        var(--q) ccw,
+      vline to calc(100% - 2 * var(--step) - var(--q)),
+      arc to calc(100% - var(--step) - var(--q)) calc(100% - 2 * var(--step)) of
+        var(--q) cw,
+      hline to calc(100% - 2 * var(--step) + var(--q)),
+      arc to calc(100% - 2 * var(--step))
+        calc(100% - 2 * var(--step) + var(--q)) of var(--q) ccw,
+      vline to calc(100% - var(--step) - var(--q)),
+      arc to calc(100% - 2 * var(--step) - var(--q)) calc(100% - var(--step)) of
+        var(--q) cw,
+      hline to calc(100% - 4 * var(--step) + var(--q)),
+      arc to calc(100% - 4 * var(--step)) calc(100% - var(--step) + var(--q)) of
+        var(--q) ccw,
+      vline to calc(100% - var(--q)),
+      arc to calc(100% - 4 * var(--step) - var(--q)) 100% of var(--q) cw,
+      hline to var(--r),
+      arc to 0 calc(100% - var(--r)) of var(--r) cw,
+      vline to var(--r),
+      arc to var(--r) 0 of var(--r) cw,
+      close
+    );
+  }
+  /* The clip would hide an outline drawn outside the tile */
+  .cut:focus-visible {
+    outline-offset: -6px;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 99px;
+    background: #000;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 24px;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .pill:hover {
+    background: #2b333d;
+  }
+  .pill:disabled {
+    background: var(--color-fog-deep);
+    color: var(--color-soft);
+    cursor: not-allowed;
+  }
+  .pill-light {
+    background: #fff;
+    color: #000;
+  }
+  .pill-light:hover {
+    background: var(--color-fog-deep);
+  }
 }
 
 /* Gradient text styling */
@@ -55,71 +248,6 @@ html {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-
-/* Nav link */
-.nav-link {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition:
-    color 0.2s ease,
-    font-weight 0.15s ease;
-}
-
-.nav-link:hover,
-.nav-link:focus-visible,
-.nav-link:active {
-  color: rgb(0 0 0 / 0.88);
-  font-weight: 700;
-}
-
-/* Infinite scroll carousel animation */
-@keyframes scroll-left {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-scroll-left {
-  animation: scroll-left 40s linear infinite;
-}
-
-.animate-scroll-left:hover {
-  animation-play-state: paused;
-}
-
-/* Keyboard shortcut badge — always black/neutral; bold on hover / press / focus */
-.keyboard-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.125rem 0.375rem;
-  font-size: 0.625rem;
-  font-weight: 500;
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.025em;
-  border: 2px solid rgb(0 0 0 / 0.22);
-  border-radius: 0.25rem;
-  color: rgb(0 0 0 / 0.45);
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease,
-    font-weight 0.15s ease,
-    opacity 0.2s ease;
-}
-
-.nav-link:hover .keyboard-badge,
-.nav-link:focus-visible .keyboard-badge,
-.nav-link:active .keyboard-badge {
-  color: #000000;
-  border-color: #000000;
-  font-weight: 700;
-  opacity: 1;
 }
 
 @theme inline {
@@ -241,83 +369,36 @@ html {
   }
 }
 
+/* Logo strip on the home page */
+/* Sections fade up as they are reached. See reveal/reveal.tsx */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  [data-reveal="waiting"] {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+
+@keyframes logo-strip {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
 /* Team deck (/t) — card typography + animations (unicorn-whisperer-studio) */
 .team-deck-root .font-deck-pixel {
   font-family: var(--font-deck-pixel), monospace;
-}
-
-/* Home page — whisperer-studio style pixel headings */
-.home-page-root .font-deck-pixel {
-  font-family: var(--font-deck-pixel), monospace;
-}
-
-/* Pixel-art retro game buttons — rounded bevel style */
-.home-page-root .home-cta-link {
-  --cta: 280 80% 52%;
-  --cta-light: hsl(var(--cta) / 0.55);
-  --cta-dark: hsl(var(--cta));
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background-color: hsl(var(--cta));
-  color: #fff;
-  font-weight: 700;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
-  image-rendering: pixelated;
-  /* Pixel-rounded corners */
-  border-radius: 6px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  outline: none;
-  /* Outer dark border */
-  border: 3px solid #000;
-  /* Inner bevel: top/left bright highlight, bottom/right dark shadow */
-  box-shadow:
-    inset 3px 3px 0 0 hsl(var(--cta) / 1),
-    inset -3px -3px 0 0 hsl(var(--cta) / 0.35),
-    inset 0 0 0 1px hsl(0 0% 100% / 0.35),
-    4px 4px 0 0 #000;
-  transition:
-    box-shadow 0.05s steps(1),
-    transform 0.05s steps(1);
-}
-
-/* Bright top-left highlight stripe */
-.home-page-root .home-cta-link::before {
-  content: “”;
-  position: absolute;
-  inset: 2px;
-  border-radius: 3px;
-  background: linear-gradient(
-    135deg,
-    hsl(0 0% 100% / 0.28) 0%,
-    transparent 50%
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-
-.home-page-root .home-cta-link > * {
-  position: relative;
-  z-index: 2;
-}
-
-.home-page-root .home-cta-link:hover {
-  transform: translate(1px, 1px);
-  box-shadow:
-    inset 3px 3px 0 0 hsl(var(--cta) / 1),
-    inset -3px -3px 0 0 hsl(var(--cta) / 0.35),
-    inset 0 0 0 1px hsl(0 0% 100% / 0.35),
-    3px 3px 0 0 #000;
-}
-
-.home-page-root .home-cta-link:active {
-  transform: translate(3px, 3px);
-  box-shadow:
-    inset 3px 3px 0 0 hsl(var(--cta) / 0.5),
-    inset -3px -3px 0 0 hsl(var(--cta) / 0.6),
-    1px 1px 0 0 #000;
 }
 
 @keyframes retro-blink {

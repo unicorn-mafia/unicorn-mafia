@@ -1,50 +1,65 @@
-"use client";
-
-import React from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { cn } from "@/lib/utils";
 import type { Sponsor } from "../../_data/sponsors";
 
 interface SponsorCardProps {
   sponsor: Sponsor;
+  showLabel?: boolean;
 }
 
-export function SponsorCard({ sponsor }: SponsorCardProps) {
+export function SponsorCard({ sponsor, showLabel }: SponsorCardProps) {
   return (
-    <Link
+    <a
       href={sponsor.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="block aspect-square border border-neutral-600 bg-neutral-50 hover:bg-neutral-100 transition-colors group"
+      className="group relative flex aspect-square flex-col rounded-tile bg-fog p-4 hover:bg-fog-deep focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-black"
     >
-      <div className="h-full flex flex-col">
-        <div className="flex-1 flex items-center justify-center p-4">
-          {sponsor.logo ? (
-            // Logos with a logoSize override are square files with wide padding,
-            // so they need the whole tile to read at the same size as the rest.
-            <div
-              className={`relative ${sponsor.logoSize ? "w-full h-full scale-125" : "w-[128px] h-[30px]"}`}
-            >
-              <Image
-                src={sponsor.logo}
-                alt={`${sponsor.name} logo`}
-                fill
-                className="object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
-              />
-            </div>
-          ) : (
-            <span className="font-title text-lg tracking-tight text-center text-neutral-900">
-              {sponsor.name}
-            </span>
-          )}
-        </div>
-
-        <div className="border-t border-neutral-400 px-1 py-2 text-center">
-          <h3 className="text-[10px] font-body font-medium text-neutral-900 tracking-wide leading-none truncate group-hover:text-neutral-700">
-            {sponsor.name.toUpperCase()}
-          </h3>
-        </div>
+      {showLabel && sponsor.label && (
+        <span className="absolute top-4 left-4 flex items-center gap-2 text-sm leading-4 font-medium">
+          <span
+            className="size-2 rounded-[2px]"
+            style={{ backgroundColor: sponsor.label.color }}
+          />
+          {sponsor.label.text}
+        </span>
+      )}
+      <div className="flex min-h-0 flex-1 items-center justify-center">
+        {sponsor.logo ? (
+          // Padded logos need the whole tile to read at the same size as the
+          // rest. Multiply hides the white background some of the files have.
+          <div
+            className={cn(
+              "relative mix-blend-multiply",
+              !sponsor.logoFit && "h-8 w-32 max-w-full",
+              sponsor.logoFit === "padded" && "size-full",
+              sponsor.logoFit === "mark" && "size-20",
+              sponsor.logoFit === "solid" &&
+                "size-20 overflow-hidden rounded-inner md:size-24",
+            )}
+          >
+            <Image
+              src={sponsor.logo}
+              alt=""
+              fill
+              sizes="256px"
+              className="object-contain grayscale transition-[filter] group-hover:grayscale-0"
+            />
+          </div>
+        ) : (
+          <span aria-hidden="true" className="bit-m text-center">
+            {sponsor.name}
+          </span>
+        )}
       </div>
-    </Link>
+      <h3
+        className={cn(
+          "truncate text-center text-sm leading-4 font-medium",
+          !sponsor.logo && "sr-only",
+        )}
+      >
+        {sponsor.name}
+      </h3>
+    </a>
   );
 }

@@ -6,7 +6,7 @@ import eslintConfigPrettier from "eslint-config-prettier";
 
 export default tseslint.config(
   {
-    ignores: [".next/", "next-env.d.ts", "scripts/"],
+    ignores: [".next/", "next-env.d.ts", "scripts/", "design/"],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

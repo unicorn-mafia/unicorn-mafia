@@ -14,11 +14,11 @@ const BIRTHDAY_APP_URL =
 
 export default function BirthdayPage() {
   return (
-    <div className="w-full h-[calc(100vh-10rem)] min-h-[calc(100vh-10rem)] bg-black">
+    <div className="h-[calc(100dvh-8rem)] min-h-[480px] wrap pb-16">
       <iframe
         title="Unicorn Mafia Birthday"
         src={BIRTHDAY_APP_URL}
-        className="w-full h-full border-0"
+        className="size-full rounded-tile border-0 bg-black"
         allow="camera *; microphone *; clipboard-write *; fullscreen *"
       />
     </div>
