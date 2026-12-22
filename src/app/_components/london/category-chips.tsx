@@ -39,16 +39,20 @@ export function CategoryChips({
             aria-pressed={on}
             onClick={() => onToggle(cat)}
             className={cn(
-              "flex h-10 cursor-pointer items-center gap-2 rounded-control px-4 text-sm font-semibold focus-visible:outline-3 focus-visible:outline-black",
-              onFog ? "bg-white" : "bg-fog",
-              !on && "text-soft line-through",
+              "flex cursor-pointer items-center rounded-full font-semibold",
+              onFog
+                ? "gap-2 px-4 py-2 text-[15px]/6"
+                : "gap-2.5 px-5 py-2.5 text-base/[26px]",
+              on
+                ? onFog
+                  ? "bg-white"
+                  : "bg-fog"
+                : "text-soft inset-ring inset-ring-black/14",
             )}
           >
             <span
-              className="size-2 rounded-[2px]"
-              style={{
-                backgroundColor: on ? CATEGORY_META[cat].color : "#a3a3a3",
-              }}
+              className={cn("size-3 rounded-[3px]", !on && "opacity-30")}
+              style={{ backgroundColor: CATEGORY_META[cat].color }}
             />
             {CATEGORY_META[cat].label}
             <span className="font-normal text-soft">

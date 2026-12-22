@@ -26,7 +26,7 @@ const CATEGORY_ORDER: LocationCategory[] = [
 ];
 
 const FIELD =
-  "h-12 w-full min-w-0 rounded-inner bg-white px-4 text-base placeholder:text-soft focus:outline-3 focus:outline-horn-blue";
+  "h-13 w-full min-w-0 rounded-control bg-white px-4 text-base outline-none placeholder:text-soft focus:inset-ring-2 focus:inset-ring-black";
 
 export function Sidebar({
   locations,
@@ -138,7 +138,7 @@ export function Sidebar({
   }, [onSearchArea]);
 
   return (
-    <div className="flex h-full flex-col gap-4 rounded-tile bg-fog p-4">
+    <div className="flex h-full flex-col gap-4 rounded-[32px] bg-fog p-5">
       <form onSubmit={handlePostcodeSearch}>
         <label
           htmlFor="map-postcode"
@@ -159,7 +159,7 @@ export function Sidebar({
           <button
             type="submit"
             disabled={searching}
-            className="pill shrink-0 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-black"
+            className="pill shrink-0 px-5"
           >
             {searching ? "Finding" : "Go"}
           </button>
@@ -214,7 +214,7 @@ export function Sidebar({
                   aria-pressed={selectedLocation?.id === loc.id}
                   onClick={() => onSelectLocation(loc)}
                   className={cn(
-                    "flex w-full cursor-pointer items-start gap-3 rounded-inner px-4 py-3 text-left hover:bg-fog-deep focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-black",
+                    "flex w-full cursor-pointer items-start gap-3 rounded-control px-4 py-3 text-left hover:bg-fog-deep focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-black",
                     selectedLocation?.id === loc.id && "bg-white",
                   )}
                 >

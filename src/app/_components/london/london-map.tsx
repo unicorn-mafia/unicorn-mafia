@@ -4,17 +4,48 @@ import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { LondonLocation, LocationCategory } from "../../_types/london";
+import { cn } from "@/lib/utils";
 import { CATEGORY_META } from "../../_types/london";
 
 interface LondonMapProps {
   locations: LondonLocation[];
   activeCategories: Set<LocationCategory>;
   selectedLocation: LondonLocation | null;
-  onSelectLocation: (loc: LondonLocation | null) => void;
+  onSelectLocation: (loc: LondonLocation) => void;
+  /** Middle of the searched area, drawn as a circle. */
   searchCenter: { lat: number; lng: number } | null;
-  venueEventCounts: Map<string, number>;
-  highlightedVenueId: string | null;
+  searchRadius: number;
+  nearbyIds: Set<string>;
 }
+
+/** Rough line of the river, west to east. It is the only thing drawn under the
+ * places, so the map needs no tile service. */
+const THAMES: [number, number][] = [
+  [51.468, -0.24],
+  [51.487, -0.222],
+  [51.466, -0.196],
+  [51.482, -0.178],
+  [51.485, -0.15],
+  [51.487, -0.129],
+  [51.5, -0.123],
+  [51.508, -0.117],
+  [51.5095, -0.098],
+  [51.506, -0.077],
+  [51.502, -0.06],
+  [51.508, -0.046],
+  [51.505, -0.032],
+  [51.49, -0.028],
+  [51.484, -0.01],
+  [51.495, -0.002],
+  [51.506, 0.003],
+  [51.495, 0.02],
+];
+
+/** Shown when the page opens. */
+const CENTRAL_LONDON = L.latLngBounds([51.487, -0.215], [51.552, -0.005]);
+
+const reducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function LondonMap({
   locations,
@@ -22,144 +53,87 @@ export default function LondonMap({
   selectedLocation,
   onSelectLocation,
   searchCenter,
-  venueEventCounts,
-  highlightedVenueId,
+  searchRadius,
+  nearbyIds,
 }: LondonMapProps) {
   const mapRef = useRef<L.Map | null>(null);
-  const markersRef = useRef<Map<string, L.CircleMarker>>(new Map());
-  const ringsRef = useRef<Map<string, L.CircleMarker>>(new Map());
-  const searchCircleRef = useRef<L.Circle | null>(null);
+  const markersRef = useRef<L.LayerGroup | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Initialize map
   useEffect(() => {
-    if (!containerRef.current || mapRef.current) return;
+    if (!containerRef.current) return;
 
     const map = L.map(containerRef.current, {
-      center: [51.52, -0.09],
-      zoom: 13,
       zoomControl: false,
       attributionControl: false,
+      // Let the page scroll when the pointer is over the map
+      scrollWheelZoom: false,
+      zoomSnap: 0,
+      maxZoom: 16,
+      maxBoundsViscosity: 1,
     });
 
-    L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-      { maxZoom: 19 },
-    ).addTo(map);
-
+    const river = L.polyline(THAMES, {
+      color: "#dbe3ec",
+      interactive: false,
+    }).addTo(map);
+    markersRef.current = L.layerGroup().addTo(map);
     L.control.zoom({ position: "bottomright" }).addTo(map);
     mapRef.current = map;
 
-    const observer = new ResizeObserver(() => map.invalidateSize());
+    // Fits central London to the box, and stops the map from leaving it
+    const fit = () => {
+      map.invalidateSize({ animate: false });
+      map.setMinZoom(0);
+      map.setMaxBounds(undefined);
+      map.fitBounds(CENTRAL_LONDON, { animate: false });
+      map.setMinZoom(map.getZoom());
+      map.setMaxBounds(map.getBounds());
+      river.setStyle({ weight: map.getSize().x < 700 ? 10 : 18 });
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
     observer.observe(containerRef.current);
 
     return () => {
       observer.disconnect();
       map.remove();
       mapRef.current = null;
+      markersRef.current = null;
     };
   }, []);
 
-  // Update markers
   useEffect(() => {
-    const map = mapRef.current;
-    if (!map) return;
+    const markers = markersRef.current;
+    if (!markers) return;
+    markers.clearLayers();
 
-    markersRef.current.forEach((m) => m.remove());
-    markersRef.current.clear();
-    ringsRef.current.forEach((m) => m.remove());
-    ringsRef.current.clear();
-
-    // Only show permanent location categories (not events)
-    const filtered = locations.filter(
-      (loc) => loc.category !== "events" && activeCategories.has(loc.category),
-    );
-
-    // Check proximity to search center
-    const inRadius = new Set<string>();
-    if (searchCenter) {
-      const center = L.latLng(searchCenter.lat, searchCenter.lng);
-      for (const loc of filtered) {
-        if (center.distanceTo(L.latLng(loc.lat, loc.lng)) <= 1500) {
-          inRadius.add(loc.id);
-        }
-      }
-    }
-
-    for (const loc of filtered) {
-      const meta = CATEGORY_META[loc.category];
+    for (const loc of locations) {
+      if (!activeCategories.has(loc.category)) continue;
       const isSelected = selectedLocation?.id === loc.id;
-      const isHighlighted = highlightedVenueId === loc.id;
-      const isNearby = inRadius.has(loc.id);
-      const dimmed = searchCenter && !isNearby && !isSelected;
-      const hasEvents = (venueEventCounts.get(loc.id) || 0) > 0;
-
-      // Event ring — outer halo for venues with upcoming events
-      if (hasEvents && !dimmed) {
-        const ring = L.circleMarker([loc.lat, loc.lng], {
-          radius: isHighlighted ? 18 : 14,
-          fillColor: "#F59E0B",
-          fillOpacity: isHighlighted ? 0.15 : 0.08,
-          color: "#F59E0B",
-          weight: isHighlighted ? 2 : 1.5,
-          opacity: isHighlighted ? 0.8 : 0.4,
-          className: isHighlighted
-            ? "london-venue-ring-active"
-            : "london-venue-ring",
-        });
-        ring.addTo(map);
-        ringsRef.current.set(`ring-${loc.id}`, ring);
-      }
-
-      // Main marker
-      const marker = L.circleMarker([loc.lat, loc.lng], {
-        radius: isSelected ? 10 : isHighlighted ? 10 : isNearby ? 9 : 7,
-        fillColor: meta.color,
-        fillOpacity: dimmed ? 0.2 : isSelected || isHighlighted ? 1 : 0.85,
-        color:
-          isSelected || isHighlighted
-            ? "#000"
-            : isNearby
-              ? "#000"
-              : "rgba(0,0,0,0.2)",
-        weight: isSelected || isHighlighted ? 2.5 : isNearby ? 2 : 1,
-        opacity: dimmed ? 0.3 : 1,
+      const marker = L.marker([loc.lat, loc.lng], {
+        icon: L.divIcon({
+          className: cn(
+            "london-pin",
+            isSelected && "london-pin-on",
+            searchCenter &&
+              !isSelected &&
+              !nearbyIds.has(loc.id) &&
+              "london-pin-far",
+          ),
+          html: `<span style="background:${CATEGORY_META[loc.category].color}"></span>`,
+          iconSize: [20, 20],
+        }),
+        zIndexOffset: isSelected ? 1000 : 0,
       });
-
-      const eventCount = venueEventCounts.get(loc.id) || 0;
-      const tooltipText =
-        eventCount > 0
-          ? `${loc.name}, ${eventCount} upcoming event${eventCount > 1 ? "s" : ""}`
-          : loc.name;
-
-      marker.bindTooltip(tooltipText, {
+      marker.bindTooltip(loc.name, {
         className: "london-map-tooltip",
         direction: "top",
         offset: [0, -8],
       });
-
       marker.on("click", () => onSelectLocation(loc));
-
-      marker.on("mouseover", () => {
-        if (!isSelected) {
-          marker.setRadius(10);
-          marker.setStyle({ weight: 2, color: "#000", fillOpacity: 1 });
-        }
-      });
-
-      marker.on("mouseout", () => {
-        if (!isSelected) {
-          marker.setRadius(isHighlighted ? 10 : isNearby ? 9 : 7);
-          marker.setStyle({
-            weight: isHighlighted ? 2.5 : isNearby ? 2 : 1,
-            color: isHighlighted || isNearby ? "#000" : "rgba(0,0,0,0.2)",
-            fillOpacity: dimmed ? 0.2 : 0.85,
-          });
-        }
-      });
-
-      marker.addTo(map);
-      markersRef.current.set(loc.id, marker);
+      marker.addTo(markers);
+      marker.getElement()?.setAttribute("aria-label", loc.name);
     }
   }, [
     locations,
@@ -167,51 +141,71 @@ export default function LondonMap({
     selectedLocation,
     onSelectLocation,
     searchCenter,
-    venueEventCounts,
-    highlightedVenueId,
+    nearbyIds,
   ]);
 
-  // Search area circle
+  // Move to the searched area, and back out when it is cleared
   useEffect(() => {
     const map = mapRef.current;
-    if (!map) return;
+    if (!map || !searchCenter) return;
+    const circle = L.circle([searchCenter.lat, searchCenter.lng], {
+      radius: searchRadius,
+      color: "#000",
+      weight: 2,
+      dashArray: "6 6",
+      fillOpacity: 0.04,
+      interactive: false,
+    }).addTo(map);
+    map.flyToBounds(circle.getBounds(), {
+      duration: 0.6,
+      animate: !reducedMotion(),
+    });
+    return () => {
+      circle.remove();
+      // The map itself may already be gone when leaving the page
+      if (mapRef.current)
+        map.fitBounds(CENTRAL_LONDON, { animate: !reducedMotion() });
+    };
+  }, [searchCenter, searchRadius]);
 
-    if (searchCircleRef.current) {
-      searchCircleRef.current.remove();
-      searchCircleRef.current = null;
-    }
-
-    if (searchCenter) {
-      const circle = L.circle([searchCenter.lat, searchCenter.lng], {
-        radius: 1500,
-        color: "#B307EB",
-        weight: 2,
-        opacity: 0.6,
-        fillColor: "#B307EB",
-        fillOpacity: 0.06,
-        dashArray: "6 4",
-        className: "london-search-circle",
-      });
-      circle.addTo(map);
-      searchCircleRef.current = circle;
-      map.flyTo([searchCenter.lat, searchCenter.lng], 14, { duration: 0.8 });
-    }
-  }, [searchCenter]);
-
-  // Pan to selected
+  // Bring a place picked from the list into view
   useEffect(() => {
-    if (selectedLocation && mapRef.current) {
-      mapRef.current.flyTo([selectedLocation.lat, selectedLocation.lng], 15, {
-        duration: 0.6,
-      });
-    }
+    const map = mapRef.current;
+    if (!map || !selectedLocation) return;
+    map.flyTo(
+      [selectedLocation.lat, selectedLocation.lng],
+      Math.max(map.getZoom(), map.getMinZoom() + 1),
+      { duration: 0.6, animate: !reducedMotion() },
+    );
   }, [selectedLocation]);
 
   return (
     <>
       <style>{`
-        .leaflet-overlay-pane svg {
-          overflow: hidden !important;
+        .london-pin {
+          display: grid;
+          place-items: center;
+        }
+        .london-pin span {
+          width: 12px;
+          height: 12px;
+          border-radius: 2.5px;
+        }
+        .london-pin:hover span,
+        .london-pin-on span {
+          width: 16px;
+          height: 16px;
+          box-shadow: 0 0 0 2px #000;
+        }
+        .london-pin-far {
+          opacity: 0.25;
+        }
+        @media (max-width: 860px) {
+          .london-pin span {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+          }
         }
         .london-map-tooltip {
           background: #000;
@@ -221,7 +215,7 @@ export default function LondonMap({
           font-size: 14px;
           font-weight: 500;
           padding: 6px 12px;
-          border-radius: 9999px;
+          border-radius: 8px;
           box-shadow: none;
         }
         .london-map-tooltip::before {
@@ -229,7 +223,7 @@ export default function LondonMap({
         }
         .leaflet-control-zoom {
           border: none !important;
-          border-radius: 9999px;
+          border-radius: 12px;
           overflow: hidden;
           margin: 0 16px 16px 0 !important;
         }
@@ -245,29 +239,13 @@ export default function LondonMap({
         .leaflet-control-zoom a:hover {
           background: #e3e8ef !important;
         }
-        @keyframes venueRingPulse {
-          0%, 100% { stroke-opacity: 0.4; fill-opacity: 0.08; }
-          50% { stroke-opacity: 0.2; fill-opacity: 0.03; }
-        }
-        .london-venue-ring {
-          animation: venueRingPulse 3s ease-in-out infinite;
-        }
-        @keyframes venueRingActive {
-          0%, 100% { stroke-opacity: 0.8; fill-opacity: 0.15; }
-          50% { stroke-opacity: 0.5; fill-opacity: 0.08; }
-        }
-        .london-venue-ring-active {
-          animation: venueRingActive 1.5s ease-in-out infinite;
-        }
-        @keyframes searchGlow {
-          0%, 100% { stroke-opacity: 0.6; }
-          50% { stroke-opacity: 0.3; }
-        }
-        .london-search-circle {
-          animation: searchGlow 3s ease-in-out infinite;
-        }
       `}</style>
-      <div ref={containerRef} className="size-full !bg-fog" />
+      <div
+        ref={containerRef}
+        role="group"
+        aria-label="Map of places in London"
+        className="size-full !bg-fog"
+      />
     </>
   );
 }
