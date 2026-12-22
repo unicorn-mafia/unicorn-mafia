@@ -955,3 +955,62 @@ footer .wrap {
     margin-top: 64px;
   }
 }
+
+/* Light mode */
+:root {
+  --river: #1b1c1f;
+}
+.theme {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9;
+  padding: 10px 18px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--page);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.light {
+  --page: #fff;
+  --ink: #000;
+  --soft: #56606b;
+  --tile: #f1f4f8;
+  --line: rgba(0, 0, 0, 0.14);
+  --river: #dbe3ec;
+}
+.light .stats span {
+  color: var(--soft);
+}
+.light .stats a:hover span,
+.light .links a:hover {
+  color: #000;
+}
+.light .btn {
+  background: #000;
+  color: #fff;
+}
+.light .btn:hover {
+  background: #2b3036;
+}
+.light .strip img {
+  filter: brightness(0);
+}
+.light .tiles img {
+  filter: invert(1);
+}
+.light #map {
+  background: #f1f4f8;
+}
+.light .word text {
+  fill: #e0e6ee;
+}
+.light .trip:last-child {
+  --c: #c4cfdb !important;
+}
+.light .trip .art {
+  mask-image: none;
+}

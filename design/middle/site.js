@@ -24,8 +24,8 @@ const markCells = (ink, horn = true) =>
       )
       .join(""),
   ).join("");
-$(".nav .mark").innerHTML = markCells("#f7f8f8");
-$(".ghost").innerHTML = markCells("#fff", false);
+$(".nav .mark").innerHTML = markCells("currentColor");
+$(".ghost").innerHTML = markCells("currentColor", false);
 
 const LOGOS = [
   ["anthropic", 20],
@@ -100,7 +100,7 @@ function london() {
     py = (y) => h / 2 - (y - 51.5195) * k;
   svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
   svg.innerHTML =
-    `<path d="M${THAMES.map(([x, y]) => px(x).toFixed(1) + " " + py(y).toFixed(1)).join("L")}" fill="none" stroke="#1b1c1f" stroke-width="${r * 3}"/>` +
+    `<path d="M${THAMES.map(([x, y]) => px(x).toFixed(1) + " " + py(y).toFixed(1)).join("L")}" fill="none" stroke="var(--river)" stroke-width="${r * 3}"/>` +
     PLACES.map((p, i) =>
       off.has(p.c)
         ? ""
@@ -144,3 +144,20 @@ $$('a[href="#"]').forEach((a) =>
 addEventListener("hashchange", go);
 addEventListener("resize", paint);
 go();
+
+/* Mockup only: compare light and dark */
+const root = document.documentElement,
+  themeButton = $(".theme");
+function theme(light) {
+  root.classList.toggle("light", light);
+  themeButton.textContent = light ? "Dark mode" : "Light mode";
+  try {
+    localStorage.setItem("light", light ? "1" : "");
+  } catch {}
+}
+let saved = "";
+try {
+  saved = localStorage.getItem("light");
+} catch {}
+theme(Boolean(saved));
+themeButton.onclick = () => theme(!root.classList.contains("light"));
