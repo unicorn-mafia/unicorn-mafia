@@ -51,56 +51,6 @@ const tiles = (a) => a.map((n) => `<span class="cut">${n}</span>`).join("");
 $("#companies-list").innerHTML = tiles(COMPANIES);
 $("#sponsors-list").innerHTML = tiles(SPONSORS);
 
-/* Contribution graph. Cells drop out towards the bottom instead of fading. */
-const noise = (x, y) => {
-  const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
-  return s - Math.floor(s);
-};
-function graph() {
-  const cv = $(".field canvas"),
-    w = cv.clientWidth,
-    h = cv.clientHeight,
-    d = devicePixelRatio || 1;
-  if (!w) return;
-  cv.width = w * d;
-  cv.height = h * d;
-  const g = cv.getContext("2d");
-  g.scale(d, d);
-  const small = w < 700,
-    size = small ? 20 : 26,
-    cols = Math.ceil(w / size),
-    rows = Math.floor(h / size),
-    greys = ["#101113", "#101113", "#141517", "#191a1d", "#222327"],
-    colors = Object.values(HORN);
-  const left = small ? 3 : Math.max(3, Math.round((w - 1248) / 2 / size)),
-    top = small ? 6 : 4;
-  for (let y = 0; y < rows; y++)
-    for (let x = 0; x < cols; x++) {
-      const mx = x - left,
-        my = y - top,
-        m = MARK[my]?.[mx],
-        dx = mx - 9;
-      let c = greys[Math.floor(noise(x, y) * 5)];
-      if (mx >= -1 && mx <= 10 && my >= -1 && my <= 11) c = greys[0];
-      if (m && m !== ".") c = HORN[m] || "#f7f8f8";
-      else {
-        const path = top + Math.sin(dx * 0.35) * 2 + dx * 0.12;
-        const spark =
-          dx > 1 &&
-          y * size > (small ? 100 : 72) &&
-          Math.abs(y - path) < 1.2 + dx * 0.13 &&
-          noise(x + 9, y + 3) < 0.5 - Math.hypot(dx, (top - y) * 2) * 0.014;
-        if (spark) c = colors[Math.floor(noise(y, x) * 4)];
-        else if (noise(x + 31, y + 17) < (y - rows * 0.5) / (rows * 0.5))
-          continue;
-      }
-      g.fillStyle = c;
-      g.beginPath();
-      g.roundRect(x * size, y * size, size - 4, size - 4, size * 0.22);
-      g.fill();
-    }
-}
-
 /* London, plotted from the real place list */
 const KINDS = [
   ["coworking", "Co-working", HORN.m],
@@ -180,7 +130,6 @@ function go() {
   paint();
 }
 function paint() {
-  if (document.body.dataset.view === "home") graph();
   if (document.body.dataset.view === "london") london();
 }
 $$('a[href="#"]').forEach((a) =>
