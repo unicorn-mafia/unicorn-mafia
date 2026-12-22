@@ -1040,3 +1040,49 @@ footer .wrap {
 .light .theme {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4);
 }
+
+/* Footer question fades out along the line, or down the lines on phones */
+.ask h2 {
+  mask-image: linear-gradient(90deg, #000 25%, rgba(0, 0, 0, 0.22));
+}
+@media (max-width: 860px) {
+  .ask h2 {
+    mask-image: linear-gradient(170deg, #000 25%, rgba(0, 0, 0, 0.28));
+  }
+}
+
+/* Menu and headline together fill 90% of the screen, headline centred in that space */
+.hero {
+  --nav: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: calc(90vh - var(--nav));
+  min-height: calc(90svh - var(--nav));
+  padding-block: 48px max(48px, var(--nav));
+}
+@media (max-width: 860px) {
+  .hero {
+    --nav: 80px;
+  }
+}
+
+/* Home stats: three equal, centred columns */
+.gutter .stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: center;
+}
+.gutter .stats span {
+  max-width: none;
+  text-wrap: balance;
+}
+@media (max-width: 860px) {
+  .gutter .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gutter .stats span {
+    max-width: 14em;
+    margin-inline: auto;
+  }
+}
