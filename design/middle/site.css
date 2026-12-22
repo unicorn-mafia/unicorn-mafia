@@ -1014,3 +1014,29 @@ footer .wrap {
 .light .trip .art {
   mask-image: none;
 }
+
+/* Light mode keeps two dark bands: home stats and footer */
+.light .gutter .band,
+.light footer {
+  --ink: #f7f8f8;
+  --soft: #a3a8b0;
+  background: #08090a;
+  color: var(--ink);
+}
+.light .gutter .stats a:hover span,
+.light footer .links a:hover {
+  color: #fff;
+}
+.light footer .btn {
+  background: #fff;
+  color: #000;
+}
+.light footer .btn:hover {
+  background: #d9dce1;
+}
+.light .word text {
+  fill: #1d1f22;
+}
+.light .theme {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
