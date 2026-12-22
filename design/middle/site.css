@@ -1086,3 +1086,27 @@ footer .wrap {
     margin-inline: auto;
   }
 }
+
+/* Home sits on one centre line */
+.hero {
+  align-items: center;
+  text-align: center;
+}
+.about {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 48px;
+  text-align: center;
+}
+.about p {
+  max-width: 27em;
+  text-wrap: balance;
+}
+.from h2 {
+  text-align: center;
+}
+@media (max-width: 860px) {
+  .about {
+    gap: 32px;
+  }
+}
