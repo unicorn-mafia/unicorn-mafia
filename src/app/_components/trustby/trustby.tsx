@@ -30,30 +30,49 @@ const companies = [
   { name: "UCL", logo: "/companies/ucl.svg", height: 30 },
 ];
 
+function Strip({ copy }: { copy?: boolean }) {
+  return (
+    <ul
+      aria-hidden={copy}
+      className={cn(
+        "flex h-18 flex-none animate-[logo-strip_84s_linear_infinite] items-center gap-14 pr-14 group-hover:[animation-play-state:paused] motion-reduce:animate-none tab:gap-24 tab:pr-24",
+        copy && "motion-reduce:hidden",
+      )}
+    >
+      {companies.map((c) => (
+        <li key={c.name} className="flex-none">
+          <Image
+            src={c.logo}
+            alt={copy ? "" : c.name}
+            width={160}
+            height={c.height}
+            unoptimized
+            // Lazy loading would change widths while the strip moves
+            loading="eager"
+            className={cn(
+              "w-auto max-w-none opacity-85",
+              c.detailed ? "grayscale" : "brightness-0",
+            )}
+            style={{ height: c.height }}
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function TrustBy() {
   return (
-    <section>
-      <h2 className="text-center text-2xl font-medium leading-8 text-soft">
+    <section className="pb-32 tab:pb-52">
+      <h2 className="wrap bit text-[28px]/[30px] tab:text-[36px]/9">
         Our hackers come from
       </h2>
-      <ul className="mt-6 grid grid-cols-2 items-center gap-x-8 gap-y-6 md:grid-cols-4 wide:grid-cols-7">
-        {companies.map((c) => (
-          <li key={c.name} className="flex justify-center">
-            <Image
-              src={c.logo}
-              alt={c.name}
-              width={160}
-              height={c.height}
-              unoptimized
-              className={cn(
-                "w-auto max-w-full object-contain",
-                c.detailed ? "grayscale" : "brightness-0",
-              )}
-              style={{ height: c.height }}
-            />
-          </li>
-        ))}
-      </ul>
+      {/* Two extra copies keep very wide screens full while it loops */}
+      <div className="group mt-14 flex overflow-hidden motion-reduce:overflow-x-auto">
+        <Strip />
+        <Strip copy />
+        <Strip copy />
+      </div>
     </section>
   );
 }
