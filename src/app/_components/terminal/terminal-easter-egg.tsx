@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
+import { isHidden } from "../../_lib/hidden-pages";
 
 const ASCII_ART = `██╗   ██╗███╗   ██╗██╗ ██████╗ ██████╗ ██████╗ ███╗   ██╗    ███╗   ███╗ █████╗ ███████╗██╗ █████╗
 ██║   ██║████╗  ██║██║██╔════╝██╔═══██╗██╔══██╗████╗  ██║    ████╗ ████║██╔══██╗██╔════╝██║██╔══██╗
@@ -254,7 +255,7 @@ type HistoryItem = {
   output: string;
 };
 
-const routes: Record<string, { path: string; description: string }> = {
+const allRoutes: Record<string, { path: string; description: string }> = {
   hackathons: { path: "/h", description: "hackathon wins by mafia members" },
   team: { path: "/t", description: "team page" },
   companies: { path: "/c", description: "companies built by the community" },
@@ -262,6 +263,10 @@ const routes: Record<string, { path: string; description: string }> = {
   contact: { path: "/#contact", description: "get in touch" },
   home: { path: "/", description: "main page" },
 };
+
+const routes = Object.fromEntries(
+  Object.entries(allRoutes).filter(([, route]) => !isHidden(route.path)),
+);
 
 const staticCommands: Record<string, string> = {
   help: `available commands:

@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
+import { HIDDEN_PAGES } from "./src/app/_lib/hidden-pages";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return HIDDEN_PAGES.map((page) => ({
+      source: `${page}/:path*`,
+      destination: "/",
+      permanent: false,
+    }));
+  },
   async rewrites() {
     return [
       {

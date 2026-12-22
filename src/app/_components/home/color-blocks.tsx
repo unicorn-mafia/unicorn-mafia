@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { isHidden } from "../../_lib/hidden-pages";
 import PixelArt, { ICONS } from "../pixel/pixel-art";
 
 const BLOCKS = [
@@ -9,29 +10,53 @@ const BLOCKS = [
     text: "London tech events, including the ones we host.",
     href: "/e",
     icon: ICONS.calendar,
-    color: "bg-horn-blue",
   },
   {
     title: "1,000+ devs",
     text: "Developers and founders. Meet the team behind it.",
     href: "/t",
     icon: ICONS.people,
-    color: "bg-horn-mint",
   },
   {
     title: "Demo nights",
     text: "Members show what they have built.",
     href: "/d",
     icon: ICONS.screen,
-    color: "bg-horn-red text-white",
   },
   {
     title: "30+ companies",
     text: "Founded or run by our members.",
     href: "/c",
     icon: ICONS.rocket,
-    color: "bg-fog",
   },
+  // These fill in while pages above are hidden.
+  {
+    title: "London map",
+    text: "Co-working spaces, VCs, startups and big tech.",
+    href: "/l",
+    icon: ICONS.pin,
+  },
+  {
+    title: "Sponsors",
+    text: "The companies that back our events.",
+    href: "/s",
+    icon: ICONS.heart,
+  },
+  {
+    title: "1,000+ devs",
+    text: "Developers and founders. Apply to join.",
+    href: "/bt",
+    icon: ICONS.people,
+  },
+]
+  .filter((b) => !isHidden(b.href))
+  .slice(0, 4);
+
+const COLORS = [
+  "bg-horn-blue",
+  "bg-horn-mint",
+  "bg-horn-red text-white",
+  "bg-fog",
 ];
 
 const FOCUS =
@@ -64,13 +89,13 @@ export default function ColorBlocks() {
         </div>
       </Link>
 
-      {BLOCKS.map((b) => (
+      {BLOCKS.map((b, i) => (
         <Link
           key={b.href}
           href={b.href}
           className={cn(
             "flex min-h-64 flex-col justify-between gap-8 rounded-tile p-4 md:min-h-80 md:p-8",
-            b.color,
+            COLORS[i],
             FOCUS,
           )}
         >

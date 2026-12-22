@@ -10,6 +10,7 @@ import {
   formatDateRange,
   getEventLink,
 } from "../../_lib/calendar-data";
+import { isHidden } from "../../_lib/hidden-pages";
 import { EventStatus } from "../calendar/event-status";
 
 interface EventTimelineProps {
@@ -38,12 +39,14 @@ export function EventTimeline({
     <section className="grid min-w-0 gap-8">
       <div className="flex items-center justify-between gap-4">
         <h2 className="bit-l">Upcoming events</h2>
-        <Link
-          href="/e"
-          className="pill focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-black"
-        >
-          View all
-        </Link>
+        {!isHidden("/e") && (
+          <Link
+            href="/e"
+            className="pill focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-black"
+          >
+            View all
+          </Link>
+        )}
       </div>
       <div className="flex gap-2 overflow-x-auto rounded-tile [scrollbar-width:none] md:gap-4 [&::-webkit-scrollbar]:hidden">
         {upcoming.map((event) => (

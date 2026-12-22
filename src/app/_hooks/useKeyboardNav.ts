@@ -1,6 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { isHidden } from "../_lib/hidden-pages";
 
 export interface MenuItem {
   label: string;
@@ -8,7 +9,7 @@ export interface MenuItem {
   shortcut: string;
 }
 
-export const menuItems: MenuItem[] = [
+const allItems: MenuItem[] = [
   { label: "Hackathons", href: "/h", shortcut: "H" },
   { label: "Sponsors", href: "/s", shortcut: "S" },
   { label: "Events", href: "/e", shortcut: "E" },
@@ -16,6 +17,8 @@ export const menuItems: MenuItem[] = [
   { label: "Demos", href: "/d", shortcut: "D" },
   { label: "Team", href: "/t", shortcut: "T" },
 ];
+
+export const menuItems = allItems.filter((item) => !isHidden(item.href));
 
 /** Routes reachable via keyboard shortcut but not rendered in the navbar. */
 const keyboardOnlyShortcuts: Record<string, string> = {

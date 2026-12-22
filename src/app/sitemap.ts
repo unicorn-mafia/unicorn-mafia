@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { isHidden } from "./_lib/hidden-pages";
 import { SITE_URL } from "./_lib/seo";
 
 const ROUTES: {
@@ -24,9 +25,11 @@ const ROUTES: {
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ROUTES.map(({ path, changeFrequency, priority }) => ({
-    url: `${SITE_URL}${path}`,
-    changeFrequency,
-    priority,
-  }));
+  return ROUTES.filter(({ path }) => !isHidden(path)).map(
+    ({ path, changeFrequency, priority }) => ({
+      url: `${SITE_URL}${path}`,
+      changeFrequency,
+      priority,
+    }),
+  );
 }
