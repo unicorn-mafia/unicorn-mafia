@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Unicorn Mafia, middle ground</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" />
+<link rel="stylesheet" href="site.css" />
+</head>
+<body data-view="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="round" x="-2%" y="-40%" width="104%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0.7" /><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 4 -1.6" /></filter>
+</svg>
+<header class="nav wrap">
+  <a class="brand" href="#home" aria-label="Unicorn Mafia home"><svg class="mark" viewBox="0 0 10 11"></svg><b class="bit">UnicornMafia</b></a>
+  <nav aria-label="Main"><a href="#hackathons">Hackathons</a><a href="#companies">Companies</a><a href="#london">London</a><a href="#sponsors">Sponsors</a></nav>
+</header>
+
+<main class="view" id="p-home">
+  <section class="field"><canvas role="img" aria-label="Unicorn mark in a contribution graph"></canvas></section>
+  <section class="hero wrap">
+    <h1 class="bit">Invite only.</h1>
+    <p>The community for Europe's<br />best developers.</p>
+  </section>
+
+  <section class="wrap facts">
+    <a class="cut" href="#hackathons" style="--c:#b307eb"><b class="bit">500+</b><span>hackathon wins</span></a>
+    <a class="cut" href="#companies" style="--c:#4ef9bd;color:#000"><b class="bit">30+</b><span>companies founded or run by members</span></a>
+  </section>
+
+  <section class="wrap members">
+    <h2 class="bit">Some of our members</h2>
+    <div class="people"></div>
+  </section>
+
+  <section class="from"><h2 class="bit wrap">Our hackers come from</h2><div class="scroller"></div></section>
+</main>
+
+<main class="view wrap page" id="p-hackathons"><h1 class="bit">Hackathons</h1><p class="lead">We host them, and fly teams out to compete.</p><div class="events"></div></main>
+<main class="view wrap page" id="p-companies"><h1 class="bit">Companies</h1><p class="lead">Founded or run by our members.</p><div class="tiles" id="companies-list"></div></main>
+<main class="view wrap page" id="p-london"><h1 class="bit">London</h1><p class="lead">Co-working spaces, VCs, startups and big tech.</p><div class="kinds" role="group" aria-label="Show on map"></div><svg id="map" role="img" aria-label="Map of places in London"></svg><p id="place" aria-live="polite">Point at a place to see its name.</p></main>
+<main class="view wrap page" id="p-sponsors"><h1 class="bit">Sponsors</h1><p class="lead">The companies that back our events.</p><div class="tiles" id="sponsors-list"></div></main>
+
+<footer><div class="wrap"><svg class="mark" viewBox="0 0 10 11"></svg><a href="#">GitHub</a><a href="#">Luma</a><a href="#">LinkedIn</a><a href="#">X</a><a href="#">Brand</a><span>UM ©2026</span></div></footer>
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
