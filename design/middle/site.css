@@ -714,3 +714,15 @@ footer .wrap {
     overflow-x: auto;
   }
 }
+
+@media (max-width: 380px) {
+  .nav nav {
+    font-size: 13px;
+  }
+  .nav nav a {
+    padding-inline: 5px;
+  }
+  .nav nav a[aria-current] {
+    padding-inline: 10px;
+  }
+}
