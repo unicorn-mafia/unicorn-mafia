@@ -726,3 +726,34 @@ footer .wrap {
     padding-inline: 10px;
   }
 }
+
+.hero h1 {
+  font-size: 136px;
+  line-height: 120px;
+}
+.hero h1 span {
+  display: block;
+}
+.hero p {
+  margin-top: 40px;
+  font-size: 22px;
+  line-height: 32px;
+  color: var(--soft);
+}
+@media (max-width: 1200px) {
+  .hero h1 {
+    font-size: 100px;
+    line-height: 88px;
+  }
+}
+@media (max-width: 860px) {
+  .hero h1 {
+    font-size: 60px;
+    line-height: 54px;
+  }
+  .hero p {
+    margin-top: 28px;
+    font-size: 18px;
+    line-height: 27px;
+  }
+}
