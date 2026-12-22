@@ -31,7 +31,7 @@ export default function Segmented<T extends string>({
       role="group"
       aria-label={label}
       className={cn(
-        "flex max-w-full rounded-full",
+        "flex max-w-full rounded-control",
         onFog ? "bg-white" : "bg-fog",
       )}
     >
@@ -43,7 +43,7 @@ export default function Segmented<T extends string>({
           aria-pressed={value === o.value}
           aria-label={o.icon ? o.label : undefined}
           className={cn(
-            "flex h-12 cursor-pointer items-center rounded-full px-3 text-[15px] font-semibold whitespace-nowrap focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-black sm:px-6",
+            "flex h-12 cursor-pointer items-center rounded-control px-3 text-[15px] font-semibold whitespace-nowrap focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-black sm:px-6",
             o.icon && "px-4 sm:px-4",
             value === o.value ? "bg-black text-white" : "hover:bg-fog-deep",
           )}

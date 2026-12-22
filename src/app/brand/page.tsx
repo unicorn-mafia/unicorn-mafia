@@ -110,7 +110,7 @@ function ColorCard({ color }: { color: (typeof BRAND_PALETTE)[number] }) {
         setTimeout(() => setCopied(false), 1500);
       }}
       className={cn(
-        "flex min-h-48 cursor-pointer flex-col justify-between gap-8 rounded-3xl p-4 text-left md:p-6",
+        "flex min-h-48 cursor-pointer flex-col justify-between gap-8 rounded-control p-4 text-left md:p-6",
         darkText ? "text-black" : "text-white",
         FOCUS,
       )}

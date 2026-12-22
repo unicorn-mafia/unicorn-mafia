@@ -68,7 +68,7 @@ export function EventCard({ event, index }: EventCardProps) {
         )}
       >
         {/* Square, to match Luma poster covers */}
-        <div className="relative aspect-square overflow-hidden rounded-3xl bg-fog-deep">
+        <div className="relative aspect-square overflow-hidden rounded-control bg-fog-deep">
           <Image
             src={
               event.imageUrl || FALLBACK_IMAGES[index % FALLBACK_IMAGES.length]

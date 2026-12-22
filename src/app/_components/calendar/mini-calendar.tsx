@@ -114,7 +114,7 @@ export function MiniCalendar({
               })}
               onClick={() => onSelectDate(isSelected ? null : day)}
               className={cn(
-                "relative flex aspect-square cursor-pointer items-center justify-center rounded-full text-sm focus-visible:outline-3 focus-visible:outline-black",
+                "relative flex aspect-square cursor-pointer items-center justify-center rounded-control text-sm focus-visible:outline-3 focus-visible:outline-black",
                 isSelected
                   ? "bg-black text-white"
                   : isSameDay(day, today)

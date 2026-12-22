@@ -11,7 +11,7 @@ export function ArrowButton({ direction, label, onClick }: ArrowButtonProps) {
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="flex size-12 cursor-pointer items-center justify-center rounded-full bg-fog hover:bg-fog-deep focus-visible:outline-3 focus-visible:outline-black"
+      className="flex size-12 cursor-pointer items-center justify-center rounded-control bg-fog hover:bg-fog-deep focus-visible:outline-3 focus-visible:outline-black"
     >
       <svg
         viewBox="0 0 16 16"

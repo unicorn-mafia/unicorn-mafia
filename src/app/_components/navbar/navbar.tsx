@@ -74,7 +74,7 @@ export default function Navbar() {
               href={item.href}
               aria-current={pathname === item.href ? "page" : undefined}
               aria-keyshortcuts={item.shortcut}
-              className="rounded-full bg-white px-4 py-4 text-base font-medium leading-6 hover:bg-fog-deep aria-[current=page]:bg-black aria-[current=page]:text-white wide:bg-transparent wide:py-3 wide:hover:bg-white wide:aria-[current=page]:bg-white wide:aria-[current=page]:text-black"
+              className="rounded-control bg-white px-4 py-4 text-base font-medium leading-6 hover:bg-fog-deep aria-[current=page]:bg-black aria-[current=page]:text-white wide:bg-transparent wide:py-3 wide:hover:bg-white wide:aria-[current=page]:bg-white wide:aria-[current=page]:text-black"
               onClick={() => {
                 setOpenedAt(null);
                 posthog.capture("nav_link_clicked", {
@@ -108,7 +108,7 @@ export default function Navbar() {
           aria-expanded={open}
           aria-controls="site-menu"
           onClick={() => setOpen(!open)}
-          className="size-10 cursor-pointer rounded-full bg-white p-2.5 hover:bg-fog-deep wide:hidden"
+          className="size-10 cursor-pointer rounded-control bg-white p-2.5 hover:bg-fog-deep wide:hidden"
         >
           <PixelArt cells={open ? ICONS.close : ICONS.menu} />
         </button>

@@ -228,7 +228,8 @@ const WeekGrid = forwardRef<WeekGridHandle, { events: CalendarEvent[] }>(
                     </span>
                     <span
                       className={cn(
-                        isToday && "rounded-full bg-black px-3 py-1 text-white",
+                        isToday &&
+                          "rounded-control bg-black px-3 py-1 text-white",
                       )}
                     >
                       {day.getDate()}
@@ -317,7 +318,7 @@ function MonthGrid({
               />
               <span
                 className={cn(
-                  "pointer-events-none relative flex size-8 items-center justify-center self-center rounded-full text-sm font-medium md:self-start",
+                  "pointer-events-none relative flex size-8 items-center justify-center self-center rounded-control text-sm font-medium md:self-start",
                   isToday ? "bg-black text-white" : !inMonth && "text-soft",
                 )}
               >
@@ -416,7 +417,7 @@ export function CalendarView({
           <button
             type="button"
             onClick={handleToday}
-            className="h-12 cursor-pointer rounded-full bg-fog px-6 text-[15px] font-semibold hover:bg-fog-deep focus-visible:outline-3 focus-visible:outline-black"
+            className="h-12 cursor-pointer rounded-control bg-fog px-6 text-[15px] font-semibold hover:bg-fog-deep focus-visible:outline-3 focus-visible:outline-black"
           >
             Today
           </button>

@@ -35,7 +35,7 @@ ${ORGANIZATION.website}`;
 const FOCUS =
   "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-black";
 
-const SELECT = `h-12 cursor-pointer rounded-full border-r-16 border-transparent bg-white pr-2 pl-6 text-base font-semibold text-black ${FOCUS}`;
+const SELECT = `h-12 cursor-pointer rounded-control border-r-16 border-transparent bg-white pr-2 pl-6 text-base font-semibold text-black ${FOCUS}`;
 
 function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);

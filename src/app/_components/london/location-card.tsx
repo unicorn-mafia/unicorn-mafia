@@ -25,7 +25,7 @@ export function LocationCard({ location, onClose }: LocationCardProps) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
           transition={{ type: "spring", stiffness: 400, damping: 30 }}
-          className="absolute inset-x-4 bottom-4 z-[1000] grid gap-4 rounded-3xl bg-white p-6 md:right-auto md:w-80"
+          className="absolute inset-x-4 bottom-4 z-[1000] grid gap-4 rounded-control bg-white p-6 md:right-auto md:w-80"
         >
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-2 text-sm font-medium">
@@ -41,7 +41,7 @@ export function LocationCard({ location, onClose }: LocationCardProps) {
               type="button"
               aria-label="Close"
               onClick={onClose}
-              className={`-m-2 flex size-10 cursor-pointer items-center justify-center rounded-full hover:bg-fog ${FOCUS}`}
+              className={`-m-2 flex size-10 cursor-pointer items-center justify-center rounded-control hover:bg-fog ${FOCUS}`}
             >
               <PixelArt cells={ICONS.close} className="size-4" />
             </button>

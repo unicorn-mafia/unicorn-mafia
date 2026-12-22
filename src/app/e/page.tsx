@@ -325,7 +325,7 @@ export default function EventsPage() {
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
-              "flex items-center gap-2 justify-self-start rounded-full bg-fog px-4 py-2 text-sm hover:bg-fog-deep",
+              "flex items-center gap-2 justify-self-start rounded-control bg-fog px-4 py-2 text-sm hover:bg-fog-deep",
               FOCUS,
             )}
           >
@@ -363,7 +363,7 @@ export default function EventsPage() {
               aria-checked={showUpcomingOnly}
               onClick={() => setShowUpcomingOnly((v) => !v)}
               className={cn(
-                "flex h-12 cursor-pointer items-center gap-3 rounded-full px-2 text-[15px] font-semibold",
+                "flex h-12 cursor-pointer items-center gap-3 rounded-control px-2 text-[15px] font-semibold",
                 FOCUS,
               )}
             >

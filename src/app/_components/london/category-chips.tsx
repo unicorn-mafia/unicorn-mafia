@@ -39,7 +39,7 @@ export function CategoryChips({
             aria-pressed={on}
             onClick={() => onToggle(cat)}
             className={cn(
-              "flex h-10 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-semibold focus-visible:outline-3 focus-visible:outline-black",
+              "flex h-10 cursor-pointer items-center gap-2 rounded-control px-4 text-sm font-semibold focus-visible:outline-3 focus-visible:outline-black",
               onFog ? "bg-white" : "bg-fog",
               !on && "text-soft line-through",
             )}

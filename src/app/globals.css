@@ -21,8 +21,9 @@ html {
   --color-horn-mint: #4ef9bd;
   --color-horn-red: #ee1701;
   --breakpoint-wide: 68.75rem;
-  --radius-tile: 32px;
-  --radius-inner: 16px;
+  --radius-tile: 12px;
+  --radius-control: 8px;
+  --radius-inner: 6px;
 }
 
 @layer base {
@@ -115,7 +116,7 @@ html {
   .pill {
     display: inline-block;
     padding: 12px 24px;
-    border-radius: 9999px;
+    border-radius: var(--radius-control);
     background: #000;
     color: #fff;
     font-size: 16px;

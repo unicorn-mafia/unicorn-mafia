@@ -835,7 +835,7 @@ export default function SpriteGenPage() {
           <Step number={1} title="Upload your photo">
             {!previewSrc ? (
               <label
-                className="grid cursor-pointer justify-items-center gap-2 rounded-3xl bg-white p-12 text-center hover:bg-fog-deep has-focus-visible:outline-3 has-focus-visible:outline-black"
+                className="grid cursor-pointer justify-items-center gap-2 rounded-control bg-white p-12 text-center hover:bg-fog-deep has-focus-visible:outline-3 has-focus-visible:outline-black"
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={handleDrop}
               >
@@ -1026,7 +1026,7 @@ export default function SpriteGenPage() {
                   alt="Your sprite"
                   width={400}
                   height={400}
-                  className="w-full rounded-3xl [image-rendering:pixelated]"
+                  className="w-full rounded-control [image-rendering:pixelated]"
                   unoptimized
                 />
                 <a

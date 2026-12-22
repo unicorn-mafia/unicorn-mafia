@@ -214,7 +214,7 @@ export default function LondonPage() {
                 type="button"
                 aria-expanded={sidebarOpen}
                 onClick={() => setSidebarOpen((v) => !v)}
-                className="absolute top-4 left-4 z-[1000] hidden h-12 cursor-pointer items-center rounded-full bg-white px-6 text-[15px] font-semibold hover:bg-fog-deep focus-visible:outline-3 focus-visible:outline-black md:flex"
+                className="absolute top-4 left-4 z-[1000] hidden h-12 cursor-pointer items-center rounded-control bg-white px-6 text-[15px] font-semibold hover:bg-fog-deep focus-visible:outline-3 focus-visible:outline-black md:flex"
               >
                 {sidebarOpen ? "Hide list" : "Show list"}
               </button>

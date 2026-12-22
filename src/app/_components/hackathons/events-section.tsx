@@ -191,7 +191,7 @@ function EventCard({ event, lead }: { event: EventData; lead: boolean }) {
       {/* The black and white art takes on the colour behind it */}
       <div
         className={cn(
-          "relative h-80 overflow-hidden rounded-3xl wide:h-96",
+          "relative h-80 overflow-hidden rounded-control wide:h-96",
           LABEL_COLOR[event.cardLabel],
         )}
       >
@@ -213,7 +213,7 @@ function EventCard({ event, lead }: { event: EventData; lead: boolean }) {
           {event.stickers?.map((s) => (
             <span
               key={s.kind === "img" ? s.src : s.label}
-              className="flex h-10 items-center rounded-full bg-white px-4 text-sm font-semibold"
+              className="flex h-10 items-center rounded-control bg-white px-4 text-sm font-semibold"
             >
               {s.kind === "img" ? (
                 // eslint-disable-next-line @next/next/no-img-element
