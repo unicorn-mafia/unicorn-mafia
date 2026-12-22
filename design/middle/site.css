@@ -198,48 +198,6 @@ h2 {
   background: #d9dce1;
 }
 
-.top {
-  position: sticky;
-  top: 16px;
-  z-index: 5;
-  margin-top: 16px;
-}
-.nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: fit-content;
-  margin-inline: auto;
-  gap: 40px;
-  padding: 8px 8px 8px 24px;
-  border-radius: 32px;
-  background: rgba(28, 29, 32, 0.92);
-  backdrop-filter: blur(16px);
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 24px;
-}
-.nav nav {
-  display: flex;
-  font-weight: 500;
-  font-size: 16px;
-}
-.nav nav a {
-  color: #c4cad2;
-  padding: 11px 18px;
-  border-radius: 99px;
-}
-.nav nav a:hover {
-  color: #fff;
-}
-.nav nav a[aria-current] {
-  background: #fff;
-  color: #000;
-}
-
 .hero {
   padding-block: 40px 88px;
 }
@@ -529,33 +487,6 @@ footer .wrap {
 }
 
 @media (max-width: 860px) {
-  .top {
-    padding-inline: 12px;
-    top: 8px;
-    margin-top: 8px;
-  }
-  .nav {
-    width: 100%;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 14px 8px 8px;
-    border-radius: 28px;
-  }
-  .brand {
-    font-size: 22px;
-    padding-left: 10px;
-  }
-  .nav nav {
-    width: 100%;
-    justify-content: space-between;
-    font-size: 14px;
-  }
-  .nav nav a {
-    padding: 8px;
-  }
-  .nav nav a[aria-current] {
-    padding-inline: 12px;
-  }
   .hero {
     padding-block: 16px 48px;
   }
@@ -702,18 +633,6 @@ footer .wrap {
   }
 }
 
-@media (max-width: 380px) {
-  .nav nav {
-    font-size: 13px;
-  }
-  .nav nav a {
-    padding-inline: 5px;
-  }
-  .nav nav a[aria-current] {
-    padding-inline: 10px;
-  }
-}
-
 .hero {
   padding-block: 152px 136px;
 }
@@ -736,4 +655,59 @@ footer .wrap {
     font-size: 60px;
     line-height: 54px;
   }
+}
+
+/* Menu: part of the page, scrolls away with it */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 96px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 26px;
+}
+.nav nav {
+  display: flex;
+  gap: 36px;
+  font-weight: 500;
+  font-size: 17px;
+}
+.nav nav a {
+  color: var(--soft);
+  padding-block: 10px;
+}
+.nav nav a:hover,
+.nav nav a[aria-current] {
+  color: var(--ink);
+}
+@media (max-width: 860px) {
+  .nav {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    gap: 12px;
+    padding-top: 20px;
+  }
+  .nav nav {
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 16px;
+  }
+}
+@media (max-width: 380px) {
+  .nav nav {
+    font-size: 15px;
+  }
+}
+
+/* Home stats bar runs edge to edge */
+.gutter {
+  padding-inline: 0;
+}
+.gutter .band {
+  border-radius: 0;
 }
