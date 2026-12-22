@@ -1,58 +1,59 @@
-import React from "react";
 import Image from "next/image";
+import { cn } from "@/lib/utils";
 
-/** High-res / vector logos only — crisp on screen (no pixelated layer). */
+// Heights balance the empty space baked into each logo file.
+// Crests and the YC tile have inner detail that solid black would fill in.
 const companies = [
-  { name: "Amazon", logo: "/companies/amazon.svg" },
-  { name: "Anthropic", logo: "/companies/anthropic.svg" },
-  { name: "Apple", logo: "/companies/apple.svg" },
-  { name: "Cambridge", logo: "/companies/cambridge.svg" },
-  { name: "Google", logo: "/companies/google.svg" },
-  { name: "Imperial", logo: "/companies/imperial.svg" },
-  { name: "Meta", logo: "/companies/meta.svg" },
-  { name: "Nvidia", logo: "/companies/nvidia.svg" },
-  { name: "OpenAI", logo: "/companies/openai.svg" },
-  { name: "Oxford", logo: "/companies/oxford.svg" },
-  { name: "UCL", logo: "/companies/ucl.svg" },
-  { name: "Y Combinator", logo: "/companies/ycombinator.svg" },
-  { name: "xAI", logo: "/companies/xai-hd.svg" },
-  { name: "Palantir", logo: "/companies/palantir-hd.svg" },
+  { name: "Anthropic", logo: "/companies/anthropic.svg", height: 18 },
+  { name: "OpenAI", logo: "/companies/openai.svg", height: 56 },
+  { name: "Google", logo: "/companies/google.svg", height: 64 },
+  { name: "Meta", logo: "/companies/meta.svg", height: 64 },
+  { name: "Nvidia", logo: "/companies/nvidia.svg", height: 26 },
+  { name: "Amazon", logo: "/companies/amazon.svg", height: 64 },
+  { name: "Apple", logo: "/companies/apple.svg", height: 64 },
+  { name: "Palantir", logo: "/companies/palantir-hd.svg", height: 64 },
+  { name: "xAI", logo: "/companies/xai-hd.svg", height: 64 },
+  {
+    name: "Y Combinator",
+    logo: "/companies/ycombinator.svg",
+    height: 64,
+    detailed: true,
+  },
+  {
+    name: "Cambridge",
+    logo: "/companies/cambridge.svg",
+    height: 40,
+    detailed: true,
+  },
+  { name: "Oxford", logo: "/companies/oxford.svg", height: 40, detailed: true },
+  { name: "Imperial", logo: "/companies/imperial.svg", height: 18 },
+  { name: "UCL", logo: "/companies/ucl.svg", height: 30 },
 ];
 
 export default function TrustBy() {
   return (
-    <section className="w-full py-16 md:py-24 border-b border-gray-200">
-      <div className="px-6 md:px-12 lg:px-20 mb-12">
-        <h2 className="font-title normal-case text-xl sm:text-2xl tracking-tight text-neutral-900 text-center">
-          the best hackers from
-        </h2>
-      </div>
-
-      <div className="overflow-hidden">
-        <div
-          className="flex items-center animate-scroll-left"
-          style={{ width: "max-content" }}
-        >
-          {[...companies, ...companies].map((company, i) => {
-            const isDuplicate = i >= companies.length;
-            return (
-              <div
-                key={`${company.name}-${i}`}
-                className="flex-shrink-0 w-36 h-14 mx-8 relative grayscale hover:grayscale-0 transition-[filter] duration-300"
-                aria-hidden={isDuplicate || undefined}
-              >
-                <Image
-                  src={company.logo}
-                  alt={isDuplicate ? "" : company.name}
-                  fill
-                  className="object-contain"
-                  sizes="144px"
-                />
-              </div>
-            );
-          })}
-        </div>
-      </div>
+    <section>
+      <h2 className="text-center text-2xl font-medium leading-8 text-soft">
+        Our hackers come from
+      </h2>
+      <ul className="mt-6 grid grid-cols-2 items-center gap-x-8 gap-y-6 md:grid-cols-4 wide:grid-cols-7">
+        {companies.map((c) => (
+          <li key={c.name} className="flex justify-center">
+            <Image
+              src={c.logo}
+              alt={c.name}
+              width={160}
+              height={c.height}
+              unoptimized
+              className={cn(
+                "w-auto max-w-full object-contain",
+                c.detailed ? "grayscale" : "brightness-0",
+              )}
+              style={{ height: c.height }}
+            />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
