@@ -3,8 +3,6 @@
 import { useEffect, useRef } from "react";
 import { HORN, MARK } from "../pixel/pixel-art";
 
-const ROWS = 16;
-const MARK_TOP = 3;
 const MARK_COLS = MARK[0].length;
 const HORN_COLORS = Object.values(HORN);
 // Weighted towards the lightest level, like a real contribution graph.
@@ -17,9 +15,9 @@ function noise(x: number, y: number) {
   return s - Math.floor(s);
 }
 
-function cellColor(x: number, y: number, markLeft: number) {
+function cellColor(x: number, y: number, markLeft: number, markTop: number) {
   const mx = x - markLeft;
-  const my = y - MARK_TOP;
+  const my = y - markTop;
 
   const c = MARK[my]?.[mx];
   if (c && c !== ".") {
@@ -29,9 +27,9 @@ function cellColor(x: number, y: number, markLeft: number) {
   // Sparks leave the tip of the horn, spreading and thinning as they go.
   const dx = mx - (MARK_COLS - 1);
   if (dx > 1) {
-    const path = MARK_TOP + Math.sin(dx * 0.35) * 2 + dx * 0.12;
+    const path = markTop + Math.sin(dx * 0.35) * 2 + dx * 0.12;
     const spread = 1.2 + dx * 0.13;
-    const distance = Math.hypot(dx, (MARK_TOP - y) * 2);
+    const distance = Math.hypot(dx, (markTop - y) * 2);
     if (
       Math.abs(y - path) < spread &&
       noise(x + 9, y + 3) < 0.62 - distance * 0.018
@@ -59,17 +57,20 @@ function draw(canvas: HTMLCanvasElement, progress: number) {
   canvas.height = height * dpr;
   ctx.scale(dpr, dpr);
 
-  const cellH = height / ROWS;
-  const cols = Math.max(1, Math.round(width / cellH));
+  const target = width < 620 ? 32 : 36;
+  const cols = Math.max(1, Math.round(width / target));
+  const rows = Math.max(1, Math.round(height / target));
   const cellW = width / cols;
+  const cellH = height / rows;
   const gap = cellW * 0.14;
-  const markLeft =
-    cols > 30 ? Math.floor(cols * 0.36) - 5 : Math.floor(cols / 2) - 6;
+  // Clear of the fade on the left, level with the headline
+  const markLeft = Math.round(cols * 0.28);
+  const markTop = Math.max(1, Math.round((rows - MARK.length) / 2) - 1);
 
   for (let x = 0; x < cols; x++) {
-    for (let y = 0; y < ROWS; y++) {
+    for (let y = 0; y < rows; y++) {
       const filled = x / cols < progress * 1.25 - noise(x, y) * 0.25;
-      ctx.fillStyle = filled ? cellColor(x, y, markLeft) : GREYS[0];
+      ctx.fillStyle = filled ? cellColor(x, y, markLeft, markTop) : GREYS[0];
       ctx.beginPath();
       ctx.roundRect(
         x * cellW + gap / 2,
@@ -83,7 +84,7 @@ function draw(canvas: HTMLCanvasElement, progress: number) {
   }
 }
 
-/** The unicorn mark drawn in a contribution graph. Cells are decorative. */
+/** The unicorn mark drawn in a contribution graph, filling its parent. */
 export default function CommitGraph() {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -113,12 +114,5 @@ export default function CommitGraph() {
     };
   }, []);
 
-  return (
-    <canvas
-      ref={ref}
-      role="img"
-      aria-label="The Unicorn Mafia unicorn drawn in a contribution graph"
-      className="block h-80 w-full md:h-[448px]"
-    />
-  );
+  return <canvas ref={ref} aria-hidden="true" className="block size-full" />;
 }
