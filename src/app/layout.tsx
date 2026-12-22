@@ -4,7 +4,6 @@ import { Figtree, Press_Start_2P } from "next/font/google";
 import "./globals.css";
 import Navbar from "./_components/navbar/navbar";
 import Footer from "./_components/footer/footer";
-import TerminalEasterEgg from "./_components/terminal/terminal-easter-egg";
 import { Analytics } from "@vercel/analytics/next";
 import {
   SITE_NAME,
@@ -201,7 +200,6 @@ export default function RootLayout({
           dangerouslySetInnerHTML={organizationLd}
         />
         <BitRoundFilters />
-        <TerminalEasterEgg />
         <Navbar />
         {/* isolate keeps page z-indexes (the map uses 1000) under the menu */}
         <main className="relative isolate mx-auto min-h-[calc(100vh-10rem)] max-w-[1440px] overflow-x-clip">

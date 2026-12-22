@@ -30,6 +30,15 @@ export function useKeyboardNav() {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      // Cmd+K or Ctrl+K opens Big Tony from anywhere, even while typing. The
+      // terminal popup (_components/terminal) used this and is off for now; it
+      // has its own Cmd+K handler, so drop this one if it comes back.
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        router.push("/bt");
+        return;
+      }
+
       // Ignore if typing in input, textarea, or contenteditable
       const target = e.target as HTMLElement;
       if (
