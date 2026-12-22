@@ -1087,11 +1087,7 @@ footer .wrap {
   }
 }
 
-/* Home sits on one centre line */
-.hero {
-  align-items: center;
-  text-align: center;
-}
+/* Home sections below the headline sit on one centre line */
 .about {
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
