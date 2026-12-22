@@ -1,13 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { CompanyCard } from "../_components/companies/company-card";
+import posthog from "posthog-js";
+import LogoTile, { TILE_GRID } from "../_components/logo-tile/logo-tile";
 import PageHeader from "../_components/page/page-header";
 import { loadCompaniesData } from "../_lib/companies-data";
 import type { CompanyWithCategory } from "../_types/companies";
-
-const GRID =
-  "grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 md:gap-4 wide:grid-cols-6";
 
 export default function Companies() {
   const [companies, setCompanies] = useState<CompanyWithCategory[] | null>(
@@ -24,12 +22,12 @@ export default function Companies() {
             categoryName: category.name,
           })),
         );
-        // Random order for fairness, with the "Add yours" tile always first
+        // Random order for fairness, with the "Add yours" tile always last
         setCompanies([
-          ...all.filter((c) => c.name === "Add yours"),
           ...all
             .filter((c) => c.name !== "Add yours")
             .sort(() => Math.random() - 0.5),
+          ...all.filter((c) => c.name === "Add yours"),
         ]);
       })
       .catch((error) => {
@@ -39,12 +37,9 @@ export default function Companies() {
   }, []);
 
   return (
-    <div className="grid gap-16 px-4 md:px-8">
-      <PageHeader title="Member companies">
-        <p>
-          Companies founded, co-founded, or where mafia members hold key
-          positions.
-        </p>
+    <div className="wrap page">
+      <PageHeader title="Companies">
+        <p>Founded or run by our members.</p>
       </PageHeader>
 
       {failed ? (
@@ -53,20 +48,31 @@ export default function Companies() {
           <p>Check your connection, then reload the page.</p>
         </div>
       ) : companies ? (
-        <section aria-label="Companies" className={GRID}>
+        <section aria-label="Companies" className={TILE_GRID}>
           {companies.map((company) => (
-            <CompanyCard
+            <LogoTile
               key={`${company.categoryName}-${company.name}`}
-              company={company}
+              name={company.name}
+              href={company.website_url}
+              fallbackLogo={
+                company.name === "Add yours" ? undefined : company.logo_url
+              }
+              onClick={() =>
+                posthog.capture("company_card_clicked", {
+                  company_name: company.name,
+                  category: company.categoryName,
+                  website_url: company.website_url,
+                })
+              }
             />
           ))}
         </section>
       ) : (
-        <div role="status" aria-label="Loading companies" className={GRID}>
+        <div role="status" aria-label="Loading companies" className={TILE_GRID}>
           {[...Array(12)].map((_, i) => (
             <div
               key={i}
-              className="aspect-square animate-pulse rounded-tile bg-fog motion-reduce:animate-none"
+              className="cut h-32 animate-pulse bg-fog tab:h-42 motion-reduce:animate-none"
             />
           ))}
         </div>
