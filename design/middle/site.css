@@ -1086,17 +1086,3 @@ footer .wrap {
     margin-inline: auto;
   }
 }
-
-/* Home text shares the logo's left edge; only the stats are centred */
-.about {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 48px;
-}
-.about p {
-  max-width: 27em;
-}
-@media (max-width: 860px) {
-  .about {
-    gap: 32px;
-  }
-}
