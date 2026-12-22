@@ -3,6 +3,7 @@
 import Link from "next/link";
 import posthog from "posthog-js";
 import ContactForm from "@/components/contact-form";
+import { Reveal } from "../reveal/reveal";
 
 const SOCIALS = [
   {
@@ -41,14 +42,18 @@ export default function Footer() {
       <div className="px-5 tab:px-12">
         <div className="flex flex-col gap-10 tab:flex-row tab:items-center tab:justify-between tab:gap-12">
           {/* Fades along the line, or down the lines on phones */}
-          <h2 className="bit mask-[linear-gradient(170deg,#000_25%,rgba(0,0,0,0.28))] text-[40px]/10 tab:mask-[linear-gradient(90deg,#000_25%,rgba(0,0,0,0.22))] tab:text-[44px]/11 desk:text-[60px]/[58px]">
-            Want to build the next unicorn together?
-          </h2>
-          <ContactForm>
-            <button type="button" className="pill pill-light">
-              Get in touch
-            </button>
-          </ContactForm>
+          <Reveal>
+            <h2 className="bit mask-[linear-gradient(170deg,#000_25%,rgba(0,0,0,0.28))] text-[40px]/10 tab:mask-[linear-gradient(90deg,#000_25%,rgba(0,0,0,0.22))] tab:text-[44px]/11 desk:text-[60px]/[58px]">
+              Want to build the next unicorn together?
+            </h2>
+          </Reveal>
+          <Reveal delay={200} className="grid tab:block">
+            <ContactForm>
+              <button type="button" className="pill pill-light">
+                Get in touch
+              </button>
+            </ContactForm>
+          </Reveal>
         </div>
 
         <div className="mt-28 flex flex-col gap-6 text-[17px]/[26px] text-ink-soft tab:mt-44 tab:flex-row tab:flex-wrap tab:justify-between tab:gap-x-12 tab:gap-y-4">

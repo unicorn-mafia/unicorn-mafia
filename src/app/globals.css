@@ -68,6 +68,7 @@ html {
    * but leaves the steps visible. Set the size with text utilities.
    */
   .bit,
+  .bit-h,
   .bit-l,
   .bit-m {
     font-family: var(--font-title);
@@ -86,10 +87,18 @@ html {
   }
   /* Smaller sizes turn blotchy on low-density screens, so stay square there */
   @media (min-resolution: 1.5dppx) {
+    .bit-h,
     .bit-l,
     .bit-m {
       filter: url(#bit-round);
     }
+  }
+  /* Home section headings. The font sits on a 28-unit grid, so multiples of 14
+     keep every stroke the same width */
+  .bit-h {
+    font-size: 42px;
+    line-height: 42px;
+    letter-spacing: 0;
   }
   .bit-l {
     font-size: 28px;
@@ -100,6 +109,10 @@ html {
     line-height: 24px;
   }
   @media (min-width: 861px) {
+    .bit-h {
+      font-size: 56px;
+      line-height: 48px;
+    }
     .bit-l {
       font-size: 36px;
       line-height: 36px;
@@ -357,6 +370,26 @@ html {
 }
 
 /* Logo strip on the home page */
+/* Sections fade up as they are reached. See reveal/reveal.tsx */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  [data-reveal="waiting"] {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+
 @keyframes logo-strip {
   to {
     transform: translateX(-100%);

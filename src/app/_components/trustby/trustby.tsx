@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { Reveal } from "../reveal/reveal";
 
 // Heights balance the empty space baked into each logo file.
 // Crests and the YC tile have inner detail that solid black would fill in.
@@ -64,15 +65,17 @@ function Strip({ copy }: { copy?: boolean }) {
 export default function TrustBy() {
   return (
     <section className="pb-32 tab:pb-52">
-      <h2 className="wrap bit text-[28px]/[30px] tab:text-[36px]/9">
-        Our hackers come from
-      </h2>
+      <Reveal>
+        <h2 className="wrap bit-h">Our hackers come from</h2>
+      </Reveal>
       {/* Two extra copies keep very wide screens full while it loops */}
-      <div className="group mt-14 flex overflow-hidden motion-reduce:overflow-x-auto">
-        <Strip />
-        <Strip copy />
-        <Strip copy />
-      </div>
+      <Reveal delay={150}>
+        <div className="group mt-14 flex overflow-hidden motion-reduce:overflow-x-auto">
+          <Strip />
+          <Strip copy />
+          <Strip copy />
+        </div>
+      </Reveal>
     </section>
   );
 }
