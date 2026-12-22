@@ -152,12 +152,12 @@ function theme(light) {
   root.classList.toggle("light", light);
   themeButton.textContent = light ? "Dark mode" : "Light mode";
   try {
-    localStorage.setItem("light", light ? "1" : "");
+    localStorage.setItem("theme", light ? "light" : "dark");
   } catch {}
 }
-let saved = "";
+let saved = null;
 try {
-  saved = localStorage.getItem("light");
+  saved = localStorage.getItem("theme");
 } catch {}
-theme(Boolean(saved));
+theme(saved !== "dark");
 themeButton.onclick = () => theme(!root.classList.contains("light"));
