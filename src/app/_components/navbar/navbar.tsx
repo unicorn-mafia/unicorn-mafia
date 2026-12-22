@@ -88,19 +88,6 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <Link
-          href="/bt"
-          className="pill rounded-full max-wide:px-3 max-wide:py-2 max-wide:text-[15px]"
-          onClick={() =>
-            posthog.capture("nav_link_clicked", {
-              label: "Apply to join",
-              href: "/bt",
-            })
-          }
-        >
-          Apply to join
-        </Link>
-
         <button
           ref={toggleRef}
           type="button"

@@ -26,7 +26,6 @@ const SOCIALS = [
 const PAGES = [
   { label: "Companies", href: "/c" },
   { label: "London map", href: "/l" },
-  { label: "Big Tony", href: "/bt" },
   { label: "Brand", href: "/brand" },
 ];
 

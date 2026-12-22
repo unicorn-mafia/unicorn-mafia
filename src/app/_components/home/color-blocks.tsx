@@ -2,9 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { isHidden } from "../../_lib/hidden-pages";
-import PixelArt, { ICONS } from "../pixel/pixel-art";
+import PixelArt, { ICONS, type Cells } from "../pixel/pixel-art";
 
-const BLOCKS = [
+interface Block {
+  title: string;
+  text: string;
+  /** Leave out for a tile that is not a link. */
+  href?: string;
+  icon: Cells;
+}
+
+const ALL_BLOCKS: Block[] = [
   {
     title: "Events",
     text: "London tech events, including the ones we host.",
@@ -44,13 +52,15 @@ const BLOCKS = [
   },
   {
     title: "1,000+ devs",
-    text: "Developers and founders. Apply to join.",
-    href: "/bt",
+    text: "Developers and founders.",
     icon: ICONS.people,
   },
-]
-  .filter((b) => !isHidden(b.href))
-  .slice(0, 4);
+];
+
+const BLOCKS = ALL_BLOCKS.filter((b) => !b.href || !isHidden(b.href)).slice(
+  0,
+  4,
+);
 
 const COLORS = [
   "bg-horn-blue",
@@ -89,25 +99,33 @@ export default function ColorBlocks() {
         </div>
       </Link>
 
-      {BLOCKS.map((b, i) => (
-        <Link
-          key={b.href}
-          href={b.href}
-          className={cn(
-            "flex min-h-64 flex-col justify-between gap-8 rounded-tile p-4 md:min-h-80 md:p-8",
-            COLORS[i],
-            FOCUS,
-          )}
-        >
-          <PixelArt cells={b.icon} beads className="size-14 md:size-[72px]" />
-          <div>
-            <h2 className="bit-m">{b.title}</h2>
-            <p className="mt-4 text-[15px] leading-5 md:text-[17px] md:leading-6">
-              {b.text}
-            </p>
+      {BLOCKS.map((b, i) => {
+        const className = cn(
+          "flex min-h-64 flex-col justify-between gap-8 rounded-tile p-4 md:min-h-80 md:p-8",
+          COLORS[i],
+          b.href && FOCUS,
+        );
+        const content = (
+          <>
+            <PixelArt cells={b.icon} beads className="size-14 md:size-[72px]" />
+            <div>
+              <h2 className="bit-m">{b.title}</h2>
+              <p className="mt-4 text-[15px] leading-5 md:text-[17px] md:leading-6">
+                {b.text}
+              </p>
+            </div>
+          </>
+        );
+        return b.href ? (
+          <Link key={b.title} href={b.href} className={className}>
+            {content}
+          </Link>
+        ) : (
+          <div key={b.title} className={className}>
+            {content}
           </div>
-        </Link>
-      ))}
+        );
+      })}
     </section>
   );
 }
