@@ -22,13 +22,8 @@ export default function Companies() {
             categoryName: category.name,
           })),
         );
-        // Random order for fairness, with the "Add yours" tile always last
-        setCompanies([
-          ...all
-            .filter((c) => c.name !== "Add yours")
-            .sort(() => Math.random() - 0.5),
-          ...all.filter((c) => c.name === "Add yours"),
-        ]);
+        // Random order for fairness
+        setCompanies(all.sort(() => Math.random() - 0.5));
       })
       .catch((error) => {
         console.error("Failed to load companies data:", error);
@@ -54,9 +49,7 @@ export default function Companies() {
               key={`${company.categoryName}-${company.name}`}
               name={company.name}
               href={company.website_url}
-              fallbackLogo={
-                company.name === "Add yours" ? undefined : company.logo_url
-              }
+              fallbackLogo={company.logo_url}
               onClick={() =>
                 posthog.capture("company_card_clicked", {
                   company_name: company.name,

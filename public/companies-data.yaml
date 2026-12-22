@@ -59,9 +59,6 @@ categories:
       - name: "Wassist"
         website_url: "https://wassist.app"
         logo_url: "https://wassist.app/logo-full.svg"
-      - name: "Add yours"
-        website_url: "https://github.com/unicorn-mafia/unicorn-mafia/blob/main/CONTRIBUTING.md"
-        logo_url: "/companies/placeholder-logo.svg"
       - name: Suna Health
         website_url: https://suna.health
         logo_url: https://suna.health/icon.svg
