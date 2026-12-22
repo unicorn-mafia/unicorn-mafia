@@ -37,7 +37,7 @@ export default function Navbar() {
     >
       <div
         className={cn(
-          "pointer-events-auto mx-auto flex w-full flex-wrap items-center gap-2 rounded-tile bg-fog p-2 wide:w-fit wide:flex-nowrap wide:gap-4 wide:pl-6",
+          "pointer-events-auto mx-auto flex w-full flex-wrap items-center gap-2 rounded-[32px] bg-fog p-2 wide:w-fit wide:flex-nowrap wide:gap-4 wide:pl-6",
         )}
       >
         <Link
@@ -74,7 +74,7 @@ export default function Navbar() {
               href={item.href}
               aria-current={pathname === item.href ? "page" : undefined}
               aria-keyshortcuts={item.shortcut}
-              className="rounded-control bg-white px-4 py-4 text-base font-medium leading-6 hover:bg-fog-deep aria-[current=page]:bg-black aria-[current=page]:text-white wide:bg-transparent wide:py-3 wide:hover:bg-white wide:aria-[current=page]:bg-white wide:aria-[current=page]:text-black"
+              className="rounded-full bg-white px-4 py-4 text-base font-medium leading-6 hover:bg-fog-deep aria-[current=page]:bg-black aria-[current=page]:text-white wide:bg-transparent wide:py-3 wide:hover:bg-white wide:aria-[current=page]:bg-white wide:aria-[current=page]:text-black"
               onClick={() => {
                 setOpenedAt(null);
                 posthog.capture("nav_link_clicked", {
@@ -90,7 +90,7 @@ export default function Navbar() {
 
         <Link
           href="/bt"
-          className="pill max-wide:px-3 max-wide:py-2 max-wide:text-[15px]"
+          className="pill rounded-full max-wide:px-3 max-wide:py-2 max-wide:text-[15px]"
           onClick={() =>
             posthog.capture("nav_link_clicked", {
               label: "Apply to join",
@@ -108,7 +108,7 @@ export default function Navbar() {
           aria-expanded={open}
           aria-controls="site-menu"
           onClick={() => setOpen(!open)}
-          className="size-10 cursor-pointer rounded-control bg-white p-2.5 hover:bg-fog-deep wide:hidden"
+          className="size-10 cursor-pointer rounded-full bg-white p-2.5 hover:bg-fog-deep wide:hidden"
         >
           <PixelArt cells={open ? ICONS.close : ICONS.menu} />
         </button>
