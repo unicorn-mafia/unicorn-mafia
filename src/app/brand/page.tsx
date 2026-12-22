@@ -1,429 +1,358 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Image from "next/image";
-import { BRAND_PALETTE } from "../_lib/consts";
 import ContactForm from "@/components/contact-form";
+import { cn } from "@/lib/utils";
+import { BRAND_PALETTE } from "../_lib/consts";
+import PageHeader from "../_components/page/page-header";
 
-const brandColors = BRAND_PALETTE;
+const FOCUS =
+  "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-black";
 
-function ColorCard({ color }: { color: (typeof brandColors)[0] }) {
+const DARK_BG = "#14120B";
+
+const DOWNLOADS = [
+  { label: "Logo mark, black (SVG)", href: "/brand/um-black.svg" },
+  { label: "Logo mark, white (SVG)", href: "/brand/um-white.svg" },
+  { label: "Wordmark, black (SVG)", href: "/brand/wm-black.svg" },
+  { label: "Wordmark, white (SVG)", href: "/brand/wm-white.svg" },
+];
+
+const FONTS = [
+  {
+    name: "PP Neue Bit Bold",
+    use: "Headings and display text. Bold and pixelated, with the corners softened.",
+    className: "bit-m",
+  },
+  {
+    name: "Figtree",
+    use: "Reading text, navigation and buttons.",
+    className: "text-2xl leading-8",
+  },
+  {
+    name: "PP Neue Montreal Mono",
+    use: "Code and technical details.",
+    className: "font-mono text-xl leading-8",
+  },
+];
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
+      <h2 className="bit-l">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function Notes({ children }: { children: ReactNode }) {
+  return (
+    <div className="grid max-w-[720px] gap-4 text-[17px] leading-6">
+      {children}
+    </div>
+  );
+}
+
+function RuleList({ title, items }: { title: string; items: string[] }) {
+  return (
+    <div className="grid content-start gap-6 rounded-tile bg-fog p-6 md:p-8">
+      <h3 className="bit-m">{title}</h3>
+      <ul className="grid gap-3 text-[17px] leading-6">
+        {items.map((item) => (
+          <li key={item} className="flex gap-4">
+            <span className="mt-2 size-2 shrink-0 rounded-[2px] bg-black" />
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** The same artwork in black on a light tile and in white on a dark one. */
+function ArtworkPair({ file, name }: { file: string; name: string }) {
+  return (
+    <div className="grid gap-2 md:grid-cols-2 md:gap-4">
+      {["black", "white"].map((color) => (
+        <div
+          key={color}
+          className="flex min-h-64 items-center justify-center rounded-tile bg-fog p-8"
+          style={color === "white" ? { backgroundColor: DARK_BG } : undefined}
+        >
+          <Image
+            src={`/brand/${file}-${color}.svg`}
+            alt={`Unicorn Mafia ${name} ${color}`}
+            width={400}
+            height={112}
+            className={cn(
+              "w-auto max-w-full",
+              file === "um" ? "h-28" : "h-12 object-contain",
+            )}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ColorCard({ color }: { color: (typeof BRAND_PALETTE)[number] }) {
   const [copied, setCopied] = useState(false);
-
-  const copyToClipboard = (text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
-
-  const isLight = color.hex === "#FFFFFF" || color.hex === "#4EF9BD";
+  const darkText = ["#FFFFFF", "#4EF9BD", "#3198F1"].includes(color.hex);
 
   return (
-    <div className="border border-black">
-      <div
-        className="h-24 flex items-end p-3"
-        style={{ backgroundColor: color.hex }}
+    <button
+      type="button"
+      aria-label={`Copy ${color.name}, ${color.hex}`}
+      onClick={() => {
+        navigator.clipboard.writeText(color.hex);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 1500);
+      }}
+      className={cn(
+        "flex min-h-48 cursor-pointer flex-col justify-between gap-8 rounded-3xl p-4 text-left md:p-6",
+        darkText ? "text-black" : "text-white",
+        FOCUS,
+      )}
+      style={{ backgroundColor: color.hex }}
+    >
+      <span className="bit-m">{color.name}</span>
+      <span className="grid gap-1 font-mono text-sm leading-5">
+        <span aria-live="polite">{copied ? "Copied" : color.hex}</span>
+        <span>{color.rgb}</span>
+      </span>
+    </button>
+  );
+}
+
+function ContactLink({ children }: { children: ReactNode }) {
+  return (
+    <ContactForm>
+      <button
+        type="button"
+        className={cn(
+          "cursor-pointer font-semibold underline underline-offset-4 hover:no-underline",
+          FOCUS,
+        )}
       >
-        <span
-          className={`font-title text-lg ${isLight ? "text-black" : "text-white"}`}
-        >
-          {color.name}
-        </span>
-      </div>
-      <div className="p-3 bg-white space-y-1">
-        <button
-          onClick={() => copyToClipboard(color.hex)}
-          className="block w-full text-left font-mono text-sm hover:bg-gray-100 px-1 -mx-1 rounded"
-        >
-          {copied ? "Copied!" : color.hex}
-        </button>
-        <div className="font-mono text-xs text-gray-500">{color.rgb}</div>
-      </div>
-    </div>
+        {children}
+      </button>
+    </ContactForm>
   );
 }
 
 export default function BrandPage() {
   return (
-    <div className="min-h-screen bg-white">
-      <div className="max-w-4xl mx-auto px-6 py-12 md:py-16">
-        {/* Header */}
-        <div className="mb-16">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-title font-medium tracking-tight mb-4">
-            Brand Guidelines
-          </h1>
-          <p className="text-gray-500 font-body">
-            Resources and guidelines for using the Unicorn Mafia brand.
-          </p>
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-16 px-4 md:gap-24 md:px-8">
+      <PageHeader title="Brand guidelines">
+        <p>Resources and guidelines for using the Unicorn Mafia brand.</p>
+      </PageHeader>
+
+      <Section title="Logo construction">
+        <div className="rounded-tile bg-fog p-4 md:p-8">
+          <Image
+            src="/brand/logo-guidelines.png"
+            alt="Logo construction guidelines"
+            width={2579}
+            height={416}
+            sizes="(min-width: 1440px) 1312px, 100vw"
+            className="w-full mix-blend-multiply"
+          />
         </div>
+        <Notes>
+          <p>
+            The logo lockup combines the unicorn mark with the wordmark.
+            Maintain the spacing shown in the grid above.
+          </p>
+          <p>
+            The hatched areas represent the minimum clear space required around
+            the logo.
+          </p>
+        </Notes>
+      </Section>
 
-        {/* Logo Construction Grid */}
-        <section className="mb-16">
-          <h2 className="text-2xl font-title font-medium mb-6 pb-2 border-b border-black">
-            Logo Construction
-          </h2>
+      <Section title="Logo mark">
+        <ArtworkPair file="um" name="logo" />
+        <Notes>
+          <p>
+            The Unicorn Mafia logo mark is a pixelated unicorn with a
+            rainbow-colored horn. The horn colors, from base to tip, are purple,
+            blue, green and red.
+          </p>
+        </Notes>
+      </Section>
 
-          <div className="border border-black mb-6">
-            <Image
-              src="/brand/logo-guidelines.png"
-              alt="Logo construction guidelines"
-              width={896}
-              height={500}
-              className="w-full"
-            />
-          </div>
+      <Section title="Wordmark">
+        <ArtworkPair file="wm" name="wordmark" />
+        <Notes>
+          <p>
+            The wordmark can be used independently when the logo mark is not
+            suitable or when horizontal space is limited.
+          </p>
+        </Notes>
+      </Section>
 
-          <div className="space-y-4 text-sm font-body text-gray-600">
-            <p>
-              The logo lockup combines the unicorn mark with the wordmark.
-              Maintain the spacing shown in the grid above.
-            </p>
-            <p>
-              The hatched areas represent the minimum clear space required
-              around the logo.
-            </p>
-          </div>
-        </section>
-
-        {/* Logo Section */}
-        <section className="mb-16">
-          <h2 className="text-2xl font-title font-medium mb-6 pb-2 border-b border-black">
-            Logo Mark
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-            {/* Black on white */}
-            <div className="border border-black p-8 flex items-center justify-center bg-white">
-              <Image
-                src="/brand/um-black.svg"
-                alt="Unicorn Mafia logo black"
-                width={112}
-                height={112}
-                className="h-28 w-auto"
-              />
-            </div>
-
-            {/* White on dark */}
-            <div
-              className="border border-black p-8 flex items-center justify-center"
-              style={{ backgroundColor: "#14120B" }}
-            >
-              <Image
-                src="/brand/um-white.svg"
-                alt="Unicorn Mafia logo white"
-                width={112}
-                height={112}
-                className="h-28 w-auto"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-4 text-sm font-body text-gray-600">
-            <p>
-              The Unicorn Mafia logo mark is a pixelated unicorn with a
-              rainbow-colored horn. The horn colors (from base to tip) are:
-              Purple, Blue, Green, Red.
-            </p>
-          </div>
-        </section>
-
-        {/* Wordmark Section */}
-        <section className="mb-16">
-          <h2 className="text-2xl font-title font-medium mb-6 pb-2 border-b border-black">
-            Wordmark
-          </h2>
-
-          <div className="grid grid-cols-1 gap-6 mb-6">
-            {/* Black on white */}
-            <div className="border border-black p-8 flex items-center justify-center bg-white">
-              <Image
-                src="/brand/wm-black.svg"
-                alt="Unicorn Mafia wordmark black"
-                width={400}
-                height={48}
-                className="h-12 max-w-full w-auto"
-              />
-            </div>
-
-            {/* White on dark */}
-            <div
-              className="border border-black p-8 flex items-center justify-center"
-              style={{ backgroundColor: "#14120B" }}
-            >
-              <Image
-                src="/brand/wm-white.svg"
-                alt="Unicorn Mafia wordmark white"
-                width={400}
-                height={48}
-                className="h-12 max-w-full w-auto"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-4 text-sm font-body text-gray-600">
-            <p>
-              The wordmark can be used independently when the logo mark is not
-              suitable or when horizontal space is limited.
-            </p>
-          </div>
-        </section>
-
-        {/* Colors Section */}
-        <section className="mb-16">
-          <h2 className="text-2xl font-title font-medium mb-6 pb-2 border-b border-black">
-            Colors
-          </h2>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-            {brandColors.map((color) => (
+      <Section title="Colors">
+        {/* The fog behind the swatches keeps the white one visible */}
+        <div className="grid gap-2 rounded-tile bg-fog p-2">
+          <div className="grid grid-cols-2 gap-2 wide:grid-cols-4">
+            {BRAND_PALETTE.slice(0, 4).map((color) => (
               <ColorCard key={color.hex} color={color} />
             ))}
           </div>
-
-          <div className="space-y-4 text-sm font-body text-gray-600">
-            <p>
-              The primary brand colors are derived from the unicorn horn
-              gradient. Use these colors sparingly for accents and highlights.
-            </p>
-            <p>
-              Black and white are the primary colors for text and backgrounds.
-              The dark background (#14120B) is used for the footer section.
-            </p>
+          <div className="grid gap-2 sm:grid-cols-3">
+            {BRAND_PALETTE.slice(4).map((color) => (
+              <ColorCard key={color.hex} color={color} />
+            ))}
           </div>
-        </section>
+        </div>
+        <Notes>
+          <p>
+            The primary brand colors are derived from the unicorn horn. Use them
+            sparingly for accents and highlights. Click a color to copy it.
+          </p>
+          <p>
+            Black and white are the primary colors for text and backgrounds.
+          </p>
+        </Notes>
+      </Section>
 
-        {/* Typography Section */}
-        <section className="mb-16">
-          <h2 className="text-2xl font-title font-medium mb-6 pb-2 border-b border-black">
-            Typography
-          </h2>
-
-          <div className="space-y-8">
-            <div className="border border-black p-6">
-              <div className="text-xs font-mono text-gray-500 mb-2">
-                PP Neue Bit — Headings
-              </div>
-              <div className="font-title text-4xl md:text-5xl tracking-tight">
-                UNICORN MAFIA
-              </div>
-              <div className="font-title text-2xl mt-2">
-                Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm
-              </div>
-              <div className="font-title text-2xl">
-                Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz
-              </div>
-              <div className="font-title text-2xl">0 1 2 3 4 5 6 7 8 9</div>
-            </div>
-
-            <div className="border border-black p-6">
-              <div className="text-xs font-mono text-gray-500 mb-2">
-                PP Neue Montreal Mono — Body
-              </div>
-              <div className="font-body text-lg">
-                The quick brown fox jumps over the lazy dog.
-              </div>
-              <div className="font-body text-base mt-2">
-                Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu
-                Vv Ww Xx Yy Zz
-              </div>
-              <div className="font-body text-base">0 1 2 3 4 5 6 7 8 9</div>
-            </div>
-          </div>
-
-          <div className="mt-6 space-y-4 text-sm font-body text-gray-600">
-            <p>
-              <strong>PP Neue Bit Bold</strong> — Used for all headings,
-              navigation, and display text. Bold, pixelated aesthetic.
-            </p>
-            <p>
-              <strong>PP Neue Montreal Mono</strong> — Used for body text, UI
-              elements, and technical content. Clean and readable.
-            </p>
-          </div>
-        </section>
-
-        {/* Downloads Section */}
-        <section className="mb-16">
-          <h2 className="text-2xl font-title font-medium mb-6 pb-2 border-b border-black">
-            Downloads
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <a
-              href="/brand/um-black.svg"
-              download
-              className="border border-black p-4 hover:bg-gray-50 transition-colors flex items-center justify-between"
+      <Section title="Typography">
+        <div className="grid gap-2 md:gap-4 wide:grid-cols-3">
+          {FONTS.map((font) => (
+            <div
+              key={font.name}
+              className="flex flex-col justify-between gap-12 rounded-tile bg-fog p-6 md:p-8"
             >
-              <span className="font-body">Logo Mark — Black (SVG)</span>
-              <span className="font-mono text-sm text-gray-500">↓</span>
-            </a>
-            <a
-              href="/brand/um-white.svg"
-              download
-              className="border border-black p-4 hover:bg-gray-50 transition-colors flex items-center justify-between"
-            >
-              <span className="font-body">Logo Mark — White (SVG)</span>
-              <span className="font-mono text-sm text-gray-500">↓</span>
-            </a>
-            <a
-              href="/brand/wm-black.svg"
-              download
-              className="border border-black p-4 hover:bg-gray-50 transition-colors flex items-center justify-between"
-            >
-              <span className="font-body">Wordmark — Black (SVG)</span>
-              <span className="font-mono text-sm text-gray-500">↓</span>
-            </a>
-            <a
-              href="/brand/wm-white.svg"
-              download
-              className="border border-black p-4 hover:bg-gray-50 transition-colors flex items-center justify-between"
-            >
-              <span className="font-body">Wordmark — White (SVG)</span>
-              <span className="font-mono text-sm text-gray-500">↓</span>
-            </a>
-          </div>
-        </section>
-
-        {/* Usage Section */}
-        <section className="mb-16">
-          <h2 className="text-2xl font-title font-medium mb-6 pb-2 border-b border-black">
-            Usage Guidelines
-          </h2>
-
-          <div className="space-y-4 text-sm font-body text-gray-600">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <h3 className="font-title text-lg text-black mb-2">Do</h3>
-                <ul className="list-disc list-inside space-y-1">
-                  <li>Use the logo on white or dark backgrounds</li>
-                  <li>Maintain the colored horn in all versions</li>
-                  <li>Keep the pixel aesthetic intact</li>
-                  <li>Use official brand colors for accents</li>
-                </ul>
+              <div className={cn("wrap-anywhere", font.className)}>
+                <p>The quick brown fox jumps over the lazy dog.</p>
+                <p className="mt-6">
+                  AaBbCcDdEeFfGgHhIiJjKkLlMm NnOoPpQqRrSsTtUuVvWwXxYyZz
+                </p>
+                <p className="mt-6">0123456789</p>
               </div>
-              <div>
-                <h3 className="font-title text-lg text-black mb-2">
-                  Don&apos;t
-                </h3>
-                <ul className="list-disc list-inside space-y-1">
-                  <li>Stretch or distort the logo</li>
-                  <li>Change the horn colors or order</li>
-                  <li>Add effects like shadows or gradients</li>
-                  <li>Use on busy or low-contrast backgrounds</li>
-                </ul>
+              <div className="grid gap-2 text-[17px] leading-6">
+                <h3 className="font-semibold">{font.name}</h3>
+                <p>{font.use}</p>
               </div>
             </div>
-          </div>
-        </section>
+          ))}
+        </div>
+      </Section>
 
-        {/* Brand Use for Members & Partners */}
-        <section className="mb-16">
-          <h2 className="text-2xl font-title font-medium mb-6 pb-2 border-b border-black">
-            For Members & Partners
-          </h2>
+      <Section title="Downloads">
+        <div className="grid gap-2 sm:grid-cols-2 md:gap-4">
+          {DOWNLOADS.map((d) => (
+            <a
+              key={d.href}
+              href={d.href}
+              download
+              className={cn(
+                "flex items-center justify-between gap-4 rounded-tile bg-fog p-6 text-[17px] leading-6 font-semibold hover:bg-fog-deep md:p-8",
+                FOCUS,
+              )}
+            >
+              {d.label}
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="size-5 shrink-0"
+                aria-hidden="true"
+              >
+                <path d="M8 2v8m-4-3 4 4 4-4M3 14h10" />
+              </svg>
+            </a>
+          ))}
+        </div>
+      </Section>
 
-          <div className="space-y-6 text-sm font-body text-gray-600">
-            <p>
-              We love that you&apos;re part of the community — and we want to
-              make it easy to reference that. Here&apos;s a simple framework for
-              how members and partners can use the Unicorn Mafia name and brand.
-            </p>
+      <Section title="Usage">
+        <div className="grid gap-2 md:grid-cols-2 md:gap-4">
+          <RuleList
+            title="Do"
+            items={[
+              "Use the logo on white or dark backgrounds",
+              "Maintain the colored horn in all versions",
+              "Keep the pixel aesthetic intact",
+              "Use official brand colors for accents",
+            ]}
+          />
+          <RuleList
+            title="Don't"
+            items={[
+              "Stretch or distort the logo",
+              "Change the horn colors or order",
+              "Add effects like shadows or gradients",
+              "Use on busy or low-contrast backgrounds",
+            ]}
+          />
+        </div>
+      </Section>
 
-            <div>
-              <h3 className="font-title text-base text-black mb-2">
-                What&apos;s generally fine
-              </h3>
-              <ul className="list-disc list-inside space-y-1">
-                <li>
-                  Mentioning Unicorn Mafia in your bio, LinkedIn, or personal
-                  website (e.g. &quot;Member of Unicorn Mafia&quot;)
-                </li>
-                <li>
-                  Linking to unicornmafia.ai from your own site or project
-                </li>
-                <li>
-                  Referencing Unicorn Mafia when talking about events
-                  you&apos;ve attended or projects you&apos;ve built within the
-                  community
-                </li>
-              </ul>
-            </div>
+      <Section title="For members & partners">
+        <Notes>
+          <p>
+            We love that you&apos;re part of the community, and we want to make
+            it easy to reference that. Here&apos;s a simple framework for how
+            members and partners can use the Unicorn Mafia name and brand.
+          </p>
+        </Notes>
+        <div className="grid gap-2 md:grid-cols-2 md:gap-4">
+          <RuleList
+            title="Generally fine"
+            items={[
+              'Mentioning Unicorn Mafia in your bio, LinkedIn, or personal website (e.g. "Member of Unicorn Mafia")',
+              "Linking to unicornmafia.ai from your own site or project",
+              "Referencing Unicorn Mafia when talking about events you've attended or projects you've built within the community",
+            ]}
+          />
+          <RuleList
+            title="Ask permission first"
+            items={[
+              "Printing the Unicorn Mafia name or logo on any physical merchandise, including t-shirts, stickers, hoodies, or event materials",
+              "Using the logo or name in any commercial context, product, or promotional material",
+              'Co-branding anything as "in partnership with Unicorn Mafia" or similar',
+              "Reproducing brand assets in any form for distribution",
+            ]}
+          />
+          <p className="col-span-full rounded-tile bg-horn-mint p-6 text-[17px] leading-6 md:p-8">
+            If you&apos;re unsure, just ask.{" "}
+            <ContactLink>Reach out to us</ContactLink> and we&apos;ll get back
+            to you quickly. We&apos;re generally very supportive of members
+            representing the community. We just want to be in the loop.
+          </p>
+        </div>
+      </Section>
 
-            <div>
-              <h3 className="font-title text-base text-black mb-2">
-                What requires permission first
-              </h3>
-              <ul className="list-disc list-inside space-y-1">
-                <li>
-                  Printing the Unicorn Mafia name or logo on any physical
-                  merchandise — including t-shirts, stickers, hoodies, or event
-                  materials
-                </li>
-                <li>
-                  Using the logo or name in any commercial context, product, or
-                  promotional material
-                </li>
-                <li>
-                  Co-branding anything as &quot;in partnership with Unicorn
-                  Mafia&quot; or similar
-                </li>
-                <li>Reproducing brand assets in any form for distribution</li>
-              </ul>
-            </div>
-
-            <div className="border border-black p-4 bg-gray-50">
-              <p className="text-black font-body text-sm">
-                If you&apos;re unsure, just ask.{" "}
-                <ContactForm>
-                  <button className="underline hover:text-black cursor-pointer">
-                    Reach out to us
-                  </button>
-                </ContactForm>{" "}
-                and we&apos;ll get back to you quickly. We&apos;re generally
-                very supportive of members representing the community — we just
-                want to be in the loop.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Legal */}
-        <section>
-          <h2 className="text-2xl font-title font-medium mb-6 pb-2 border-b border-black">
-            Legal
-          </h2>
-
-          <div className="space-y-4 text-sm font-body text-gray-600">
-            <p>
-              The Unicorn Mafia name, logo, and associated brand assets are the
-              intellectual property of Unicorn Mafia. All rights reserved.
-            </p>
-            <p>
-              Unauthorised use of the Unicorn Mafia brand — including
-              reproduction, distribution, or commercial use of the name or logo
-              without prior written consent — is not permitted. This applies to
-              both digital and physical use.
-            </p>
-            <p>
-              Nothing in these guidelines grants you a licence to use the
-              Unicorn Mafia brand beyond what is described above. Any permitted
-              use must accurately represent your relationship with the community
-              and must not imply official endorsement without explicit
-              agreement.
-            </p>
-            <p>
-              We reserve the right to revoke permission at any time. If you
-              become aware of misuse of the brand, please{" "}
-              <ContactForm>
-                <button className="underline hover:text-black cursor-pointer">
-                  let us know
-                </button>
-              </ContactForm>
-              .
-            </p>
-          </div>
-        </section>
-      </div>
+      <Section title="Legal">
+        <Notes>
+          <p>
+            The Unicorn Mafia name, logo, and associated brand assets are the
+            intellectual property of Unicorn Mafia. All rights reserved.
+          </p>
+          <p>
+            Unauthorised use of the Unicorn Mafia brand — including
+            reproduction, distribution, or commercial use of the name or logo
+            without prior written consent — is not permitted. This applies to
+            both digital and physical use.
+          </p>
+          <p>
+            Nothing in these guidelines grants you a licence to use the Unicorn
+            Mafia brand beyond what is described above. Any permitted use must
+            accurately represent your relationship with the community and must
+            not imply official endorsement without explicit agreement.
+          </p>
+          <p>
+            We reserve the right to revoke permission at any time. If you become
+            aware of misuse of the brand, please{" "}
+            <ContactLink>let us know</ContactLink>.
+          </p>
+        </Notes>
+      </Section>
     </div>
   );
 }
