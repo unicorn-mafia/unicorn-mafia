@@ -11,6 +11,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
 
 const NightclubQueue = dynamic(
   () =>
@@ -19,6 +20,9 @@ const NightclubQueue = dynamic(
     ),
   { ssr: false },
 );
+
+const FIELD =
+  "rounded-inner bg-fog px-4 py-3 text-base placeholder:text-soft focus:outline-3 focus:outline-horn-blue";
 
 interface FormData {
   name: string;
@@ -133,29 +137,19 @@ export default function ContactForm({
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="bg-[#14120B] border-neutral-700 text-white max-w-md font-body sm:rounded-none">
-        <DialogHeader>
-          <DialogTitle
-            className="text-xl font-title text-white tracking-tight leading-tight framer-text"
-            data-text-fill="true"
-            style={{
-              backgroundImage:
-                "linear-gradient(95deg, rgb(255, 255, 255) 37%, rgb(56, 56, 56) 95%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-            }}
-          >
+      <DialogContent className="max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-md overflow-y-auto rounded-[32px] border-0 bg-white p-6 text-black shadow-none sm:rounded-[32px] md:p-8">
+        <DialogHeader className="text-left">
+          <DialogTitle className="bit-m text-[40px] leading-10">
             Get in touch
           </DialogTitle>
-          <DialogDescription className="text-neutral-400 text-sm">
+          <DialogDescription className="text-base text-soft">
             Drop us a message and we&apos;ll get back to you.
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 mt-2">
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="cf-name" className="text-xs text-neutral-400">
+            <label htmlFor="cf-name" className="text-sm font-medium">
               Full name *
             </label>
             <input
@@ -166,13 +160,13 @@ export default function ContactForm({
               required
               value={form.name}
               onChange={handleChange}
-              className="bg-transparent border border-neutral-600 px-3 py-2 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-white transition-colors rounded-none"
+              className={FIELD}
               placeholder="Ada Lovelace"
             />
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="cf-company" className="text-xs text-neutral-400">
+            <label htmlFor="cf-company" className="text-sm font-medium">
               Company
             </label>
             <input
@@ -182,13 +176,13 @@ export default function ContactForm({
               type="text"
               value={form.company}
               onChange={handleChange}
-              className="bg-transparent border border-neutral-600 px-3 py-2 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-white transition-colors rounded-none"
+              className={FIELD}
               placeholder="Analytical Engine Inc."
             />
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="cf-email" className="text-xs text-neutral-400">
+            <label htmlFor="cf-email" className="text-sm font-medium">
               Email *
             </label>
             <input
@@ -199,13 +193,13 @@ export default function ContactForm({
               required
               value={form.email}
               onChange={handleChange}
-              className="bg-transparent border border-neutral-600 px-3 py-2 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-white transition-colors rounded-none"
+              className={FIELD}
               placeholder="ada@example.com"
             />
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="cf-whatsapp" className="text-xs text-neutral-400">
+            <label htmlFor="cf-whatsapp" className="text-sm font-medium">
               WhatsApp
             </label>
             <input
@@ -215,16 +209,16 @@ export default function ContactForm({
               type="tel"
               value={form.whatsapp}
               onChange={handleChange}
-              className="bg-transparent border border-neutral-600 px-3 py-2 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-white transition-colors rounded-none"
+              className={FIELD}
               placeholder="+44 7123 456789"
             />
             {whatsappError && (
-              <p className="text-xs text-red-400">{whatsappError}</p>
+              <p className="text-sm text-red-700">{whatsappError}</p>
             )}
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="cf-message" className="text-xs text-neutral-400">
+            <label htmlFor="cf-message" className="text-sm font-medium">
               Message *
             </label>
             <textarea
@@ -236,24 +230,24 @@ export default function ContactForm({
               value={form.message}
               onChange={handleChange}
               onKeyDown={handleKeyDown}
-              className="bg-transparent border border-neutral-600 px-3 py-2 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-white transition-colors resize-none rounded-none"
+              className={cn(FIELD, "resize-none")}
               placeholder="Tell us what you're working on…"
             />
-            <p className="text-[10px] text-neutral-600">⌘+Enter to submit</p>
+            <p className="text-sm text-soft">⌘+Enter to submit</p>
           </div>
 
-          {submitError && <p className="text-xs text-red-400">{submitError}</p>}
+          {submitError && <p className="text-sm text-red-700">{submitError}</p>}
 
           <button
             type="submit"
             disabled={!isValid || submitting}
-            className="border border-white text-white font-body text-sm tracking-wide px-6 py-3 hover:bg-white hover:text-black transition-colors disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-white rounded-none uppercase"
+            className="pill"
           >
-            {submitting ? "SENDING…" : "SEND MESSAGE"}
+            {submitting ? "Sending…" : "Send message"}
           </button>
         </form>
 
-        <div className="mt-3 -mx-6 -mb-6 overflow-hidden rounded-none border-t border-neutral-800">
+        <div className="overflow-hidden rounded-inner">
           <NightclubQueue compact />
         </div>
       </DialogContent>

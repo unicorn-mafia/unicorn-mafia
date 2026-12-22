@@ -11,12 +11,23 @@ html {
 @theme {
   --text-10xl: 9rem;
   --tracking-tightest: -0.08em;
+
+  /* Design system: flat surfaces, horn accents, 32 / 16 / pill corners */
+  --color-fog: #f1f4f8;
+  --color-fog-deep: #e3e8ef;
+  --color-soft: #56606b;
+  --color-horn-purple: #b307eb;
+  --color-horn-blue: #3198f1;
+  --color-horn-mint: #4ef9bd;
+  --color-horn-red: #ee1701;
+  --breakpoint-wide: 68.75rem;
+  --radius-tile: 32px;
+  --radius-inner: 16px;
 }
 
 @layer base {
   :root {
-    --font-sans: var(--font-mono);
-    --font-title: var(--font-title);
+    --font-sans: var(--font-read);
     /* --font-deck-pixel comes from Press Start 2P via layout.tsx — do not override */
   }
 
@@ -27,7 +38,7 @@ html {
   }
 
   body {
-    font-family: var(--font-mono);
+    font-family: var(--font-read);
     overflow-x: hidden;
   }
 }
@@ -38,7 +49,96 @@ html {
 }
 
 .font-body {
-  font-family: var(--font-mono);
+  font-family: var(--font-read);
+}
+
+@layer components {
+  /*
+   * Bit headlines. The filters (defined in layout.tsx) round the pixel corners
+   * but leave the steps visible, so each size needs its own strength.
+   */
+  .bit-xl,
+  .bit-l,
+  .bit-m {
+    font-family: var(--font-title);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    /* Trim to cap height and baseline, so gaps measure what they look like */
+    text-box: trim-both cap alphabetic;
+  }
+  /* Smaller sizes turn blotchy on low-density screens, so stay square there */
+  @media (min-resolution: 1.5dppx) {
+    .bit-l,
+    .bit-m {
+      filter: url(#bit-round-m);
+    }
+  }
+  .bit-xl {
+    font-size: 72px;
+    line-height: 56px;
+    filter: url(#bit-round-l);
+  }
+  .bit-l {
+    font-size: 44px;
+    line-height: 40px;
+  }
+  .bit-m {
+    font-size: 28px;
+    line-height: 24px;
+  }
+  @media (min-width: 768px) {
+    .bit-xl {
+      font-size: 104px;
+      line-height: 80px;
+    }
+    .bit-l {
+      font-size: 56px;
+      line-height: 48px;
+    }
+    .bit-m {
+      font-size: 40px;
+      line-height: 40px;
+    }
+  }
+  @media (min-width: 1100px) {
+    .bit-xl {
+      font-size: clamp(104px, 10vw, 144px);
+      line-height: 0.78;
+    }
+    .bit-l {
+      font-size: 72px;
+      line-height: 64px;
+    }
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 9999px;
+    background: #000;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .pill:hover {
+    background: #2b333d;
+  }
+  .pill:disabled {
+    background: var(--color-fog-deep);
+    color: var(--color-soft);
+    cursor: not-allowed;
+  }
+  .pill-light {
+    background: #fff;
+    color: #000;
+  }
+  .pill-light:hover {
+    background: var(--color-fog-deep);
+  }
 }
 
 /* Gradient text styling */
@@ -55,71 +155,6 @@ html {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-
-/* Nav link */
-.nav-link {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition:
-    color 0.2s ease,
-    font-weight 0.15s ease;
-}
-
-.nav-link:hover,
-.nav-link:focus-visible,
-.nav-link:active {
-  color: rgb(0 0 0 / 0.88);
-  font-weight: 700;
-}
-
-/* Infinite scroll carousel animation */
-@keyframes scroll-left {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-scroll-left {
-  animation: scroll-left 40s linear infinite;
-}
-
-.animate-scroll-left:hover {
-  animation-play-state: paused;
-}
-
-/* Keyboard shortcut badge — always black/neutral; bold on hover / press / focus */
-.keyboard-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.125rem 0.375rem;
-  font-size: 0.625rem;
-  font-weight: 500;
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.025em;
-  border: 2px solid rgb(0 0 0 / 0.22);
-  border-radius: 0.25rem;
-  color: rgb(0 0 0 / 0.45);
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease,
-    font-weight 0.15s ease,
-    opacity 0.2s ease;
-}
-
-.nav-link:hover .keyboard-badge,
-.nav-link:focus-visible .keyboard-badge,
-.nav-link:active .keyboard-badge {
-  color: #000000;
-  border-color: #000000;
-  font-weight: 700;
-  opacity: 1;
 }
 
 @theme inline {
@@ -244,80 +279,6 @@ html {
 /* Team deck (/t) — card typography + animations (unicorn-whisperer-studio) */
 .team-deck-root .font-deck-pixel {
   font-family: var(--font-deck-pixel), monospace;
-}
-
-/* Home page — whisperer-studio style pixel headings */
-.home-page-root .font-deck-pixel {
-  font-family: var(--font-deck-pixel), monospace;
-}
-
-/* Pixel-art retro game buttons — rounded bevel style */
-.home-page-root .home-cta-link {
-  --cta: 280 80% 52%;
-  --cta-light: hsl(var(--cta) / 0.55);
-  --cta-dark: hsl(var(--cta));
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background-color: hsl(var(--cta));
-  color: #fff;
-  font-weight: 700;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
-  image-rendering: pixelated;
-  /* Pixel-rounded corners */
-  border-radius: 6px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  outline: none;
-  /* Outer dark border */
-  border: 3px solid #000;
-  /* Inner bevel: top/left bright highlight, bottom/right dark shadow */
-  box-shadow:
-    inset 3px 3px 0 0 hsl(var(--cta) / 1),
-    inset -3px -3px 0 0 hsl(var(--cta) / 0.35),
-    inset 0 0 0 1px hsl(0 0% 100% / 0.35),
-    4px 4px 0 0 #000;
-  transition:
-    box-shadow 0.05s steps(1),
-    transform 0.05s steps(1);
-}
-
-/* Bright top-left highlight stripe */
-.home-page-root .home-cta-link::before {
-  content: “”;
-  position: absolute;
-  inset: 2px;
-  border-radius: 3px;
-  background: linear-gradient(
-    135deg,
-    hsl(0 0% 100% / 0.28) 0%,
-    transparent 50%
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-
-.home-page-root .home-cta-link > * {
-  position: relative;
-  z-index: 2;
-}
-
-.home-page-root .home-cta-link:hover {
-  transform: translate(1px, 1px);
-  box-shadow:
-    inset 3px 3px 0 0 hsl(var(--cta) / 1),
-    inset -3px -3px 0 0 hsl(var(--cta) / 0.35),
-    inset 0 0 0 1px hsl(0 0% 100% / 0.35),
-    3px 3px 0 0 #000;
-}
-
-.home-page-root .home-cta-link:active {
-  transform: translate(3px, 3px);
-  box-shadow:
-    inset 3px 3px 0 0 hsl(var(--cta) / 0.5),
-    inset -3px -3px 0 0 hsl(var(--cta) / 0.6),
-    1px 1px 0 0 #000;
 }
 
 @keyframes retro-blink {
