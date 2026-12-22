@@ -47,7 +47,13 @@ $(".trips").innerHTML = EVENTS.map(
   (e, i) =>
     `<article class="trip cut" style="--c:${TINT[i]}"><div class="copy"><div><h2 class="bit">${e.p}</h2><h3>${e.t}, ${e.d}</h3><p>${e.s}</p></div><dl>${[...e.m.filter((m) => m[0] !== "City" && m[0] !== "Status"), ...(e.w ? [["Trophies", e.w]] : [])].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div><div class="art"><img src="img/${e.i}.jpg" alt=""></div></article>`,
 ).join("");
-const tiles = (a) => a.map((n) => `<span class="cut">${n}</span>`).join("");
+const tiles = (a) =>
+  a
+    .map((n) => {
+      const [f, w, h, symbol] = LOGO_OF[n] || [];
+      return `<span class="cut">${f ? `<img src="logos2/${f}.png" style="--w:${w}px;aspect-ratio:${w}/${h}" alt="${symbol ? "" : n}">` : ""}${!f || symbol ? `<b>${n}</b>` : ""}</span>`;
+    })
+    .join("");
 $("#companies-list").innerHTML = tiles(COMPANIES);
 $("#sponsors-list").innerHTML = tiles(SPONSORS);
 

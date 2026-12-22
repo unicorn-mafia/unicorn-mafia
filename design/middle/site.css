@@ -711,3 +711,68 @@ footer .wrap {
 .gutter .band {
   border-radius: 0;
 }
+
+/* Footer runs edge to edge, like the stats bar */
+footer {
+  margin-inline: 0;
+  border-radius: 0;
+}
+footer .wrap {
+  padding-inline: 48px;
+}
+
+/* Logo tiles */
+.tiles span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 168px;
+  padding: 24px;
+}
+.tiles img {
+  display: block;
+  width: var(--w);
+  max-width: 100%;
+  min-width: 0;
+}
+.tiles b {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+}
+@media (max-width: 860px) {
+  footer .wrap {
+    padding-inline: 20px;
+  }
+  .nav {
+    flex-direction: row;
+    align-items: center;
+    height: 80px;
+    padding-top: 0;
+  }
+  .nav nav {
+    gap: 20px;
+  }
+  .tiles span {
+    height: 128px;
+    padding: 16px;
+    gap: 10px;
+  }
+  .tiles img {
+    width: calc(var(--w) * 0.76);
+  }
+  .tiles b {
+    font-size: 16px;
+    line-height: 20px;
+  }
+}
+@media (max-width: 380px) {
+  .brand {
+    gap: 8px;
+    font-size: 22px;
+  }
+  .nav nav {
+    gap: 14px;
+  }
+}
