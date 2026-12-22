@@ -122,92 +122,17 @@ const dl = (m) =>
   `<dl>${m.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>`;
 const names = (a) => a.map((n) => `<span>${n}</span>`).join("");
 
-/* 1. Workspace */
-const TABS = [
-  ["Hackathons", EVENTS.length],
-  ["Companies", COMPANIES.length],
-  ["London", PLACES.length],
-  ["Sponsors", SPONSORS.length],
-];
-let tab = 0,
-  picked = 0;
-function workspace() {
-  $(".tabs").innerHTML = TABS.map(
-    ([n, c], i) =>
-      `<button role="tab" aria-selected="${i === tab}" data-i="${i}">${n}<i>${c}</i></button>`,
-  ).join("");
-  const p = $(".pane"),
-    e = EVENTS[picked];
-  if (tab === 0)
-    p.innerHTML = `<div class="issues"><div class="list">${EVENTS.map((e, i) => `<button class="row" aria-pressed="${i === picked}" data-i="${i}" style="--c:${HORN[e.c]}"><span class="dot"></span><span>${e.t}</span><span class="w">${e.d}</span></button>`).join("")}</div><div class="detail">${shot(e)}<div class="body"><h3 class="bit">${e.t}</h3><p class="sub">${e.s}</p>${dl([["Type", e.k], ["Where", e.p], ...e.m.filter((m) => m[0] !== "City"), ...(e.w ? [["Trophies", e.w]] : [])])}</div></div></div>`;
-  if (tab === 1 || tab === 3)
-    p.innerHTML = `<div class="fill"><div class="names-grid">${names(tab === 1 ? COMPANIES : SPONSORS)}</div></div>`;
-  if (tab === 2) {
-    p.innerHTML = `<div class="fill"><svg class="dots"></svg></div>`;
-    dots($(".dots", p), 4);
-  }
-}
-$(".tabs").onclick = (e) => {
-  const b = e.target.closest("button");
-  if (b) {
-    tab = +b.dataset.i;
-    workspace();
-    $$(".tabs button")[tab].focus();
-  }
-};
-$(".pane").onclick = (e) => {
-  const b = e.target.closest(".row");
-  if (b) {
-    picked = +b.dataset.i;
-    workspace();
-    $$(".row")[picked].focus();
-  }
-};
-$("[data-names=companies]").innerHTML = names(COMPANIES);
-$("[data-names=sponsors]").innerHTML = names(SPONSORS);
-$(".logos").innerHTML = [
-  ["anthropic", 16],
-  ["openai", 40],
-  ["google", 52],
-  ["meta", 52],
-  ["nvidia", 20],
-  ["amazon", 48],
-  ["palantir-hd", 56],
-  ["imperial", 14],
-]
-  .map(
-    ([l, h]) =>
-      `<img src="logos/${l}.svg" style="--h:${h}px" alt="${l.replace("-hd", "")}">`,
-  )
-  .join("");
-
-/* 2. Ledger */
-$("#ledger-events").innerHTML = EVENTS.map(
-  (e, i) =>
-    `<button class="lrow" aria-expanded="${i === 3}"><span class="lhead"><span class="d">${e.d}</span><span class="t">${e.t}</span><span class="pl">${e.p}</span><span class="kind"><span class="dot" style="--c:${HORN[e.c]}"></span>${e.k}</span><span>${e.r}</span></span><span class="more"><span>${shot(e)}<span class="cap"><span>${e.s}</span>${e.m
-      .filter((m) => m[0] !== "City")
-      .map(([a, b]) => `<span>${a} <b>${b}</b></span>`)
-      .join("")}</span></span></span></button>`,
-).join("");
-$("#ledger-events").onclick = (e) => {
-  const r = e.target.closest(".lrow");
-  if (!r) return;
-  const open = r.getAttribute("aria-expanded") === "true";
-  $$(".lrow").forEach((x) => x.setAttribute("aria-expanded", x === r && !open));
-};
-$("#ledger-companies").innerHTML = names(COMPANIES);
-$("#ledger-sponsors").innerHTML = names(SPONSORS);
-
-/* 4. Members: portraits and titles from the team page */
+/* Home */
+// Portraits and titles from the team page. -1 is an empty seat.
 const PEOPLE = [
-  ["charlie", "Charlie Cheesman", "Founder / Director"],
-  ["fatema", "Fatema Al Khalifa", "CEO"],
-  ["jiaqi", "Jiaqi Chen", "Chief Hackathon Builder"],
-  ["david", "David Gelberg", "Founding member"],
-  ["eddy", "Eddy", "Serial founder and AI consultant"],
-  ["henry", "Henry Allen", "Founder"],
-  ["jack", "Jack Jackson", "Founder"],
-  ["adam", "Adam", "CTO and co-founder, Stag"],
+  ["charlie", "Charlie Cheesman"],
+  ["fatema", "Fatema Al Khalifa"],
+  ["jiaqi", "Jiaqi Chen"],
+  ["david", "David Gelberg"],
+  ["eddy", "Eddy"],
+  ["henry", "Henry Allen"],
+  ["jack", "Jack Jackson"],
+  ["adam", "Adam"],
 ];
 const SEATS = [0, -1, 3, 1, 2, 4, -1, -1, -1, 7, 5, -1, 6, -1, -1, -1];
 $(".wall").innerHTML = SEATS.map((n) =>
@@ -219,143 +144,118 @@ $(".wall").onmouseover = (e) => {
   const f = e.target.closest("figure");
   if (f) $$(".wall figure").forEach((x) => x.classList.toggle("on", x === f));
 };
-$("#people-rows").innerHTML = PEOPLE.map(
-  ([i, n, r]) =>
-    `<div class="person"><img src="people/${i}.jpg" alt=""><b>${n}</b><span>${r}</span></div>`,
-).join("");
-$("#people-companies").innerHTML = names(COMPANIES);
-
-/* 3. Command */
-const ITEMS = [
-  ...EVENTS.map((e) => ({
-    g: "Hackathons",
-    t: e.t,
-    n: e.d,
-    pv: () =>
-      shot(e) +
-      `<div class="body"><h4 class="bit">${e.t}</h4><p>${e.s}</p>${dl([["Where", e.p], ...e.m.filter((m) => m[0] !== "City")])}</div>`,
-  })),
-  {
-    g: "Places",
-    t: "London map",
-    n: PLACES.length + " places",
-    pv: () =>
-      `<svg class="dots"></svg><div class="body"><h4 class="bit">London</h4><p>Co-working spaces, VCs, startups and big tech.</p></div>`,
-  },
-  ...COMPANIES.map((c) => ({
-    g: "Companies",
-    t: c,
-    n: "",
-    pv: () =>
-      `<div class="body"><h4 class="bit">${c}</h4><p>Founded or run by a member.</p></div>`,
-  })),
-  ...SPONSORS.map((c) => ({
-    g: "Sponsors",
-    t: c,
-    n: "",
-    pv: () =>
-      `<div class="body"><h4 class="bit">${c}</h4><p>Backs our events.</p></div>`,
-  })),
-  {
-    g: "Door",
-    t: "Big Tony",
-    n: "",
-    secret: true,
-    pv: () =>
-      `<div class="body"><h4 class="bit">You found the door</h4><p>Tony decides who gets in.</p></div>`,
-  },
+const LOGOS = [
+  ["anthropic", 18],
+  ["openai", 46],
+  ["google", 60],
+  ["meta", 60],
+  ["nvidia", 24],
+  ["amazon", 56],
+  ["palantir-hd", 64],
+  ["imperial", 16],
 ];
-let sel = 0,
-  shown = [];
-function command(reset) {
-  const q = $("#q").value.trim().toLowerCase();
-  if (reset) sel = 0;
-  shown = ITEMS.filter(
-    (i) =>
-      (q
-        ? i.t.toLowerCase().includes(q) || i.g.toLowerCase().startsWith(q)
-        : !i.secret) &&
-      (!i.secret || ("big tony".includes(q) && q.length > 2)),
-  );
-  let last = "";
-  $(".results").innerHTML =
-    shown
-      .map(
-        (it, i) =>
-          (it.g !== last ? `<h3>${(last = it.g)}</h3>` : "") +
-          `<button class="opt" role="option" aria-selected="${i === sel}" data-i="${i}" tabindex="-1"><span>${it.t}</span><i>${it.n}</i></button>`,
-      )
-      .join("") ||
-    `<p class="none">Nothing by that name. Try a city, a company or a sponsor.</p>`;
-  $(".preview").innerHTML = shown[sel] ? shown[sel].pv() : "";
-  const s = $(".preview .dots");
-  if (s) dots(s, 3);
-  const o = $(".opt[aria-selected=true]"),
-    box = $(".results");
-  if (o) {
-    const t = o.offsetTop - box.offsetTop;
-    if (sel === 0) box.scrollTop = 0;
-    else if (t < box.scrollTop + 32) box.scrollTop = t - 32;
-    else if (t + 40 > box.scrollTop + box.clientHeight)
-      box.scrollTop = t + 48 - box.clientHeight;
-  }
-}
-$("#q").oninput = () => command(true);
-$("#q").onkeydown = (e) => {
-  const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
-  if (step && shown.length) {
-    e.preventDefault();
-    sel = (sel + step + shown.length) % shown.length;
-    command();
-  }
-  if (e.key === "Escape") {
-    e.target.value = "";
-    command(true);
-  }
-};
-$(".results").onclick = (e) => {
-  const b = e.target.closest(".opt");
-  if (b) {
-    sel = +b.dataset.i;
-    command();
-  }
+const strip = (hidden) =>
+  `<div class="strip"${hidden ? ' aria-hidden="true"' : ""}>${LOGOS.map(([l, h]) => `<img src="logos/${l}.svg" style="--h:${h}px" alt="${hidden ? "" : l.replace("-hd", "")}">`).join("")}</div>`;
+$(".scroller").innerHTML = strip() + strip(true) + strip(true);
+
+/* Hackathons */
+$("#events").innerHTML = EVENTS.map(
+  (e, i) =>
+    `<button class="lrow" aria-expanded="${i === 0}"><span class="lhead"><span class="d">${e.d}</span><span class="t">${e.t}</span><span class="pl">${e.p}</span><span class="kind"><span class="dot" style="--c:${HORN[e.c]}"></span>${e.k}</span><span>${e.r}</span></span><span class="more"><span>${shot(e)}<span class="cap"><span>${e.s}</span>${e.m
+      .filter((m) => m[0] !== "City")
+      .map(([a, b]) => `<span>${a} <b>${b}</b></span>`)
+      .join("")}</span></span></span></button>`,
+).join("");
+$("#events").onclick = (e) => {
+  const r = e.target.closest(".lrow");
+  if (!r) return;
+  const open = r.getAttribute("aria-expanded") === "true";
+  $$(".lrow").forEach((x) => x.setAttribute("aria-expanded", x === r && !open));
 };
 
-/* Switcher */
-function view(v) {
+/* Companies and sponsors */
+$("#companies").innerHTML = names(COMPANIES);
+$("#sponsors").innerHTML = names(SPONSORS);
+
+/* London */
+const KINDS = [
+  ["coworking", "Co-working"],
+  ["vc", "VCs"],
+  ["startup", "Startups"],
+  ["bigtech", "Big tech"],
+];
+const off = new Set();
+function london() {
+  $(".kinds").innerHTML = KINDS.map(
+    ([k, n]) =>
+      `<button data-k="${k}" aria-pressed="${!off.has(k)}"><span class="dot" style="--c:${PC[k]}"></span>${n}<i>${PLACES.filter((p) => p.c === k).length}</i></button>`,
+  ).join("");
+  const svg = $("#map");
+  dots(svg, innerWidth < 860 ? 3 : 5);
+  $$("rect", svg).forEach((r, i) => {
+    r.dataset.i = i;
+    if (off.has(PLACES[i].c)) r.style.display = "none";
+  });
+}
+$(".kinds").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const k = b.dataset.k;
+  off.has(k) ? off.delete(k) : off.add(k);
+  london();
+  $(`[data-k=${k}]`).focus();
+};
+$("#map").onmouseover = (e) => {
+  const i = e.target.dataset?.i;
+  $("#place").textContent = i
+    ? PLACES[i].n + (PLACES[i].a ? ", " + PLACES[i].a : "")
+    : "Point at a place to see its name.";
+};
+
+/* Pages */
+const PAGES = ["home", "hackathons", "companies", "london", "sponsors"];
+function paint() {
+  const v = document.body.dataset.view;
+  if (v === "home") graph($("#home canvas"), true);
+  if (v === "london") london();
+}
+function go() {
+  const v = PAGES.includes(location.hash.slice(1))
+    ? location.hash.slice(1)
+    : "home";
   document.body.dataset.view = v;
-  $$(".switch button").forEach((b) =>
-    b.setAttribute("aria-pressed", b.dataset.v === v),
+  $$(".nav nav a").forEach((a) =>
+    a.toggleAttribute("aria-current", a.hash === "#" + v),
   );
   scrollTo(0, 0);
   paint();
-  if (v === "3") {
-    command();
-    if (innerWidth > 860) $("#q").focus({ preventScroll: true });
-  }
 }
-function paint() {
-  graph($("#v2 canvas"), true);
-  graph($("#v3 canvas"), false);
-  if (document.body.dataset.view === "1") {
-    workspace();
-    dots($("#v1 .cell .dots"), 2.5);
+function hero(h) {
+  document.body.dataset.hero = h;
+  $$(".switch button").forEach((b) =>
+    b.setAttribute("aria-pressed", b.dataset.h === h),
+  );
+  if (document.body.dataset.view !== "home") location.hash = "home";
+  else {
+    scrollTo(0, 0);
+    paint();
   }
 }
 $(".switch").onclick = (e) => {
   const b = e.target.closest("button");
-  if (b) view(b.dataset.v);
+  if (b) hero(b.dataset.h);
 };
 $$('a[href="#"]').forEach((a) =>
   a.addEventListener("click", (e) => e.preventDefault()),
 );
+addEventListener("hashchange", go);
 let rt;
 addEventListener("resize", () => {
   clearTimeout(rt);
   rt = setTimeout(paint, 100);
 });
-view(
-  ["1", "2", "3", "4"].includes(location.hash.slice(1))
-    ? location.hash.slice(1)
-    : "1",
+document.body.dataset.hero = "graph";
+go();
+$$(".switch button").forEach((b) =>
+  b.setAttribute("aria-pressed", b.dataset.h === "graph"),
 );

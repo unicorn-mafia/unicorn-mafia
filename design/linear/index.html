@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" />
 <link rel="stylesheet" href="site.css" />
 </head>
-<body class="dark" data-view="1">
+<body class="dark" data-view="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="round" x="-2%" y="-40%" width="104%" height="180%" color-interpolation-filters="sRGB">
     <feGaussianBlur stdDeviation="0.7" />
@@ -16,93 +16,37 @@
 </svg>
 
 <header class="nav">
-  <a class="brand" href="#" aria-label="Unicorn Mafia"><svg class="mark" viewBox="0 0 10 11"></svg><b class="bit">UnicornMafia</b></a>
-  <nav><a href="#">Hackathons</a><a href="#">Sponsors</a><kbd class="k">⌘K</kbd></nav>
+  <a class="brand" href="#home" aria-label="Unicorn Mafia home"><svg class="mark" viewBox="0 0 10 11"></svg><b class="bit">UnicornMafia</b></a>
+  <nav aria-label="Main"><a href="#hackathons">Hackathons</a><a href="#companies">Companies</a><a href="#london">London</a><a href="#sponsors">Sponsors</a></nav>
 </header>
 
-<!-- 1. Workspace -->
-<main class="view" id="v1">
-  <section class="hero wrap">
-    <h1 class="bit">The invite-only community <br />for Europe's best developers</h1>
-  </section>
-  <section class="wrap">
-    <div class="app">
-      <aside>
-        <div class="side-title"><svg class="mark" viewBox="0 0 10 11"></svg>Unicorn Mafia</div>
-        <div class="tabs" role="tablist" aria-label="Workspace"></div>
-      </aside>
-      <div class="pane"></div>
-    </div>
-  </section>
-  <section class="wrap band">
-    <h2 class="bit two">500+ hackathon wins. <span>30+ companies from the same people.</span></h2>
-    <div class="cells">
-      <a class="cell" href="#"><div class="art names" data-names="companies"></div><p><b>Companies.</b> 30+ founded or run by our members.</p></a>
-      <a class="cell" href="#"><div class="art"><svg class="dots"></svg></div><p><b>London.</b> Co-working spaces, VCs, startups and big tech on one map.</p></a>
-      <a class="cell" href="#"><div class="art names" data-names="sponsors"></div><p><b>Sponsors.</b> The companies that back our events.</p></a>
-    </div>
-  </section>
-  <section class="wrap logos-row"><p>Our hackers come from</p><div class="logos"></div></section>
-</main>
-
-<!-- 2. Ledger -->
-<main class="view" id="v2">
-  <section class="field"><canvas aria-label="Unicorn mark in a contribution graph" role="img"></canvas></section>
-  <section class="wrap ledger-hero">
-    <h1 class="bit">Invite only.</h1>
-    <p>1,000+ developers and founders.<br />500+ hackathon wins. 30+ companies.</p>
-  </section>
-  <section class="wrap ledger">
-    <h2>Hackathons</h2>
-    <div class="rows" id="ledger-events"></div>
-  </section>
-  <section class="wrap ledger">
-    <h2>Companies</h2>
-    <div class="names-grid" id="ledger-companies"></div>
-  </section>
-  <section class="wrap ledger">
-    <h2>Backed by</h2>
-    <div class="names-grid" id="ledger-sponsors"></div>
-  </section>
-</main>
-
-<!-- 4. Members -->
-<main class="view" id="v4">
-  <section class="wrap people-hero">
-    <div>
-      <h1 class="bit">The invite-only community for Europe's best developers</h1>
-      <p>1,000+ developers and founders. These are some of them.</p>
-    </div>
+<main class="view" id="home">
+  <div class="hero-graph">
+    <section class="field"><canvas aria-label="Unicorn mark in a contribution graph" role="img"></canvas></section>
+    <section class="wrap ledger-hero">
+      <h1 class="bit">Invite only.</h1>
+      <p>The community for Europe's<br />best developers.</p>
+    </section>
+  </div>
+  <section class="wrap people-hero hero-faces">
+    <div><h1 class="bit">Invite only.</h1><p>The community for Europe's best developers.</p></div>
     <div class="wall"></div>
   </section>
   <section class="wrap facts">
-    <div><b class="bit">1,000+</b><span>developers and founders</span></div>
-    <div><b class="bit">500+</b><span>hackathon wins</span></div>
-    <div><b class="bit">30+</b><span>companies founded or run by members</span></div>
+    <a href="#hackathons"><b class="bit">500+</b><span>hackathon wins</span></a>
+    <a href="#companies"><b class="bit">30+</b><span>companies founded or run by members</span></a>
   </section>
-  <section class="wrap ledger">
-    <h2>Members</h2>
-    <div class="rows" id="people-rows"></div>
-  </section>
-  <section class="wrap ledger">
-    <h2>What they build</h2>
-    <div class="names-grid" id="people-companies"></div>
-  </section>
+  <section class="from"><p class="wrap">Our hackers come from</p><div class="scroller"></div></section>
 </main>
 
-<!-- 3. Command -->
-<main class="view" id="v3">
-  <canvas aria-hidden="true"></canvas>
-  <div class="palette">
-    <div class="search"><input id="q" type="text" placeholder="Search Unicorn Mafia" aria-label="Search Unicorn Mafia" autocomplete="off" spellcheck="false" /><kbd class="k">esc</kbd></div>
-    <div class="split"><div class="results" role="listbox" aria-label="Results"></div><div class="preview"></div></div>
-    <div class="hint"><span><kbd class="k">↑</kbd><kbd class="k">↓</kbd> to move</span><span>Invite only</span></div>
-  </div>
-</main>
+<main class="view page wrap" id="hackathons"><h1 class="bit two">Hackathons. <span>We host them, and fly teams out to win them.</span></h1><div id="events"></div></main>
+<main class="view page wrap" id="companies-page"><h1 class="bit two">Companies. <span>Founded or run by our members.</span></h1><div class="names-grid big" id="companies"></div></main>
+<main class="view page wrap" id="london"><h1 class="bit two">London. <span>Everywhere worth knowing, on one map.</span></h1><div class="kinds" role="group" aria-label="Show on map"></div><svg class="dots" id="map"></svg><p id="place" aria-live="polite">Point at a place to see its name.</p></main>
+<main class="view page wrap" id="sponsors-page"><h1 class="bit two">Sponsors. <span>They back our events.</span></h1><div class="names-grid big" id="sponsors"></div><div class="ask"><p>Want to put your product in front of our members?</p><a class="btn" href="#">Become a sponsor</a></div></main>
 
-<footer class="foot wrap"><a href="#">GitHub</a><a href="#">Luma</a><a href="#">LinkedIn</a><a href="#">X</a><a href="#">Companies</a><a href="#">London map</a><a href="#">Brand</a><span>UM ©2026</span></footer>
+<footer class="foot wrap"><a href="#">GitHub</a><a href="#">Luma</a><a href="#">LinkedIn</a><a href="#">X</a><a href="#">Brand</a><span>UM ©2026</span></footer>
 
-<div class="switch" role="group" aria-label="Mockup"><button data-v="1">Workspace</button><button data-v="2">Ledger</button><button data-v="3">Command</button><button data-v="4">Members</button></div>
+<div class="switch" role="group" aria-label="Home page version"><button data-h="graph">Graph home</button><button data-h="faces">Faces home</button></div>
 <script src="data.js"></script>
 <script src="site.js"></script>
 </body>

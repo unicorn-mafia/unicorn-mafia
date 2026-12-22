@@ -948,3 +948,231 @@ body[data-view="4"] #v4 {
     transition: none !important;
   }
 }
+
+/* Second round: short home, one page per list */
+body[data-view="home"] #home,
+body[data-view="hackathons"] #hackathons,
+body[data-view="companies"] #companies-page,
+body[data-view="london"] #london,
+body[data-view="sponsors"] #sponsors-page {
+  display: block;
+}
+body[data-hero="graph"] .hero-faces,
+body[data-hero="faces"] .hero-graph {
+  display: none;
+}
+body[data-view="home"][data-hero="graph"] .nav {
+  background: linear-gradient(#08090a 40%, transparent);
+  backdrop-filter: none;
+}
+.nav nav a[aria-current] {
+  color: var(--text);
+}
+.ledger-hero {
+  padding-bottom: 176px;
+}
+.people-hero h1 {
+  font-size: 120px;
+  line-height: 96px;
+}
+.facts {
+  grid-template-columns: 1fr 1fr;
+  padding-bottom: 176px;
+}
+.facts b {
+  font-size: 184px;
+  line-height: 144px;
+}
+.facts span {
+  font-size: 20px;
+  line-height: 28px;
+  margin-top: 24px;
+}
+.facts a:hover span {
+  color: var(--text);
+}
+.from p {
+  color: var(--low);
+  margin-bottom: 40px;
+}
+.scroller {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
+}
+.strip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 88px;
+  padding-right: 88px;
+  height: 64px;
+  animation: slide 48s linear infinite;
+}
+.strip img {
+  height: var(--h);
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+}
+.scroller:hover .strip {
+  animation-play-state: paused;
+}
+@keyframes slide {
+  to {
+    transform: translateX(-100%);
+  }
+}
+.page {
+  padding-top: 96px;
+  min-height: 80vh;
+}
+.page h1 {
+  font-size: 64px;
+  line-height: 62px;
+  margin-bottom: 88px;
+}
+.big {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.names-grid.big span {
+  font-size: 22px;
+  line-height: 32px;
+  color: var(--text);
+  padding: 14px 0;
+}
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kinds button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--raise);
+  border-radius: 6px;
+  padding: 8px 14px;
+}
+.kinds button[aria-pressed="false"] {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--low);
+}
+.kinds i {
+  font-style: normal;
+  color: var(--low);
+}
+#map {
+  height: 600px;
+  margin-top: 24px;
+  background: var(--panel);
+  border-radius: 12px;
+}
+#map rect:hover {
+  stroke: #fff;
+  stroke-width: 2;
+}
+#place {
+  color: var(--mid);
+  margin-top: 16px;
+}
+.ask {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-top: 96px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  font-size: 20px;
+}
+.btn {
+  background: #fff;
+  color: #000;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.btn:hover {
+  background: #d9dce1;
+}
+@media (max-width: 860px) {
+  .nav {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-block: 16px;
+  }
+  .nav nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .field {
+    margin-top: -104px;
+    height: 440px;
+  }
+  .ledger-hero {
+    padding-bottom: 96px;
+  }
+  .people-hero h1 {
+    font-size: 64px;
+    line-height: 56px;
+  }
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+    padding-bottom: 104px;
+  }
+  .facts b {
+    font-size: 128px;
+    line-height: 100px;
+  }
+  .strip {
+    gap: 56px;
+    padding-right: 56px;
+  }
+  .page {
+    padding-top: 48px;
+  }
+  .page h1 {
+    font-size: 40px;
+    line-height: 40px;
+    margin-bottom: 48px;
+  }
+  .names-grid.big {
+    grid-template-columns: 1fr 1fr;
+  }
+  .names-grid.big span {
+    font-size: 17px;
+    line-height: 24px;
+  }
+  #map {
+    height: 400px;
+  }
+  .ask {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 64px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strip {
+    animation: none;
+  }
+  .scroller {
+    overflow-x: auto;
+  }
+}
+.switch button {
+  white-space: nowrap;
+}
