@@ -1087,19 +1087,13 @@ footer .wrap {
   }
 }
 
-/* Home sections below the headline sit on one centre line */
+/* Home text shares the logo's left edge; only the stats are centred */
 .about {
   grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
   gap: 48px;
-  text-align: center;
 }
 .about p {
   max-width: 27em;
-  text-wrap: balance;
-}
-.from h2 {
-  text-align: center;
 }
 @media (max-width: 860px) {
   .about {
