@@ -316,7 +316,7 @@ export default function EventsPage() {
   }
 
   return (
-    <div className="grid gap-16 px-4 md:px-8">
+    <div className="wrap page">
       <PageHeader title="Events">
         <p>London tech events, including the ones we host.</p>
         {showElevenLabs && (

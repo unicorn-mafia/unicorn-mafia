@@ -15,7 +15,7 @@ const DEMO_EVENTS = [
 
 export default function Demos() {
   return (
-    <div className="grid gap-16 px-4 md:px-8">
+    <div className="wrap page">
       <PageHeader title="Demo nights & demo days">
         <p>
           Curated events we run for developers from our community in London.

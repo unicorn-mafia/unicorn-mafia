@@ -14,7 +14,7 @@ const BIRTHDAY_APP_URL =
 
 export default function BirthdayPage() {
   return (
-    <div className="h-[calc(100dvh-8rem)] min-h-[480px] px-4 pt-4 md:px-8">
+    <div className="h-[calc(100dvh-8rem)] min-h-[480px] wrap pb-16">
       <iframe
         title="Unicorn Mafia Birthday"
         src={BIRTHDAY_APP_URL}

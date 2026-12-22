@@ -2,17 +2,24 @@ import type { ReactNode } from "react";
 
 interface PageHeaderProps {
   title: string;
+  /** One line under the title. */
   children?: ReactNode;
+  /** Button on the right of the intro, or under it on phones. */
+  action?: ReactNode;
 }
 
-/** Page title on the left half, intro on the right, on the tile grid. */
-export default function PageHeader({ title, children }: PageHeaderProps) {
+export default function PageHeader({
+  title,
+  children,
+  action,
+}: PageHeaderProps) {
   return (
-    <header className="grid gap-8 pt-8 md:pt-16 wide:grid-cols-2 wide:items-end wide:gap-4">
-      <h1 className="bit-xl">{title}</h1>
-      {children && (
-        <div className="grid gap-4 text-lg leading-6 md:text-xl md:leading-8">
-          {children}
+    <header>
+      <h1 className="bit text-[44px]/[42px] tab:text-[64px]/[60px]">{title}</h1>
+      {(children || action) && (
+        <div className="mt-6 flex flex-col items-start justify-between gap-6 text-lg/7 text-soft tab:flex-row tab:text-xl/[30px]">
+          <div className="max-w-[40em]">{children}</div>
+          {action}
         </div>
       )}
     </header>

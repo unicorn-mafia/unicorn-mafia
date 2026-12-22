@@ -1,5 +1,7 @@
-import Link from "next/link";
+"use client";
+
 import type { ReactNode } from "react";
+import ContactForm from "@/components/contact-form";
 
 interface ClosingTileProps {
   id?: string;
@@ -12,7 +14,7 @@ export default function ClosingTile({ id, title, children }: ClosingTileProps) {
   return (
     <section
       id={id}
-      className="flex scroll-mt-24 flex-col items-start justify-between gap-8 rounded-tile bg-black p-6 text-white md:flex-row md:items-center md:p-12"
+      className="flex scroll-mt-24 flex-col items-start justify-between gap-8 rounded-tile bg-ink p-6 text-white md:flex-row md:items-center md:p-12"
     >
       <div className="grid gap-6">
         <h2 className="bit-l max-w-[760px]">{title}</h2>
@@ -22,9 +24,11 @@ export default function ClosingTile({ id, title, children }: ClosingTileProps) {
           </div>
         )}
       </div>
-      <Link href="/bt" className="pill pill-light">
-        Get in touch
-      </Link>
+      <ContactForm>
+        <button type="button" className="pill pill-light">
+          Get in touch
+        </button>
+      </ContactForm>
     </section>
   );
 }

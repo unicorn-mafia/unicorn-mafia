@@ -157,29 +157,20 @@ const organizationLd = jsonLd({
 });
 
 /** Blur then re-sharpen the alpha channel: rounds pixel corners, keeps steps. */
-function BitRoundFilters() {
-  const filters = [
-    { id: "bit-round-l", blur: 1.3, gain: 6, cut: -2.5 },
-    { id: "bit-round-m", blur: 0.7, gain: 4, cut: -1.6 },
-  ];
+function BitRoundFilter() {
   return (
     <svg width="0" height="0" className="absolute" aria-hidden="true">
-      {filters.map(({ id, blur, gain, cut }) => (
-        <filter
-          key={id}
-          id={id}
-          x="-2%"
-          y="-40%"
-          width="104%"
-          height="180%"
-          colorInterpolationFilters="sRGB"
-        >
-          <feGaussianBlur stdDeviation={blur} />
-          <feColorMatrix
-            values={`1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 ${gain} ${cut}`}
-          />
-        </filter>
-      ))}
+      <filter
+        id="bit-round"
+        x="-2%"
+        y="-40%"
+        width="104%"
+        height="180%"
+        colorInterpolationFilters="sRGB"
+      >
+        <feGaussianBlur stdDeviation={0.7} />
+        <feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 4 -1.6" />
+      </filter>
     </svg>
   );
 }
@@ -199,12 +190,9 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={organizationLd}
         />
-        <BitRoundFilters />
+        <BitRoundFilter />
         <Navbar />
-        {/* isolate keeps page z-indexes (the map uses 1000) under the menu */}
-        <main className="relative isolate mx-auto min-h-[calc(100vh-10rem)] max-w-[1440px] overflow-x-clip">
-          {children}
-        </main>
+        <main className="relative overflow-x-clip">{children}</main>
         <Footer />
         <Analytics />
       </body>

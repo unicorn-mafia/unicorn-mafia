@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import posthog from "posthog-js";
+import ContactForm from "@/components/contact-form";
 
 const SOCIALS = [
   {
@@ -29,29 +30,73 @@ const PAGES = [
   { label: "Brand", href: "/brand" },
 ];
 
+const LINKS = "flex flex-wrap gap-x-8 gap-y-3";
+
 export default function Footer() {
   return (
-    <footer className="mx-auto flex max-w-[1440px] flex-wrap gap-x-6 gap-y-4 px-4 py-12 text-base text-soft md:px-8">
-      {SOCIALS.map((s) => (
-        <a
-          key={s.platform}
-          href={s.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hover:text-black"
-          onClick={() =>
-            posthog.capture("social_link_clicked", { platform: s.platform })
-          }
+    <footer
+      id="contact"
+      className="overflow-hidden bg-ink pt-28 text-white tab:pt-44"
+    >
+      <div className="px-5 tab:px-12">
+        <div className="flex flex-col gap-10 tab:flex-row tab:items-center tab:justify-between tab:gap-12">
+          {/* Fades along the line, or down the lines on phones */}
+          <h2 className="bit mask-[linear-gradient(170deg,#000_25%,rgba(0,0,0,0.28))] text-[40px]/10 tab:mask-[linear-gradient(90deg,#000_25%,rgba(0,0,0,0.22))] tab:text-[44px]/11 desk:text-[60px]/[58px]">
+            Want to build the next unicorn together?
+          </h2>
+          <ContactForm>
+            <button type="button" className="pill pill-light">
+              Get in touch
+            </button>
+          </ContactForm>
+        </div>
+
+        <div className="mt-28 flex flex-col gap-6 text-[17px]/[26px] text-ink-soft tab:mt-44 tab:flex-row tab:flex-wrap tab:justify-between tab:gap-x-12 tab:gap-y-4">
+          <nav aria-label="Pages" className={LINKS}>
+            {PAGES.map((p) => (
+              <Link key={p.href} href={p.href} className="hover:text-white">
+                {p.label}
+              </Link>
+            ))}
+          </nav>
+          <nav aria-label="Social" className={LINKS}>
+            {SOCIALS.map((s) => (
+              <a
+                key={s.platform}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white"
+                onClick={() =>
+                  posthog.capture("social_link_clicked", {
+                    platform: s.platform,
+                  })
+                }
+              >
+                {s.label}
+              </a>
+            ))}
+          </nav>
+          <span>UM ©2026</span>
+        </div>
+      </div>
+
+      {/* Giant wordmark, cropped by the bottom of the page */}
+      <svg
+        viewBox="0 0 1000 150"
+        aria-hidden="true"
+        className="mt-16 -mb-[2.2vw] block w-full fill-[#1d1f22] font-title text-[200px] font-bold tab:mt-24"
+      >
+        <text
+          x="500"
+          y="146"
+          textAnchor="middle"
+          textLength="960"
+          lengthAdjust="spacingAndGlyphs"
         >
-          {s.label}
-        </a>
-      ))}
-      {PAGES.map((p) => (
-        <Link key={p.href} href={p.href} className="hover:text-black">
-          {p.label}
-        </Link>
-      ))}
-      <span className="w-full md:ml-auto md:w-auto">UM ©2026</span>
+          UnicornMafia
+        </text>
+      </svg>
     </footer>
   );
 }

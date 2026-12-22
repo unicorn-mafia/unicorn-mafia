@@ -12,7 +12,7 @@ html {
   --text-10xl: 9rem;
   --tracking-tightest: -0.08em;
 
-  /* Design system: flat surfaces, horn accents, 32 / 16 / pill corners */
+  /* Design system: flat surfaces, horn accents, black bands for emphasis */
   --color-fog: #f1f4f8;
   --color-fog-deep: #e3e8ef;
   --color-soft: #56606b;
@@ -20,10 +20,14 @@ html {
   --color-horn-blue: #3198f1;
   --color-horn-mint: #4ef9bd;
   --color-horn-red: #ee1701;
+  --color-ink: #08090a;
+  --color-ink-soft: #a3a8b0;
+  --breakpoint-tab: 53.8125rem;
   --breakpoint-wide: 68.75rem;
-  --radius-tile: 12px;
-  --radius-control: 8px;
-  --radius-inner: 6px;
+  --breakpoint-desk: 75.0625rem;
+  --radius-tile: 20px;
+  --radius-control: 12px;
+  --radius-inner: 8px;
 }
 
 @layer base {
@@ -42,6 +46,11 @@ html {
     font-family: var(--font-read);
     overflow-x: hidden;
   }
+
+  :focus-visible {
+    outline: 3px solid var(--color-horn-blue);
+    outline-offset: 3px;
+  }
 }
 
 /* Use these utility classes for the fonts */
@@ -55,73 +64,143 @@ html {
 
 @layer components {
   /*
-   * Bit headlines. The filters (defined in layout.tsx) round the pixel corners
-   * but leave the steps visible, so each size needs its own strength.
+   * Bit headlines. The filter (defined in layout.tsx) rounds the pixel corners
+   * but leaves the steps visible. Set the size with text utilities.
    */
-  .bit-xl,
+  .bit,
   .bit-l,
   .bit-m {
     font-family: var(--font-title);
     font-weight: 700;
     letter-spacing: -0.02em;
     text-wrap: balance;
-    /* Trim to cap height and baseline, so gaps measure what they look like */
+  }
+  .bit {
+    filter: url(#bit-round);
+  }
+  /* Headings inside a page. Trimmed to cap height and baseline, so gaps
+     measure what they look like */
+  .bit-l,
+  .bit-m {
     text-box: trim-both cap alphabetic;
   }
   /* Smaller sizes turn blotchy on low-density screens, so stay square there */
   @media (min-resolution: 1.5dppx) {
     .bit-l,
     .bit-m {
-      filter: url(#bit-round-m);
+      filter: url(#bit-round);
     }
-  }
-  .bit-xl {
-    font-size: 72px;
-    line-height: 56px;
-    filter: url(#bit-round-l);
   }
   .bit-l {
-    font-size: 44px;
-    line-height: 40px;
+    font-size: 28px;
+    line-height: 30px;
   }
   .bit-m {
-    font-size: 28px;
+    font-size: 24px;
     line-height: 24px;
   }
-  @media (min-width: 768px) {
-    .bit-xl {
-      font-size: 104px;
-      line-height: 80px;
-    }
+  @media (min-width: 861px) {
     .bit-l {
-      font-size: 56px;
-      line-height: 48px;
+      font-size: 36px;
+      line-height: 36px;
     }
     .bit-m {
-      font-size: 40px;
-      line-height: 40px;
+      font-size: 28px;
+      line-height: 28px;
     }
   }
-  @media (min-width: 1100px) {
-    .bit-xl {
-      font-size: clamp(104px, 10vw, 144px);
-      line-height: 0.78;
+
+  /* Page width and side gutters */
+  .wrap {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  /* Every page except home: header, then content */
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+    padding-block: 64px 128px;
+  }
+  @media (min-width: 861px) {
+    .wrap {
+      padding-inline: 48px;
     }
-    .bit-l {
-      font-size: 72px;
-      line-height: 64px;
+    .page {
+      gap: 72px;
+      padding-block: 120px 208px;
     }
+  }
+
+  /*
+   * Tile whose bottom right corner drops away in pixel steps. --r is the corner
+   * radius and --step the size of one pixel. Browsers without shape() get the
+   * same steps with square corners.
+   */
+  .cut {
+    --r: 20px;
+    --step: 10px;
+    --q: calc(var(--step) * 0.32);
+    border-radius: var(--r);
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - 4 * var(--step)),
+      calc(100% - var(--step)) calc(100% - 4 * var(--step)),
+      calc(100% - var(--step)) calc(100% - 2 * var(--step)),
+      calc(100% - 2 * var(--step)) calc(100% - 2 * var(--step)),
+      calc(100% - 2 * var(--step)) calc(100% - var(--step)),
+      calc(100% - 4 * var(--step)) calc(100% - var(--step)),
+      calc(100% - 4 * var(--step)) 100%,
+      0 100%
+    );
+    clip-path: shape(
+      from var(--r) 0,
+      hline to calc(100% - var(--r)),
+      arc to 100% var(--r) of var(--r) cw,
+      vline to calc(100% - 4 * var(--step) - var(--q)),
+      arc to calc(100% - var(--q)) calc(100% - 4 * var(--step)) of var(--q) cw,
+      hline to calc(100% - var(--step) + var(--q)),
+      arc to calc(100% - var(--step)) calc(100% - 4 * var(--step) + var(--q)) of
+        var(--q) ccw,
+      vline to calc(100% - 2 * var(--step) - var(--q)),
+      arc to calc(100% - var(--step) - var(--q)) calc(100% - 2 * var(--step)) of
+        var(--q) cw,
+      hline to calc(100% - 2 * var(--step) + var(--q)),
+      arc to calc(100% - 2 * var(--step))
+        calc(100% - 2 * var(--step) + var(--q)) of var(--q) ccw,
+      vline to calc(100% - var(--step) - var(--q)),
+      arc to calc(100% - 2 * var(--step) - var(--q)) calc(100% - var(--step)) of
+        var(--q) cw,
+      hline to calc(100% - 4 * var(--step) + var(--q)),
+      arc to calc(100% - 4 * var(--step)) calc(100% - var(--step) + var(--q)) of
+        var(--q) ccw,
+      vline to calc(100% - var(--q)),
+      arc to calc(100% - 4 * var(--step) - var(--q)) 100% of var(--q) cw,
+      hline to var(--r),
+      arc to 0 calc(100% - var(--r)) of var(--r) cw,
+      vline to var(--r),
+      arc to var(--r) 0 of var(--r) cw,
+      close
+    );
+  }
+  /* The clip would hide an outline drawn outside the tile */
+  .cut:focus-visible {
+    outline-offset: -6px;
   }
 
   .pill {
     display: inline-block;
-    padding: 12px 24px;
-    border-radius: var(--radius-control);
+    padding: 14px 28px;
+    border-radius: 99px;
     background: #000;
     color: #fff;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 600;
     line-height: 24px;
+    text-align: center;
     white-space: nowrap;
     cursor: pointer;
   }
@@ -274,6 +353,13 @@ html {
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* Logo strip on the home page */
+@keyframes logo-strip {
+  to {
+    transform: translateX(-100%);
   }
 }
 

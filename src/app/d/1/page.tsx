@@ -102,7 +102,7 @@ export default function Chapter1() {
   }, []);
 
   return (
-    <div className="grid gap-16 px-4 md:px-8">
+    <div className="wrap page">
       <PageHeader title="Chapter 1">
         <p>Demo night in King&apos;s Cross, January 2025.</p>
       </PageHeader>

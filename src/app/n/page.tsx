@@ -70,7 +70,7 @@ export default function NewsPage() {
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   return (
-    <div className="grid gap-16 px-4 md:px-8">
+    <div className="wrap page">
       <PageHeader title="News">
         <p>Launches, products and wins from the Unicorn Mafia community.</p>
       </PageHeader>
