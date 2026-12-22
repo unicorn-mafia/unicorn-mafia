@@ -25,23 +25,7 @@ const markCells = (ink, horn = true) =>
       .join(""),
   ).join("");
 $(".nav .mark").innerHTML = markCells("#f7f8f8");
-$("footer .mark").innerHTML = markCells("#fff");
-
-// Portraits and titles from the team page.
-const PEOPLE = [
-  ["charlie", "Charlie Cheesman", "Founder / Director"],
-  ["fatema", "Fatema Al Khalifa", "CEO"],
-  ["jiaqi", "Jiaqi Chen", "Chief Hackathon Builder"],
-  ["david", "David Gelberg", "Founding member"],
-  ["eddy", "Eddy", "Serial founder and AI consultant"],
-  ["henry", "Henry Allen", "Founder"],
-  ["jack", "Jack Jackson", "Founder"],
-  ["adam", "Adam", "CTO and co-founder, Stag"],
-];
-$(".people").innerHTML = PEOPLE.map(
-  ([i, n, r]) =>
-    `<div><div class="cut face"><img src="people/${i}.jpg" alt=""></div><h3>${n}</h3><p>${r}</p></div>`,
-).join("");
+$(".ghost").innerHTML = markCells("#fff", false);
 
 const LOGOS = [
   ["anthropic", 20],
@@ -57,9 +41,11 @@ const strip = (hidden) =>
   `<div class="strip"${hidden ? ' aria-hidden="true"' : ""}>${LOGOS.map(([l, h]) => `<img src="logos/${l}.svg" style="--h:${h}px" alt="${hidden ? "" : l.replace("-hd", "")}">`).join("")}</div>`;
 $(".scroller").innerHTML = strip() + strip(true) + strip(true);
 
-$(".events").innerHTML = EVENTS.map(
-  (e) =>
-    `<article><img class="cut" src="img/${e.i}.jpg" alt=""><h2 class="bit">${e.t}</h2><p>${e.p}, ${e.d}. ${e.s}.</p><p><b>${e.r}</b></p></article>`,
+// One colour per trip, from the unicorn's horn.
+const TINT = [HORN.m, HORN.b, HORN.p, HORN.r, "#f1f4f8"];
+$(".trips").innerHTML = EVENTS.map(
+  (e, i) =>
+    `<article class="trip cut" style="--c:${TINT[i]}"><div class="copy"><div><h2 class="bit">${e.p}</h2><h3>${e.t}, ${e.d}</h3><p>${e.s}</p></div><dl>${[...e.m.filter((m) => m[0] !== "City" && m[0] !== "Status"), ...(e.w ? [["Trophies", e.w]] : [])].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div><div class="art"><img src="img/${e.i}.jpg" alt=""></div></article>`,
 ).join("");
 const tiles = (a) => a.map((n) => `<span class="cut">${n}</span>`).join("");
 $("#companies-list").innerHTML = tiles(COMPANIES);
@@ -109,7 +95,9 @@ function graph() {
           continue;
       }
       g.fillStyle = c;
-      g.fillRect(x * size, y * size, size - 4, size - 4);
+      g.beginPath();
+      g.roundRect(x * size, y * size, size - 4, size - 4, size * 0.22);
+      g.fill();
     }
 }
 
@@ -160,7 +148,7 @@ function london() {
     PLACES.map((p, i) =>
       off.has(p.c)
         ? ""
-        : `<rect data-i="${i}" x="${px(p.x) - r}" y="${py(p.y) - r}" width="${r * 2}" height="${r * 2}" fill="${KINDS.find((q) => q[0] === p.c)[2]}"/>`,
+        : `<rect data-i="${i}" x="${px(p.x) - r}" y="${py(p.y) - r}" width="${r * 2}" height="${r * 2}" rx="${r * 0.4}" fill="${KINDS.find((q) => q[0] === p.c)[2]}"/>`,
     ).join("");
 }
 $(".kinds").onclick = (e) => {
