@@ -73,11 +73,11 @@ function RuleList({ title, items }: { title: string; items: string[] }) {
 /** The same artwork in black on a light tile and in white on a dark one. */
 function ArtworkPair({ file, name }: { file: string; name: string }) {
   return (
-    <div className="grid gap-2 md:grid-cols-2 md:gap-4">
+    <div className="grid gap-3 md:grid-cols-2 tab:gap-6">
       {["black", "white"].map((color) => (
         <div
           key={color}
-          className="flex min-h-64 items-center justify-center rounded-tile bg-fog p-8"
+          className="cut flex min-h-64 items-center justify-center bg-fog p-8"
           style={color === "white" ? { backgroundColor: DARK_BG } : undefined}
         >
           <Image
@@ -143,7 +143,7 @@ function ContactLink({ children }: { children: ReactNode }) {
 
 export default function BrandPage() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-16 px-4 md:gap-24 md:px-8">
+    <div className="wrap page md:gap-24">
       <PageHeader title="Brand guidelines">
         <p>Resources and guidelines for using the Unicorn Mafia brand.</p>
       </PageHeader>
@@ -218,7 +218,7 @@ export default function BrandPage() {
       </Section>
 
       <Section title="Typography">
-        <div className="grid gap-2 md:gap-4 wide:grid-cols-3">
+        <div className="grid gap-3 tab:gap-6 wide:grid-cols-3">
           {FONTS.map((font) => (
             <div
               key={font.name}
@@ -241,7 +241,7 @@ export default function BrandPage() {
       </Section>
 
       <Section title="Downloads">
-        <div className="grid gap-2 sm:grid-cols-2 md:gap-4">
+        <div className="grid gap-3 sm:grid-cols-2 tab:gap-6">
           {DOWNLOADS.map((d) => (
             <a
               key={d.href}
@@ -271,7 +271,7 @@ export default function BrandPage() {
       </Section>
 
       <Section title="Usage">
-        <div className="grid gap-2 md:grid-cols-2 md:gap-4">
+        <div className="grid gap-3 md:grid-cols-2 tab:gap-6">
           <RuleList
             title="Do"
             items={[
@@ -301,7 +301,7 @@ export default function BrandPage() {
             members and partners can use the Unicorn Mafia name and brand.
           </p>
         </Notes>
-        <div className="grid gap-2 md:grid-cols-2 md:gap-4">
+        <div className="grid gap-3 md:grid-cols-2 tab:gap-6">
           <RuleList
             title="Generally fine"
             items={[
@@ -319,7 +319,7 @@ export default function BrandPage() {
               "Reproducing brand assets in any form for distribution",
             ]}
           />
-          <p className="col-span-full rounded-tile bg-horn-mint p-6 text-[17px] leading-6 md:p-8">
+          <p className="col-span-full rounded-tile bg-ink p-6 text-white text-[17px] leading-6 md:p-8">
             If you&apos;re unsure, just ask.{" "}
             <ContactLink>Reach out to us</ContactLink> and we&apos;ll get back
             to you quickly. We&apos;re generally very supportive of members

@@ -825,13 +825,13 @@ export default function SpriteGenPage() {
   };
 
   return (
-    <div className="grid gap-16 px-4 md:px-8">
+    <div className="wrap page">
       <PageHeader title="Hacker sprite generator">
         <p>Generate your cyberpunk sprite, then share it.</p>
       </PageHeader>
 
-      <div className="grid items-start gap-2 md:gap-4 wide:grid-cols-2">
-        <div className="grid min-w-0 gap-2 md:gap-4">
+      <div className="grid items-start gap-3 tab:gap-6 wide:grid-cols-2">
+        <div className="grid min-w-0 gap-3 tab:gap-6">
           <Step number={1} title="Upload your photo">
             {!previewSrc ? (
               <label
@@ -995,8 +995,8 @@ export default function SpriteGenPage() {
           </Step>
         </div>
 
-        <div className="grid min-w-0 gap-2 md:gap-4">
-          <Step number={4} title="Generate sprite" className="bg-horn-blue">
+        <div className="grid min-w-0 gap-3 tab:gap-6">
+          <Step number={4} title="Generate sprite">
             <div className="grid justify-items-start gap-4">
               <button
                 type="button"

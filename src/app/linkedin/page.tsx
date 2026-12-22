@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import ClosingTile from "../_components/page/closing-tile";
 import PageHeader from "../_components/page/page-header";
 
 const ORGANIZATION = {
@@ -92,13 +91,13 @@ export default function LinkedInBadgePage() {
   const firstMonthIndex = joinYear === START_YEAR ? START_MONTH - 1 : 0;
 
   return (
-    <div className="grid gap-16 px-4 md:px-8">
+    <div className="wrap page">
       <PageHeader title="LinkedIn badge">
         <p>Add Unicorn Mafia to your profile.</p>
       </PageHeader>
 
-      <div className="grid gap-2 md:gap-4 wide:grid-cols-2">
-        <section className="flex min-h-80 flex-col items-start justify-between gap-12 rounded-tile bg-horn-blue p-6 md:p-12">
+      <div className="grid gap-3 tab:gap-6 wide:grid-cols-2">
+        <section className="flex min-h-80 flex-col items-start justify-between gap-12 rounded-tile bg-fog p-6 md:p-12">
           <div className="grid gap-8">
             <h2 className="bit-l">When did you join?</h2>
             <div className="flex flex-wrap gap-2">
@@ -166,14 +165,14 @@ export default function LinkedInBadgePage() {
           {
             name: "White",
             file: "white",
-            tile: "bg-black text-white hover:bg-neutral-800",
+            tile: "bg-ink text-white hover:bg-neutral-800",
           },
         ].map((logo) => (
           <a
             key={logo.file}
             href={`/brand/um-${logo.file}.svg`}
             download={`unicorn-mafia-logo-${logo.file}.svg`}
-            className={`flex min-h-64 flex-col justify-between gap-8 rounded-tile p-6 md:p-12 ${logo.tile} ${FOCUS}`}
+            className={`flex min-h-64 flex-col justify-between gap-8 cut p-6 md:p-12 ${logo.tile} ${FOCUS}`}
           >
             <Image
               src={`/brand/um-${logo.file}.svg`}
@@ -188,8 +187,6 @@ export default function LinkedInBadgePage() {
           </a>
         ))}
       </div>
-
-      <ClosingTile title="Questions?" />
     </div>
   );
 }
