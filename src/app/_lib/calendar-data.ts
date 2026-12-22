@@ -62,52 +62,74 @@ export function getEventLink(event: CalendarEvent): string | undefined {
   }
 }
 
-export function formatDateRange(event: CalendarEvent): string {
-  const start = new Date(event.start.dateTime || event.start.date || "");
-  const end = new Date(event.end.dateTime || event.end.date || "");
-
-  const startDay = start
-    .toLocaleDateString("en-GB", {
-      weekday: "short",
-      day: "numeric",
-      month: "short",
-    })
-    .toUpperCase();
-  const diffMs = end.getTime() - start.getTime();
-  const diffDays = diffMs / (1000 * 60 * 60 * 24);
-
-  if (diffDays > 1) {
-    const displayEnd = new Date(end);
-    displayEnd.setDate(displayEnd.getDate() - 1);
-    const displayEndLabel = displayEnd
-      .toLocaleDateString("en-GB", {
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-      })
-      .toUpperCase();
-    if (startDay === displayEndLabel) return startDay;
-    return `${startDay} — ${displayEndLabel}`;
-  }
-
-  const time = formatEventTime(event);
-  return time ? `${startDay} · ${time}` : startDay;
+export function eventStart(event: CalendarEvent): Date {
+  return new Date(event.start.dateTime || event.start.date || "");
 }
 
-export function formatEventTime(event: CalendarEvent): string {
-  const start = event.start.dateTime || event.start.date;
-  if (!start) return "";
+export function eventEnd(event: CalendarEvent): Date {
+  return new Date(event.end.dateTime || event.end.date || "");
+}
 
-  if (event.start.date && !event.start.dateTime) {
-    return "ALL DAY";
-  }
+export function isHappeningNow(event: CalendarEvent): boolean {
+  const now = new Date();
+  return now >= eventStart(event) && now <= eventEnd(event);
+}
 
-  const date = new Date(start);
+export function isPast(event: CalendarEvent): boolean {
+  return eventEnd(event) < new Date();
+}
+
+export function isSameDay(a: Date, b: Date): boolean {
+  return (
+    a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() &&
+    a.getDate() === b.getDate()
+  );
+}
+
+/** Event name without the emojis hosts like to put in front of it. */
+export function eventTitle(event: CalendarEvent): string {
+  return (event.summary ?? "")
+    .replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\s]+/u, "")
+    .trim();
+}
+
+export function formatTime(date: Date): string {
   return date.toLocaleTimeString("en-GB", {
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
   });
+}
+
+function formatDay(date: Date): string {
+  return date.toLocaleDateString("en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+  });
+}
+
+export function formatDateRange(event: CalendarEvent): string {
+  const start = eventStart(event);
+  const end = eventEnd(event);
+  const startDay = formatDay(start);
+  const diffDays = (end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24);
+
+  if (diffDays > 1) {
+    const displayEnd = new Date(end);
+    displayEnd.setDate(displayEnd.getDate() - 1);
+    const endDay = formatDay(displayEnd);
+    return startDay === endDay ? startDay : `${startDay} to ${endDay}`;
+  }
+
+  const time = formatEventTime(event);
+  return time ? `${startDay}, ${time}` : startDay;
+}
+
+export function formatEventTime(event: CalendarEvent): string {
+  if (!event.start.dateTime) return event.start.date ? "All day" : "";
+  return formatTime(new Date(event.start.dateTime));
 }
 
 export function formatDayHeader(date: Date): string {
