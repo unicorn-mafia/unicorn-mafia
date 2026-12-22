@@ -1,59 +1,153 @@
 <!doctype html>
 <html lang="en" class="light">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Unicorn Mafia, middle ground</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" />
-<link rel="stylesheet" href="site.css" />
-</head>
-<body data-view="home">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="round" x="-2%" y="-40%" width="104%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0.7" /><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 4 -1.6" /></filter>
-</svg>
-<header class="wrap top"><div class="nav">
-  <a class="brand" href="#home" aria-label="Unicorn Mafia home"><svg class="mark" viewBox="0 0 10 11"></svg><b class="bit">UnicornMafia</b></a>
-  <nav aria-label="Main"><a href="#hackathons">Hackathons</a><a href="#sponsors">Sponsors</a></nav>
-</div></header>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Unicorn Mafia, middle ground</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body data-view="home">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <filter
+        id="round"
+        x="-2%"
+        y="-40%"
+        width="104%"
+        height="180%"
+        color-interpolation-filters="sRGB"
+      >
+        <feGaussianBlur stdDeviation="0.7" />
+        <feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 4 -1.6" />
+      </filter>
+    </svg>
+    <header class="wrap top">
+      <div class="nav">
+        <a class="brand" href="#home" aria-label="Unicorn Mafia home"
+          ><svg class="mark" viewBox="0 0 10 11"></svg
+          ><b class="bit">UnicornMafia</b></a
+        >
+        <nav aria-label="Main">
+          <a href="#hackathons">Hackathons</a><a href="#sponsors">Sponsors</a>
+        </nav>
+      </div>
+    </header>
 
-<main class="view" id="p-home">
-  <section class="hero wrap"><h1 class="bit">The invite-only community for Europe's best developers</h1></section>
+    <main class="view" id="p-home">
+      <section class="hero wrap">
+        <h1 class="bit">
+          The invite-only community for Europe's best developers
+        </h1>
+      </section>
 
-  <section class="gutter"><div class="band">
-    <svg class="ghost" viewBox="0 0 10 11" aria-hidden="true"></svg>
-    <div class="stats"><div><b class="bit">1,000+</b><span>developers and founders</span></div><a href="#hackathons"><b class="bit">500+</b><span>hackathon wins</span></a><a href="#companies"><b class="bit">30+</b><span>companies founded or run by members</span></a></div>
-  </div></section>
+      <section class="gutter">
+        <div class="band">
+          <svg class="ghost" viewBox="0 0 10 11" aria-hidden="true"></svg>
+          <div class="stats">
+            <div>
+              <b class="bit">1,000+</b><span>developers and founders</span>
+            </div>
+            <a href="#hackathons"
+              ><b class="bit">500+</b><span>hackathon wins</span></a
+            ><a href="#companies"
+              ><b class="bit">30+</b
+              ><span>companies founded or run by members</span></a
+            >
+          </div>
+        </div>
+      </section>
 
-  <section class="wrap about">
-    <h2 class="bit">About</h2>
-    <div>
-      <p>We're building this community on a simple observation: <strong>when exceptional builders collide often enough, companies start appearing.</strong></p>
-      <p>Our goal is to architect an ecosystem that turns those companies into unicorns.</p>
-    </div>
-  </section>
+      <section class="wrap about">
+        <h2 class="bit">About</h2>
+        <div>
+          <p>
+            We're building this community on a simple observation:
+            <strong
+              >when exceptional builders collide often enough, companies start
+              appearing.</strong
+            >
+          </p>
+          <p>
+            Our goal is to architect an ecosystem that turns those companies
+            into unicorns.
+          </p>
+        </div>
+      </section>
 
-  <section class="from"><h2 class="bit wrap">Our hackers come from</h2><div class="scroller"></div></section>
-</main>
+      <section class="from">
+        <h2 class="bit wrap">Our hackers come from</h2>
+        <div class="scroller"></div>
+      </section>
+    </main>
 
-<main class="view wrap page" id="p-hackathons"><h1 class="bit">Hackathons</h1><p class="lead">We host them, and fly teams out to compete.</p>
-  <div class="band small"><div class="stats"><div><b class="bit">6</b><span>hackathons hosted</span></div><div><b class="bit">500+</b><span>hackathon wins</span></div><div><b class="bit">361k+</b><span>views on X</span></div><div><b class="bit">5</b><span>cities</span></div></div></div>
-  <div class="trips"></div></main>
-<main class="view wrap page" id="p-companies"><h1 class="bit">Companies</h1><p class="lead">Founded or run by our members.</p><div class="tiles" id="companies-list"></div></main>
-<main class="view wrap page" id="p-london"><h1 class="bit">London</h1><p class="lead">Co-working spaces, VCs, startups and big tech.</p><div class="kinds" role="group" aria-label="Show on map"></div><svg id="map" role="img" aria-label="Map of places in London"></svg><p id="place" aria-live="polite">Point at a place to see its name.</p></main>
-<main class="view wrap page" id="p-sponsors"><h1 class="bit">Sponsors</h1><div class="lead-row"><p class="lead">The companies that back our events.</p><a class="btn" href="#">Become a sponsor</a></div><div class="tiles" id="sponsors-list"></div></main>
+    <main class="view wrap page" id="p-hackathons">
+      <h1 class="bit">Hackathons</h1>
+      <p class="lead">We host them, and fly teams out to compete.</p>
+      <div class="band small">
+        <div class="stats">
+          <div><b class="bit">6</b><span>hackathons hosted</span></div>
+          <div><b class="bit">500+</b><span>hackathon wins</span></div>
+          <div><b class="bit">361k+</b><span>views on X</span></div>
+          <div><b class="bit">5</b><span>cities</span></div>
+        </div>
+      </div>
+      <div class="trips"></div>
+    </main>
+    <main class="view wrap page" id="p-companies">
+      <h1 class="bit">Companies</h1>
+      <p class="lead">Founded or run by our members.</p>
+      <div class="tiles" id="companies-list"></div>
+    </main>
+    <main class="view wrap page" id="p-london">
+      <h1 class="bit">London</h1>
+      <p class="lead">Co-working spaces, VCs, startups and big tech.</p>
+      <div class="kinds" role="group" aria-label="Show on map"></div>
+      <svg id="map" role="img" aria-label="Map of places in London"></svg>
+      <p id="place" aria-live="polite">Point at a place to see its name.</p>
+    </main>
+    <main class="view wrap page" id="p-sponsors">
+      <h1 class="bit">Sponsors</h1>
+      <div class="lead-row">
+        <p class="lead">The companies that back our events.</p>
+        <a class="btn" href="#">Become a sponsor</a>
+      </div>
+      <div class="tiles" id="sponsors-list"></div>
+    </main>
 
-<footer>
-  <div class="wrap">
-    <div class="ask"><h2 class="bit">Want to build the next unicorn together?</h2><a class="btn" href="#">Get in touch</a></div>
-    <div class="links">
-      <nav aria-label="Pages"><a href="#companies">Companies</a><a href="#london">London map</a><a href="#">Brand</a></nav>
-      <nav aria-label="Social"><a href="#">GitHub</a><a href="#">Luma</a><a href="#">LinkedIn</a><a href="#">X</a></nav>
-      <span>UM ©2026</span>
-    </div>
-  </div>
-  <svg class="word" viewBox="0 0 1000 150" aria-hidden="true"><text x="500" y="146" text-anchor="middle" textLength="960" lengthAdjust="spacingAndGlyphs">UnicornMafia</text></svg>
-</footer>
-<script src="data.js"></script>
-<script src="site.js"></script>
-</body>
+    <footer>
+      <div class="wrap">
+        <div class="ask">
+          <h2 class="bit">Want to build the next unicorn together?</h2>
+          <a class="btn" href="#">Get in touch</a>
+        </div>
+        <div class="links">
+          <nav aria-label="Pages">
+            <a href="#companies">Companies</a><a href="#london">London map</a
+            ><a href="#">Brand</a>
+          </nav>
+          <nav aria-label="Social">
+            <a href="#">GitHub</a><a href="#">Luma</a><a href="#">LinkedIn</a
+            ><a href="#">X</a>
+          </nav>
+          <span>UM ©2026</span>
+        </div>
+      </div>
+      <svg class="word" viewBox="0 0 1000 150" aria-hidden="true">
+        <text
+          x="500"
+          y="146"
+          text-anchor="middle"
+          textLength="960"
+          lengthAdjust="spacingAndGlyphs"
+        >
+          UnicornMafia
+        </text>
+      </svg>
+    </footer>
+    <script src="data.js"></script>
+    <script src="site.js"></script>
+  </body>
 </html>
