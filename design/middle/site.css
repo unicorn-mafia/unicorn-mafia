@@ -1051,15 +1051,15 @@ footer .wrap {
   }
 }
 
-/* Menu and headline together fill 90% of the screen, headline centred in that space */
+/* Menu and headline together fill 95% of the screen, headline centred in that space */
 .hero {
   --nav: 96px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  min-height: calc(90vh - var(--nav));
-  min-height: calc(90svh - var(--nav));
+  min-height: calc(95vh - var(--nav));
+  min-height: calc(95svh - var(--nav));
   padding-block: 48px max(48px, var(--nav));
 }
 @media (max-width: 860px) {
