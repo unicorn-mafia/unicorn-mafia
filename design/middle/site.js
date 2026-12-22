@@ -144,20 +144,3 @@ $$('a[href="#"]').forEach((a) =>
 addEventListener("hashchange", go);
 addEventListener("resize", paint);
 go();
-
-/* Mockup only: compare light and dark */
-const root = document.documentElement,
-  themeButton = $(".theme");
-function theme(light) {
-  root.classList.toggle("light", light);
-  themeButton.textContent = light ? "Dark mode" : "Light mode";
-  try {
-    localStorage.setItem("theme", light ? "light" : "dark");
-  } catch {}
-}
-let saved = null;
-try {
-  saved = localStorage.getItem("theme");
-} catch {}
-theme(saved !== "dark");
-themeButton.onclick = () => theme(!root.classList.contains("light"));

@@ -960,20 +960,6 @@ footer .wrap {
 :root {
   --river: #1b1c1f;
 }
-.theme {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 9;
-  padding: 10px 18px;
-  border-radius: 99px;
-  background: var(--ink);
-  color: var(--page);
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 600;
-  box-shadow: 0 0 0 1px var(--line);
-}
 .light {
   --page: #fff;
   --ink: #000;
@@ -1036,9 +1022,6 @@ footer .wrap {
 }
 .light .word text {
   fill: #1d1f22;
-}
-.light .theme {
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4);
 }
 
 /* Footer question fades out along the line, or down the lines on phones */
