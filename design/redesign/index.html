@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Unicorn Mafia redesign</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body class="light">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <filter id="r-l" x="-2%" y="-5%" width="104%" height="110%">
+        <feGaussianBlur stdDeviation="1.3" />
+        <feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 6 -2.5" />
+      </filter>
+      <filter id="r-m" x="-2%" y="-5%" width="104%" height="110%">
+        <feGaussianBlur stdDeviation=".7" />
+        <feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 4 -1.6" />
+      </filter>
+    </svg>
+
+    <div class="bar" role="toolbar" aria-label="Mockup controls">
+      <div class="seg" data-set="dir">
+        <button data-v="1">1 Cities</button><button data-v="2">2 Prompt</button
+        ><button data-v="3">3 Commits</button>
+      </div>
+      <div class="seg" data-set="menu">
+        <button data-v="pill">Pill menu</button
+        ><button data-v="tiles">Tile menu</button
+        ><button data-v="dock">Dock menu</button>
+      </div>
+      <div class="seg" data-set="font">
+        <button data-v="round">Rounded bit</button
+        ><button data-v="square">Square bit</button>
+      </div>
+      <div class="seg" data-set="size">
+        <button data-v="desktop">Desktop</button
+        ><button data-v="phone">Phone</button>
+      </div>
+    </div>
+
+    <div class="frame">
+      <!-- 1 CITIES -->
+      <div class="page" id="p1">
+        <header class="nav">
+          <a class="brand" href="#"
+            ><i data-mark></i><img src="logos/wordmark.svg" alt="Unicorn Mafia"
+          /></a>
+          <nav data-nav></nav>
+          <button class="menu" aria-expanded="false">Menu</button
+          ><a class="pill" href="#">Apply to join</a>
+        </header>
+        <main>
+          <section class="open">
+            <h1 class="bit xl">Devs helping devs ship</h1>
+            <div class="lede">
+              <p>
+                An invite-only community for Europe’s best developers. Our
+                members have 500+ hackathon wins and have built 30+ companies.
+              </p>
+            </div>
+          </section>
+          <section
+            class="cities"
+            aria-label="Hackathons by city"
+            data-cities
+          ></section>
+          <section>
+            <h2 class="sub">Our hackers come from</h2>
+            <div class="logos" data-logos></div>
+          </section>
+          <section class="statement">
+            <p class="bit l">
+              When exceptional builders collide often enough, companies start
+              appearing.
+            </p>
+          </section>
+          <section class="three">
+            <a class="tile" href="#"
+              ><i data-icon="cal"></i>
+              <h3>Events</h3>
+              <p>London tech events, including the ones we host.</p></a
+            >
+            <a class="tile" href="#"
+              ><i data-icon="demo"></i>
+              <h3>Demo nights</h3>
+              <p>Members show what they have built.</p></a
+            >
+            <a class="tile" href="#"
+              ><i data-icon="co"></i>
+              <h3>Companies</h3>
+              <p>30+ companies our members founded or help run.</p></a
+            >
+          </section>
+          <section class="end">
+            <h2 class="bit l">Want to build the next unicorn together?</h2>
+            <a class="pill inv" href="#">Get in touch</a>
+          </section>
+        </main>
+        <footer data-foot></footer>
+      </div>
+
+      <!-- 2 PROMPT -->
+      <div class="page" id="p2">
+        <header class="nav">
+          <a class="brand" href="#"
+            ><i data-mark></i><img src="logos/wordmark.svg" alt="Unicorn Mafia"
+          /></a>
+          <nav data-nav="keys"></nav>
+          <button class="menu" aria-expanded="false">Menu</button
+          ><a class="pill" href="#">Apply to join</a>
+        </header>
+        <main>
+          <section class="term">
+            <h1 class="bit xl">Unicorn Mafia</h1>
+            <div
+              class="log"
+              aria-live="polite"
+              tabindex="0"
+              aria-label="Command output"
+            ></div>
+            <form class="ask">
+              <label for="cmd" class="mono">um</label
+              ><input
+                id="cmd"
+                class="mono"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="type a command"
+              /><button class="run" type="submit">Run</button>
+            </form>
+            <div class="chips">
+              <button data-c="join">join</button
+              ><button data-c="hackathons">hackathons</button
+              ><button data-c="whoami">whoami</button
+              ><button data-c="companies">companies</button
+              ><button data-c="help">help</button>
+            </div>
+          </section>
+          <section class="split">
+            <h2 class="bit l">Where we’ve shipped</h2>
+            <div class="rows" data-rows></div>
+          </section>
+          <section class="split">
+            <h2 class="bit l">README</h2>
+            <div class="prose">
+              <p>An invite-only community for Europe’s best developers.</p>
+              <p>
+                We’re building it on a simple observation: when exceptional
+                builders collide often enough, companies start appearing.
+              </p>
+              <p>Our goal is to turn those companies into unicorns.</p>
+            </div>
+          </section>
+          <section>
+            <h2 class="sub">Our hackers come from</h2>
+            <div class="logos" data-logos></div>
+          </section>
+          <section class="end">
+            <h2 class="bit l">Want to build the next unicorn together?</h2>
+            <a class="pill inv" href="#">Get in touch</a>
+          </section>
+        </main>
+        <footer data-foot></footer>
+      </div>
+
+      <!-- 3 COMMITS -->
+      <div class="page" id="p3">
+        <div data-menus></div>
+        <main>
+          <section class="graph">
+            <canvas
+              role="img"
+              aria-label="The Unicorn Mafia unicorn drawn in a contribution graph."
+            ></canvas>
+          </section>
+          <section class="open tight">
+            <h1 class="bit xl">Devs helping devs ship</h1>
+            <div class="lede">
+              <p>An invite-only community for Europe’s best developers.</p>
+              <a class="pill" href="#">Apply to join</a>
+            </div>
+          </section>
+          <section class="blocks">
+            <a class="b purple" href="#"
+              ><img src="img/nyc-pixel.jpg" alt="" />
+              <div>
+                <h3 class="bit l">500+ hackathon wins</h3>
+                <p>We’ve taken teams to New York, Helsinki and Warsaw.</p>
+              </div></a
+            >
+            <a class="b blue" href="#"
+              ><i data-icon="cal"></i>
+              <div>
+                <h3 class="bit m">Events</h3>
+                <p>London tech events, including the ones we host.</p>
+              </div></a
+            >
+            <a class="b mint" href="#"
+              ><i data-icon="ppl"></i>
+              <div>
+                <h3 class="bit m">1,000+ devs</h3>
+                <p>Developers and founders, all let in by invitation.</p>
+              </div></a
+            >
+            <a class="b red" href="#"
+              ><i data-icon="demo"></i>
+              <div>
+                <h3 class="bit m">Demo nights</h3>
+                <p>Members show what they have built.</p>
+              </div></a
+            >
+            <a class="b grey" href="#"
+              ><i data-icon="co"></i>
+              <div>
+                <h3 class="bit m">30+ companies</h3>
+                <p>Founded or run by our members.</p>
+              </div></a
+            >
+          </section>
+          <section class="statement">
+            <p class="bit l">
+              When exceptional builders collide often enough, companies start
+              appearing.
+            </p>
+          </section>
+          <section>
+            <h2 class="sub">Our hackers come from</h2>
+            <div class="logos" data-logos></div>
+          </section>
+          <section class="end">
+            <h2 class="bit l">Want to build the next unicorn together?</h2>
+            <a class="pill inv" href="#">Get in touch</a>
+          </section>
+        </main>
+        <footer data-foot></footer>
+        <nav class="dock" data-dock aria-label="Main"></nav>
+      </div>
+    </div>
+    <script src="site.js"></script>
+  </body>
+</html>
