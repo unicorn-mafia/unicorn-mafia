@@ -2,126 +2,75 @@
 
 import { useState, useEffect } from "react";
 import { CompanyCard } from "../_components/companies/company-card";
+import PageHeader from "../_components/page/page-header";
 import { loadCompaniesData } from "../_lib/companies-data";
-import type { CompaniesData } from "../_types/companies";
+import type { CompanyWithCategory } from "../_types/companies";
+
+const GRID =
+  "grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 md:gap-4 wide:grid-cols-6";
 
 export default function Companies() {
-  const [companiesData, setCompaniesData] = useState<CompaniesData | null>(
+  const [companies, setCompanies] = useState<CompanyWithCategory[] | null>(
     null,
   );
-  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    const loadData = async () => {
-      try {
-        const data = await loadCompaniesData();
-        setCompaniesData(data);
-      } catch (error) {
+    loadCompaniesData()
+      .then((data) => {
+        const all = data.categories.flatMap((category) =>
+          category.companies.map((company) => ({
+            ...company,
+            categoryName: category.name,
+          })),
+        );
+        // Random order for fairness, with the "Add yours" tile always first
+        setCompanies([
+          ...all.filter((c) => c.name === "Add yours"),
+          ...all
+            .filter((c) => c.name !== "Add yours")
+            .sort(() => Math.random() - 0.5),
+        ]);
+      })
+      .catch((error) => {
         console.error("Failed to load companies data:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadData();
+        setFailed(true);
+      });
   }, []);
 
-  if (loading) {
-    return (
-      <div className="flex-1 flex items-center justify-center">
-        <div className="border border-neutral-600 bg-neutral-50 p-6">
-          <div className="text-sm font-body tracking-wide text-neutral-900">
-            LOADING COMPANIES...
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (!companiesData) {
-    return (
-      <div className="flex-1 flex items-center justify-center">
-        <div className="border border-neutral-600 bg-neutral-50 p-6">
-          <div className="text-sm font-body tracking-wide text-neutral-900">
-            FAILED TO LOAD COMPANIES DATA
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // Get all companies from all categories
-  const companiesWithCategory = companiesData.categories.flatMap((category) =>
-    category.companies.map((company) => ({
-      ...company,
-      categoryName: category.name,
-    })),
-  );
-
-  // Separate "Add yours" placeholder from real companies
-  const addYoursCard = companiesWithCategory.find(
-    (company) => company.name === "Add yours",
-  );
-  const realCompanies = companiesWithCategory.filter(
-    (company) => company.name !== "Add yours",
-  );
-
-  // Random shuffle real companies for fairness, but keep "Add yours" first
-  const allCompanies = [
-    ...(addYoursCard ? [addYoursCard] : []),
-    ...realCompanies.sort(() => Math.random() - 0.5),
-  ];
-
   return (
-    <div className="bg-white">
-      {/* Hero Section */}
-      <section className="py-8 px-6 md:px-12 lg:px-20 border-b border-neutral-600">
-        <div className="max-w-6xl mx-auto">
-          <div className="border border-neutral-600 bg-neutral-50 p-6">
-            <div className="mb-4">
-              <h1 className="text-2xl font-medium font-body text-neutral-900 tracking-wide">
-                MEMBER COMPANIES
-              </h1>
-            </div>
-            <p className="text-sm text-neutral-700 font-body max-w-2xl mb-4 leading-relaxed">
-              Companies founded, co-founded, or where mafia members hold key
-              positions.
-            </p>
-            <div className="text-xs font-body text-neutral-600 tracking-wide">
-              <span className="border border-neutral-400 px-2 py-1 bg-white">
-                {realCompanies.length} COMPANIES
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
+    <div className="grid gap-16 px-4 md:px-8">
+      <PageHeader title="Member companies">
+        <p>
+          Companies founded, co-founded, or where mafia members hold key
+          positions.
+        </p>
+      </PageHeader>
 
-      {/* Companies Grid */}
-      <section className="py-8 px-6 md:px-12 lg:px-20">
-        <div className="max-w-6xl mx-auto">
-          {allCompanies.length === 0 ? (
-            <div className="text-center py-16">
-              <div className="border border-neutral-600 bg-neutral-50 p-8">
-                <h3 className="text-lg font-medium text-neutral-900 mb-2 font-body tracking-wide">
-                  NO COMPANIES FOUND
-                </h3>
-                <p className="text-sm text-neutral-600 font-body">
-                  Check back soon as we add more member companies.
-                </p>
-              </div>
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-              {allCompanies.map((company) => (
-                <CompanyCard
-                  key={`${company.categoryName}-${company.name}`}
-                  company={company}
-                />
-              ))}
-            </div>
-          )}
+      {failed ? (
+        <div className="grid gap-6 rounded-tile bg-fog p-6 md:p-12">
+          <h2 className="bit-m">Companies didn&apos;t load</h2>
+          <p>Check your connection, then reload the page.</p>
         </div>
-      </section>
+      ) : companies ? (
+        <section aria-label="Companies" className={GRID}>
+          {companies.map((company) => (
+            <CompanyCard
+              key={`${company.categoryName}-${company.name}`}
+              company={company}
+            />
+          ))}
+        </section>
+      ) : (
+        <div role="status" aria-label="Loading companies" className={GRID}>
+          {[...Array(12)].map((_, i) => (
+            <div
+              key={i}
+              className="aspect-square animate-pulse rounded-tile bg-fog motion-reduce:animate-none"
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

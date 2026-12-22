@@ -4,6 +4,8 @@ import { useMemo, useState, useCallback } from "react";
 import type { LondonLocation, LocationCategory } from "../../_types/london";
 import { CATEGORY_META } from "../../_types/london";
 import { geocodeSearch } from "../../_lib/london-data";
+import { cn } from "@/lib/utils";
+import { CategoryChips } from "./category-chips";
 
 interface SidebarProps {
   locations: LondonLocation[];
@@ -23,6 +25,9 @@ const CATEGORY_ORDER: LocationCategory[] = [
   "bigtech",
 ];
 
+const FIELD =
+  "h-12 w-full min-w-0 rounded-inner bg-white px-4 text-base placeholder:text-soft focus:outline-3 focus:outline-horn-blue";
+
 export function Sidebar({
   locations,
   activeCategories,
@@ -37,14 +42,6 @@ export function Sidebar({
   const [postcodeQuery, setPostcodeQuery] = useState("");
   const [postcodeLabel, setPostcodeLabel] = useState("");
   const [searching, setSearching] = useState(false);
-
-  const counts = useMemo(() => {
-    const c: Record<string, number> = {};
-    for (const loc of locations) {
-      c[loc.category] = (c[loc.category] || 0) + 1;
-    }
-    return c;
-  }, [locations]);
 
   const filtered = useMemo(() => {
     let result = locations.filter((loc) => activeCategories.has(loc.category));
@@ -81,11 +78,11 @@ export function Sidebar({
         dimmed?: boolean;
       }[] = [];
       if (nearby.length)
-        groups.push({ category: "nearby", label: "NEARBY", items: nearby });
+        groups.push({ category: "nearby", label: "Nearby", items: nearby });
       if (far.length)
         groups.push({
           category: "other",
-          label: "FURTHER AWAY",
+          label: "Further away",
           items: far,
           dimmed: true,
         });
@@ -124,7 +121,7 @@ export function Sidebar({
           onSearchArea({ lat: result.lat, lng: result.lng });
           setPostcodeLabel(result.label);
         } else {
-          setPostcodeLabel("NOT FOUND");
+          setPostcodeLabel("Postcode not found");
           onSearchArea(null);
         }
       } finally {
@@ -141,147 +138,107 @@ export function Sidebar({
   }, [onSearchArea]);
 
   return (
-    <div className="h-full flex flex-col bg-white">
-      {/* Header */}
-      <div className="p-4 border-b border-neutral-200">
-        <h1 className="text-lg font-mono font-bold text-neutral-900 tracking-wide mb-1">
-          LONDON
-        </h1>
-        <p className="text-[10px] font-mono text-neutral-400 tracking-widest">
-          {locations.length} LOCATIONS · TECH ECOSYSTEM
-        </p>
-      </div>
-
-      {/* Postcode search */}
-      <form
-        onSubmit={handlePostcodeSearch}
-        className="px-4 py-3 border-b border-neutral-200"
-      >
-        <label className="text-[9px] font-mono font-medium text-neutral-400 tracking-[0.15em] block mb-1.5">
-          FIND YOUR AREA
+    <div className="flex h-full flex-col gap-4 rounded-tile bg-fog p-4">
+      <form onSubmit={handlePostcodeSearch}>
+        <label
+          htmlFor="map-postcode"
+          className="mb-2 block text-[15px] font-semibold"
+        >
+          Find your area
         </label>
-        <div className="flex gap-1.5">
+        <div className="flex gap-2">
           <input
+            id="map-postcode"
             type="text"
             value={postcodeQuery}
             onChange={(e) => setPostcodeQuery(e.target.value)}
-            placeholder="POSTCODE E.G. EC2A 4NE"
-            className="flex-1 text-[11px] font-mono tracking-wide text-neutral-900 placeholder:text-neutral-300 bg-neutral-50 border border-neutral-200 px-2.5 py-1.5 outline-none focus:border-neutral-400 transition-colors"
+            placeholder="EC2A 4NE"
+            autoComplete="postal-code"
+            className={FIELD}
           />
           <button
             type="submit"
             disabled={searching}
-            className="px-3 py-1.5 bg-neutral-900 text-white text-[10px] font-mono tracking-widest hover:bg-neutral-700 transition-colors disabled:opacity-50"
+            className="pill shrink-0 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-black"
           >
-            {searching ? "..." : "GO"}
+            {searching ? "Finding" : "Go"}
           </button>
         </div>
         {postcodeLabel && (
-          <div className="flex items-center justify-between mt-1.5">
-            <span className="text-[10px] font-mono text-[#B307EB] tracking-wide">
-              {postcodeLabel}
-            </span>
+          <div className="mt-2 flex justify-between gap-4 text-sm">
+            <span role="status">{postcodeLabel}</span>
             <button
               type="button"
               onClick={clearPostcode}
-              className="text-[10px] font-mono text-neutral-400 hover:text-neutral-900 tracking-wide underline"
+              className="cursor-pointer underline underline-offset-4"
             >
-              CLEAR
+              Clear
             </button>
           </div>
         )}
       </form>
 
-      {/* Category pills */}
-      <div className="px-4 py-3 border-b border-neutral-200">
-        <div className="flex flex-wrap gap-1.5">
-          {CATEGORY_ORDER.map((cat) => {
-            const meta = CATEGORY_META[cat];
-            const active = activeCategories.has(cat);
-            const count = counts[cat] || 0;
-            if (count === 0 && cat === "events") return null;
-            return (
-              <button
-                key={cat}
-                onClick={() => onToggleCategory(cat)}
-                className={`flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-mono tracking-wide transition-all border ${
-                  active
-                    ? "border-neutral-900 text-neutral-900"
-                    : "border-neutral-200 text-neutral-400"
-                }`}
-              >
-                <div
-                  className="w-2 h-2 rounded-full transition-opacity"
-                  style={{
-                    backgroundColor: meta.color,
-                    opacity: active ? 1 : 0.3,
-                  }}
-                />
-                {meta.label}
-                <span className="text-[9px] text-neutral-400">{count}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <CategoryChips
+        categories={CATEGORY_ORDER}
+        active={activeCategories}
+        locations={locations}
+        onToggle={onToggleCategory}
+        onFog
+      />
 
-      {/* Text filter */}
-      <div className="px-4 py-2 border-b border-neutral-200">
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="FILTER BY NAME..."
-          className="w-full text-[11px] font-mono tracking-wide text-neutral-900 placeholder:text-neutral-300 bg-transparent outline-none py-1"
-        />
-      </div>
+      <input
+        type="search"
+        aria-label="Filter by name"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        placeholder="Filter by name"
+        className={FIELD}
+      />
 
-      {/* Location list */}
-      <div className="flex-1 overflow-y-auto">
+      <div className="-mx-2 min-h-0 flex-1 overflow-y-auto">
         {grouped.length === 0 ? (
-          <div className="p-4 text-center">
-            <p className="text-[10px] font-mono text-neutral-400 tracking-widest">
-              NO LOCATIONS FOUND
-            </p>
-          </div>
+          <p className="p-4 text-[15px] text-soft">
+            No places match. Try another name or turn more kinds on.
+          </p>
         ) : (
           grouped.map(({ category, label, items, dimmed }) => (
-            <div key={category} className={dimmed ? "opacity-40" : ""}>
-              <div className="px-4 pt-3 pb-1 sticky top-0 bg-white z-10">
-                <h2 className="text-[9px] font-mono font-medium text-neutral-400 tracking-[0.15em]">
-                  {label}
-                  <span className="ml-1.5 text-neutral-300">
-                    {items.length}
-                  </span>
-                </h2>
-              </div>
+            <div key={category} className="pb-4">
+              <h2 className="sticky top-0 z-10 bg-fog px-4 py-2 text-[15px] font-semibold">
+                {label}{" "}
+                <span className="font-normal text-soft">{items.length}</span>
+              </h2>
               {items.map((loc) => (
                 <button
                   key={loc.id}
+                  type="button"
+                  aria-pressed={selectedLocation?.id === loc.id}
                   onClick={() => onSelectLocation(loc)}
-                  className={`w-full text-left flex items-start gap-3 px-4 py-2.5 border-b border-neutral-100 hover:bg-neutral-50 transition-colors ${
-                    selectedLocation?.id === loc.id ? "bg-neutral-50" : ""
-                  }`}
+                  className={cn(
+                    "flex w-full cursor-pointer items-start gap-3 rounded-inner px-4 py-3 text-left hover:bg-fog-deep focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-black",
+                    selectedLocation?.id === loc.id && "bg-white",
+                  )}
                 >
-                  <div
-                    className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0"
+                  <span
+                    className="mt-1.5 size-2 shrink-0 rounded-[2px]"
                     style={{
                       backgroundColor: CATEGORY_META[loc.category].color,
                     }}
                   />
-                  <div className="min-w-0">
-                    <p className="text-xs font-mono font-medium text-neutral-900 tracking-wide truncate">
+                  <span className="min-w-0">
+                    <span
+                      className={cn(
+                        "block truncate text-[15px] leading-5 font-medium",
+                        dimmed && "text-soft",
+                      )}
+                    >
                       {loc.name}
-                    </p>
-                    <p className="text-[10px] font-mono text-neutral-400 tracking-wide truncate">
-                      {loc.area}
-                      {loc.stages
-                        ? ` · ${loc.stages}`
-                        : loc.tagline
-                          ? ` — ${loc.tagline}`
-                          : ""}
-                    </p>
-                  </div>
+                    </span>
+                    <span className="block truncate text-sm leading-5 text-soft">
+                      {[loc.area, loc.stages || loc.tagline]
+                        .filter(Boolean)
+                        .join(", ")}
+                    </span>
+                  </span>
                 </button>
               ))}
             </div>

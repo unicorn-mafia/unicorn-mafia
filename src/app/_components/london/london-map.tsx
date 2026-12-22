@@ -118,9 +118,9 @@ export default function LondonMap({
         fillOpacity: dimmed ? 0.2 : isSelected || isHighlighted ? 1 : 0.85,
         color:
           isSelected || isHighlighted
-            ? "#14120B"
+            ? "#000"
             : isNearby
-              ? "#14120B"
+              ? "#000"
               : "rgba(0,0,0,0.2)",
         weight: isSelected || isHighlighted ? 2.5 : isNearby ? 2 : 1,
         opacity: dimmed ? 0.3 : 1,
@@ -129,7 +129,7 @@ export default function LondonMap({
       const eventCount = venueEventCounts.get(loc.id) || 0;
       const tooltipText =
         eventCount > 0
-          ? `${loc.name} · ${eventCount} upcoming event${eventCount > 1 ? "s" : ""}`
+          ? `${loc.name}, ${eventCount} upcoming event${eventCount > 1 ? "s" : ""}`
           : loc.name;
 
       marker.bindTooltip(tooltipText, {
@@ -143,7 +143,7 @@ export default function LondonMap({
       marker.on("mouseover", () => {
         if (!isSelected) {
           marker.setRadius(10);
-          marker.setStyle({ weight: 2, color: "#14120B", fillOpacity: 1 });
+          marker.setStyle({ weight: 2, color: "#000", fillOpacity: 1 });
         }
       });
 
@@ -152,7 +152,7 @@ export default function LondonMap({
           marker.setRadius(isHighlighted ? 10 : isNearby ? 9 : 7);
           marker.setStyle({
             weight: isHighlighted ? 2.5 : isNearby ? 2 : 1,
-            color: isHighlighted || isNearby ? "#14120B" : "rgba(0,0,0,0.2)",
+            color: isHighlighted || isNearby ? "#000" : "rgba(0,0,0,0.2)",
             fillOpacity: dimmed ? 0.2 : 0.85,
           });
         }
@@ -214,29 +214,36 @@ export default function LondonMap({
           overflow: hidden !important;
         }
         .london-map-tooltip {
-          background: #14120B;
+          background: #000;
           border: none;
           color: #fff;
-          font-family: var(--font-mono), monospace;
-          font-size: 10px;
-          letter-spacing: 0.05em;
-          text-transform: uppercase;
-          padding: 4px 10px;
-          border-radius: 0;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+          font-family: var(--font-read), sans-serif;
+          font-size: 14px;
+          font-weight: 500;
+          padding: 6px 12px;
+          border-radius: 9999px;
+          box-shadow: none;
         }
         .london-map-tooltip::before {
-          border-top-color: #14120B !important;
+          border-top-color: #000 !important;
+        }
+        .leaflet-control-zoom {
+          border: none !important;
+          border-radius: 9999px;
+          overflow: hidden;
+          margin: 0 16px 16px 0 !important;
         }
         .leaflet-control-zoom a {
+          width: 40px !important;
+          height: 40px !important;
+          line-height: 40px !important;
           background: #fff !important;
-          color: #14120B !important;
-          border: 1px solid #e5e5e5 !important;
+          color: #000 !important;
+          border: none !important;
           border-radius: 0 !important;
-          font-family: var(--font-mono), monospace !important;
         }
         .leaflet-control-zoom a:hover {
-          background: #f5f5f5 !important;
+          background: #e3e8ef !important;
         }
         @keyframes venueRingPulse {
           0%, 100% { stroke-opacity: 0.4; fill-opacity: 0.08; }
@@ -260,7 +267,7 @@ export default function LondonMap({
           animation: searchGlow 3s ease-in-out infinite;
         }
       `}</style>
-      <div ref={containerRef} className="w-full h-full bg-neutral-100" />
+      <div ref={containerRef} className="size-full !bg-fog" />
     </>
   );
 }

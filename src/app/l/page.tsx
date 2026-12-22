@@ -3,13 +3,15 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import dynamic from "next/dynamic";
 import type { LondonLocation, LocationCategory } from "../_types/london";
-import { CATEGORY_META } from "../_types/london";
 import type { CalendarEvent } from "../_types/calendar";
 import { loadLocations, calendarEventsToLocations } from "../_lib/london-data";
-import { loadEvents, getEventLink } from "../_lib/calendar-data";
+import { loadEvents } from "../_lib/calendar-data";
 import { Sidebar } from "../_components/london/sidebar";
 import { LocationCard } from "../_components/london/location-card";
 import { EventTimeline } from "../_components/london/event-timeline";
+import { CategoryChips } from "../_components/london/category-chips";
+import PageHeader from "../_components/page/page-header";
+import { cn } from "@/lib/utils";
 
 const LondonMap = dynamic(() => import("../_components/london/london-map"), {
   ssr: false,
@@ -143,11 +145,6 @@ export default function LondonPage() {
     return eventToVenueMap.get(evLoc.id) || null;
   }, [hoveredEventId, eventLocations, eventToVenueMap]);
 
-  const handleClickTimelineEvent = useCallback((event: CalendarEvent) => {
-    const url = getEventLink(event);
-    if (url) window.open(url, "_blank");
-  }, []);
-
   const nearbyIds = useMemo(() => {
     if (!searchCenter) return new Set<string>();
     const ids = new Set<string>();
@@ -161,121 +158,80 @@ export default function LondonPage() {
     return ids;
   }, [locations, searchCenter]);
 
-  const counts = useMemo(() => {
-    const c: Record<string, number> = {};
-    for (const loc of locations) {
-      c[loc.category] = (c[loc.category] || 0) + 1;
-    }
-    return c;
-  }, [locations]);
-
-  if (loading) {
-    return (
-      <div className="h-[calc(100vh-10rem)] flex items-center justify-center bg-white overflow-hidden">
-        <div className="text-center">
-          <div className="w-8 h-8 border-2 border-neutral-300 border-t-neutral-900 rounded-full animate-spin mx-auto mb-3" />
-          <p className="text-[10px] font-mono text-neutral-400 tracking-widest">
-            LOADING MAP
-          </p>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="h-[calc(100vh-10rem)] flex flex-col overflow-hidden">
-      {/* Main area: sidebar + map */}
-      <div className="flex flex-1 relative min-h-0">
-        {/* Sidebar - desktop */}
+    <div className="grid gap-16 px-4 md:px-8">
+      <PageHeader title="London">
+        <p>
+          Co-working spaces, VCs, startups and big tech, all on one map of the
+          city.
+        </p>
+      </PageHeader>
+
+      {loading ? (
         <div
-          className={`hidden md:flex flex-col transition-all duration-300 border-r border-neutral-200 ${
-            sidebarOpen ? "w-80" : "w-0"
-          } overflow-hidden flex-shrink-0 relative z-[500]`}
-        >
-          <Sidebar
+          role="status"
+          aria-label="Loading map"
+          className="h-[calc(100dvh-8rem)] min-h-[560px] animate-pulse rounded-tile bg-fog motion-reduce:animate-none"
+        />
+      ) : (
+        <div className="grid min-w-0 gap-4">
+          <CategoryChips
+            categories={MAP_CATEGORIES}
+            active={activeCategories}
             locations={locations}
-            activeCategories={activeCategories}
-            onToggleCategory={toggleCategory}
-            selectedLocation={selectedLocation}
-            onSelectLocation={handleSelectLocation}
-            onSearchArea={handleSearchArea}
-            searchCenter={searchCenter}
-            nearbyIds={nearbyIds}
-          />
-        </div>
-
-        {/* Toggle sidebar */}
-        <button
-          onClick={() => setSidebarOpen((v) => !v)}
-          className="hidden md:flex absolute top-3 z-[1000] items-center justify-center w-6 h-6 bg-white border border-neutral-300 hover:bg-neutral-50 transition-all"
-          style={{ left: sidebarOpen ? "calc(20rem - 12px)" : 4 }}
-        >
-          <svg
-            viewBox="0 0 16 16"
-            fill="currentColor"
-            className={`w-3 h-3 text-neutral-500 transition-transform ${sidebarOpen ? "" : "rotate-180"}`}
-          >
-            <path d="M9.78 4.22a.75.75 0 0 1 0 1.06L7.06 8l2.72 2.72a.75.75 0 1 1-1.06 1.06L5.47 8.53a.75.75 0 0 1 0-1.06l3.25-3.25a.75.75 0 0 1 1.06 0Z" />
-          </svg>
-        </button>
-
-        {/* Map */}
-        <div className="flex-1 relative min-w-0 overflow-hidden [clip-path:inset(0)]">
-          <LondonMap
-            locations={locations}
-            activeCategories={activeCategories}
-            selectedLocation={selectedLocation}
-            onSelectLocation={handleSelectLocation}
-            searchCenter={searchCenter}
-            venueEventCounts={venueEventCounts}
-            highlightedVenueId={highlightedVenueId}
+            onToggle={toggleCategory}
+            className="md:hidden"
           />
 
-          <LocationCard
-            location={selectedLocation}
-            onClose={() => setSelectedLocation(null)}
-          />
+          <div className="flex h-[calc(100dvh-8rem)] min-h-[560px] gap-4">
+            <div
+              className={cn("hidden w-80 shrink-0", sidebarOpen && "md:block")}
+            >
+              <Sidebar
+                locations={locations}
+                activeCategories={activeCategories}
+                onToggleCategory={toggleCategory}
+                selectedLocation={selectedLocation}
+                onSelectLocation={handleSelectLocation}
+                onSearchArea={handleSearchArea}
+                searchCenter={searchCenter}
+                nearbyIds={nearbyIds}
+              />
+            </div>
 
-          {/* Mobile bottom bar */}
-          <div className="md:hidden absolute bottom-0 left-0 right-0 z-[1000] bg-white/95 backdrop-blur-sm border-t border-neutral-200 px-3 py-2">
-            <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
-              {MAP_CATEGORIES.map((cat) => {
-                const meta = CATEGORY_META[cat];
-                const active = activeCategories.has(cat);
-                const count = counts[cat] || 0;
-                return (
-                  <button
-                    key={cat}
-                    onClick={() => toggleCategory(cat)}
-                    className={`flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-mono tracking-wide transition-all border whitespace-nowrap ${
-                      active
-                        ? "border-neutral-900 text-neutral-900"
-                        : "border-neutral-200 text-neutral-400"
-                    }`}
-                  >
-                    <div
-                      className="w-2 h-2 rounded-full"
-                      style={{
-                        backgroundColor: meta.color,
-                        opacity: active ? 1 : 0.3,
-                      }}
-                    />
-                    {meta.label}
-                    <span className="text-[9px] text-neutral-400">{count}</span>
-                  </button>
-                );
-              })}
+            <div className="relative isolate min-w-0 flex-1 overflow-hidden rounded-tile">
+              <LondonMap
+                locations={locations}
+                activeCategories={activeCategories}
+                selectedLocation={selectedLocation}
+                onSelectLocation={handleSelectLocation}
+                searchCenter={searchCenter}
+                venueEventCounts={venueEventCounts}
+                highlightedVenueId={highlightedVenueId}
+              />
+
+              <button
+                type="button"
+                aria-expanded={sidebarOpen}
+                onClick={() => setSidebarOpen((v) => !v)}
+                className="absolute top-4 left-4 z-[1000] hidden h-12 cursor-pointer items-center rounded-full bg-white px-6 text-[15px] font-semibold hover:bg-fog-deep focus-visible:outline-3 focus-visible:outline-black md:flex"
+              >
+                {sidebarOpen ? "Hide list" : "Show list"}
+              </button>
+
+              <LocationCard
+                location={selectedLocation}
+                onClose={() => setSelectedLocation(null)}
+              />
             </div>
           </div>
         </div>
-      </div>
+      )}
 
-      {/* Event timeline strip — bottom of page */}
       <EventTimeline
         events={calendarEvents}
         hoveredEventId={hoveredEventId}
         onHoverEvent={setHoveredEventId}
-        onClickEvent={handleClickTimelineEvent}
       />
     </div>
   );

@@ -27,26 +27,26 @@ export const CATEGORY_META: Record<
   { label: string; color: string; icon: string; cta: string }
 > = {
   coworking: {
-    label: "CO-WORKING",
+    label: "Co-working",
     color: "#4EF9BD",
     icon: "laptop",
-    cta: "BOOK A DESK",
+    cta: "Book a desk",
   },
-  vc: { label: "VCs", color: "#B307EB", icon: "bank", cta: "PORTFOLIO" },
+  vc: { label: "VCs", color: "#B307EB", icon: "bank", cta: "See portfolio" },
   startup: {
-    label: "STARTUPS",
+    label: "Startups",
     color: "#3198F1",
     icon: "rocket",
-    cta: "CAREERS",
+    cta: "See careers",
   },
   bigtech: {
-    label: "BIG TECH",
+    label: "Big tech",
     color: "#EE1701",
     icon: "building",
-    cta: "CAREERS",
+    cta: "See careers",
   },
   events: {
-    label: "EVENTS",
+    label: "Events",
     color: "#F59E0B",
     icon: "calendar",
     cta: "RSVP",

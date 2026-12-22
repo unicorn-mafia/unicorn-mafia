@@ -104,7 +104,7 @@ export async function geocodeSearch(
         return {
           lat: data.result.latitude,
           lng: data.result.longitude,
-          label: `${data.result.postcode} — ${data.result.admin_ward || data.result.admin_district}`,
+          label: `${data.result.postcode}, ${data.result.admin_ward || data.result.admin_district}`,
         };
       }
     }
@@ -130,7 +130,7 @@ export async function geocodeSearch(
             return {
               lat: pcData.result.latitude,
               lng: pcData.result.longitude,
-              label: `${pcData.result.postcode} — ${pcData.result.admin_ward || pcData.result.admin_district}`,
+              label: `${pcData.result.postcode}, ${pcData.result.admin_ward || pcData.result.admin_district}`,
             };
           }
         }
