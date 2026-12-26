@@ -1,9 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
 import YugiohCard, { type YugiohCardProps } from "./yugioh-card";
-import CoverCard from "./cover-card";
 
 // ── The Team ─────────────────────────────────────────────────────────────────
 const theTeam: YugiohCardProps[] = [
@@ -19,18 +17,6 @@ const theTeam: YugiohCardProps[] = [
     linkedinUrl: "https://www.linkedin.com/in/charliecheesman/",
   },
   {
-    name: "FATEMA AL KHALIFA",
-    title: "Unicorn Stable Master (CEO)",
-    avatar: "/team-deck/avatar-fatema.png",
-    avatarPosition: "center 22%",
-    description:
-      "Ecosystem builder who started at Aaltoes, running events for Slush. Architects Unicorn Mafia around the vibe flywheel: more connections, more luck, more unicorns.",
-    faction: "blue",
-    isFounder: false,
-    personalIcon: "/team-deck/icon-fatema.png",
-    linkedinUrl: "https://www.linkedin.com/in/fatemaalkhalifa/",
-  },
-  {
     name: "JIAQI CHEN",
     title: "Chief Hackathon Builder",
     avatar: "/team-deck/avatar-jiaqi.png",
@@ -40,6 +26,30 @@ const theTeam: YugiohCardProps[] = [
     isFounder: false,
     personalIcon: "/team-deck/icon-jiaqi.png",
     linkedinUrl: "https://www.linkedin.com/in/jqai/",
+  },
+  {
+    name: "CORDELIA KNIGHT-WEBB",
+    title: "Director of Operations",
+    // No portrait yet: swap in /team-deck/avatar-cordelia.png once it lands.
+    avatar: "/team-deck/um-logo-icon.png",
+    description: "",
+    faction: "green",
+    isFounder: false,
+    pixelArt: true,
+    linkedinUrl: "https://www.linkedin.com/in/cordelia-knight-webb-25745a252/",
+  },
+  {
+    name: "FATEMA AL KHALIFA",
+    title: "Stablemaster Emeritus",
+    avatar: "/team-deck/avatar-fatema.png",
+    avatarPosition: "center 22%",
+    description:
+      "Ecosystem builder who started at Aaltoes, running events for Slush. Architects Unicorn Mafia around the vibe flywheel: more connections, more luck, more unicorns.",
+    faction: "blue",
+    isFounder: false,
+    personalIcon: "/team-deck/icon-fatema.png",
+    linkedinUrl: "https://www.linkedin.com/in/fatemaalkhalifa/",
+    xUrl: "https://x.com/fatemallk",
   },
 ];
 
@@ -112,20 +122,7 @@ const foundingMembers: YugiohCardProps[] = [
 ];
 
 // ── Unicorn Council ───────────────────────────────────────────────────────────
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const unicornCouncil: YugiohCardProps[] = [
-  {
-    name: "EDDY",
-    title: "Serial Founder & AI Consultant",
-    avatar: "/team-deck/avatar-eddy.png",
-    description:
-      "Serial founder and AI consultant. Long-time community builder. Passionate about moral ambition. Working on open source agent orchestration and education to prevent big tech monopolising the AI transition.",
-    faction: "purple",
-    isFounder: false,
-    hideBadge: true,
-    pixelArt: true,
-    personalIcon: "/team-deck/icon-eddy.png",
-  },
   {
     name: "JACK JACKSON",
     title: "Founder",
@@ -153,40 +150,68 @@ const unicornCouncil: YugiohCardProps[] = [
     linkedinUrl: "https://www.linkedin.com/in/henryallen/",
   },
   {
-    name: "ADAM",
-    title: "CTO & Co-founder, Stag",
-    avatar: "/team-deck/avatar-adam.png",
-    description: "CTO & Co-founder at Stag, building the last software in CRE.",
-    faction: "red",
+    name: "DAVID GELBERG",
+    title: "No.10 / Ministry of Justice",
+    avatar: "/team-deck/avatar-david.png",
+    description:
+      "Working at No.10, building tech across prisons, courts, and probation with the Ministry of Justice. Ex–fastest-exited founder, 7× hackathon winner, former quant dev.",
+    faction: "black",
     isFounder: false,
     hideBadge: true,
     pixelArt: true,
+    personalIcon: "/team-deck/icon-david.png",
+    linkedinUrl: "https://www.linkedin.com/in/davidgelberg/",
+    xUrl: "https://x.com/davidgelberg",
+  },
+  {
+    name: "ADAM O'NEILL",
+    title: "Meta",
+    avatar: "/team-deck/avatar-adam-oneill.png",
+    description: "Now at Meta. Previously CTO & Co-founder at Stag.",
+    faction: "red",
+    isFounder: false,
+    hideBadge: true,
     personalIcon: "/team-deck/icon-adam.png",
+    linkedinUrl: "https://www.linkedin.com/in/adam-oneill-uk/",
+  },
+  {
+    name: "JOSH WARWICK",
+    title: "WhatsApp Wizard",
+    // No portrait yet: swap in /team-deck/avatar-josh.png once it lands.
+    avatar: "/team-deck/um-logo-icon.png",
+    description:
+      "Founder of Wassist. Built Big Tony, the WhatsApp bouncer guarding the Unicorn Mafia door.",
+    faction: "green",
+    isFounder: false,
+    hideBadge: true,
+    pixelArt: true,
+    linkedinUrl: "https://www.linkedin.com/in/joshwarwick/",
+    xUrl: "https://x.com/Jaw9c",
   },
 ];
 
-// ── Placeholder card ──────────────────────────────────────────────────────────
-function PlaceholderCard() {
+// ── Open seat card ────────────────────────────────────────────────────────────
+function OpenSeatCard() {
   return (
     <div
-      className="relative w-full max-w-[290px] aspect-[29/45] mx-auto rounded-lg flex flex-col items-center justify-center gap-3"
+      className="relative w-full max-w-[190px] aspect-[29/45] mx-auto rounded-lg flex flex-col items-center justify-center gap-2"
       style={{
         background: "linear-gradient(160deg, #0a0a14, #0c0c18)",
-        border: "1px dashed rgba(179,7,235,0.25)",
+        border: "1px dashed rgba(179,7,235,0.3)",
         boxShadow: "0 8px 32px rgba(0,0,0,0.5)",
       }}
     >
       <div
-        className="font-deck-pixel text-[22px]"
-        style={{ color: "rgba(179,7,235,0.25)" }}
+        className="font-deck-pixel text-[18px]"
+        style={{ color: "rgba(179,7,235,0.35)" }}
       >
         ?
       </div>
       <p
-        className="font-deck-pixel text-[6px] uppercase tracking-[0.3em] text-center px-6"
-        style={{ color: "rgba(179,7,235,0.2)" }}
+        className="font-deck-pixel text-[5px] uppercase tracking-[0.3em] text-center px-4"
+        style={{ color: "rgba(179,7,235,0.3)" }}
       >
-        Coming soon
+        Seat being filled
       </p>
     </div>
   );
@@ -197,24 +222,27 @@ interface DeckProps {
   title: string;
   subtitle: string;
   members: YugiohCardProps[];
-  placeholders?: number;
+  openSeats?: number;
   accentColour?: string;
+  size?: "md" | "sm";
 }
 
 function Deck({
   title,
   subtitle,
   members,
-  placeholders = 0,
+  openSeats = 0,
   accentColour = "#B307EB",
+  size = "sm",
 }: DeckProps) {
-  const [isRevealed, setIsRevealed] = useState(false);
-  const totalCards = members.length + placeholders;
+  const cardWidth =
+    size === "md"
+      ? "w-[calc(50%-0.5rem)] sm:w-[190px]"
+      : "w-[calc(50%-0.5rem)] sm:w-[158px]";
 
   return (
     <section className="py-8 px-6 md:px-12 lg:px-20 border-b border-neutral-200 last:border-b-0">
-      {/* Deck header */}
-      <div className="max-w-6xl mx-auto mb-6">
+      <div className="max-w-6xl mx-auto mb-6 flex items-end justify-between gap-4">
         <div
           className="border border-neutral-300 bg-neutral-50 p-4 inline-block"
           style={{ borderLeft: `3px solid ${accentColour}` }}
@@ -226,101 +254,42 @@ function Deck({
             {subtitle}
           </p>
         </div>
+        <p className="font-deck-pixel text-[8px] tracking-widest uppercase text-neutral-400 pb-1">
+          {members.length + openSeats} cards
+        </p>
       </div>
 
-      <div className="max-w-6xl mx-auto">
-        <div className="relative flex flex-col items-center justify-center min-h-[320px]">
-          {!isRevealed ? (
-            <motion.button
-              type="button"
-              className="relative w-full max-w-[290px] aspect-[29/45] cursor-pointer"
-              initial={false}
-              onClick={() => setIsRevealed(true)}
-              aria-expanded={false}
-              aria-label={`Reveal ${title} cards`}
-            >
-              {[...Array(Math.min(totalCards, 4))].map((_, i) => (
-                <div
-                  key={i}
-                  className="absolute top-0 left-0 w-full h-full rounded-lg"
-                  style={{
-                    background:
-                      "linear-gradient(160deg, #B307EB10 0%, #0a0a0f 30%, #0a0a0f 70%, #B307EB08 100%)",
-                    border: "1px solid rgba(179,7,235,0.15)",
-                    transform: `translateY(${(4 - i) * 4}px) translateX(${(4 - i) * 2}px) rotate(${(4 - i) * 1.5 - 3}deg)`,
-                    zIndex: i,
-                    boxShadow: "0 4px 20px rgba(0,0,0,0.5)",
-                  }}
-                />
-              ))}
-              <div className="absolute top-0 left-0 w-full h-full z-10">
-                <CoverCard title={title} accentHex={accentColour} />
-              </div>
-            </motion.button>
-          ) : (
-            <div className="flex flex-wrap gap-8 justify-center w-full">
-              {members.map((member, i) => (
-                <motion.div
-                  key={member.name}
-                  initial={{
-                    opacity: 0,
-                    y: -60,
-                    rotateZ: (i - 2) * 8,
-                    scale: 0.7,
-                  }}
-                  animate={{ opacity: 1, y: 0, rotateZ: 0, scale: 1 }}
-                  transition={{
-                    delay: i * 0.12,
-                    duration: 0.6,
-                    type: "spring",
-                    stiffness: 200,
-                    damping: 20,
-                  }}
-                >
-                  <YugiohCard {...member} />
-                </motion.div>
-              ))}
-              {Array.from({ length: placeholders }).map((_, i) => (
-                <motion.div
-                  key={`placeholder-${i}`}
-                  initial={{
-                    opacity: 0,
-                    y: -60,
-                    rotateZ: (members.length + i - 2) * 8,
-                    scale: 0.7,
-                  }}
-                  animate={{ opacity: 1, y: 0, rotateZ: 0, scale: 1 }}
-                  transition={{
-                    delay: (members.length + i) * 0.12,
-                    duration: 0.6,
-                    type: "spring",
-                    stiffness: 200,
-                    damping: 20,
-                  }}
-                >
-                  <PlaceholderCard />
-                </motion.div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {isRevealed && (
+      <div className="max-w-6xl mx-auto flex flex-wrap justify-center gap-4">
+        {members.map((member, i) => (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
-            className="flex justify-center mt-8 pb-4"
+            key={member.name}
+            className={cardWidth}
+            initial={{ opacity: 0, y: 24, scale: 0.92 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{
+              delay: (i % 6) * 0.06,
+              duration: 0.5,
+              type: "spring",
+              stiffness: 200,
+              damping: 22,
+            }}
           >
-            <button
-              type="button"
-              onClick={() => setIsRevealed(false)}
-              className="font-deck-pixel text-[8px] tracking-widest uppercase px-6 py-3 transition-all duration-300 hover:scale-105 bg-neutral-900 text-white border border-neutral-900 hover:bg-white hover:text-neutral-900"
-            >
-              ▲ Collapse Deck
-            </button>
+            <YugiohCard {...member} size="sm" />
           </motion.div>
-        )}
+        ))}
+        {Array.from({ length: openSeats }).map((_, i) => (
+          <motion.div
+            key={`seat-${i}`}
+            className={cardWidth}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ delay: ((members.length + i) % 6) * 0.06 }}
+          >
+            <OpenSeatCard />
+          </motion.div>
+        ))}
       </div>
     </section>
   );
@@ -335,8 +304,15 @@ export default function TeamDeckSection() {
         subtitle="Core operators keeping the mafia running"
         members={theTeam}
         accentColour="#3198F1"
+        size="md"
       />
-      {/* Founding Members and Unicorn Council hidden — accepting submissions via card tool */}
+      <Deck
+        title="Unicorn Council"
+        subtitle="Founders, builders and operators who steer the mafia"
+        members={unicornCouncil}
+        openSeats={3}
+        accentColour="#B307EB"
+      />
     </div>
   );
 }
