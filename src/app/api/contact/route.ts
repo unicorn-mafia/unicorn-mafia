@@ -93,7 +93,7 @@ export async function POST(req: NextRequest) {
 
   // --- PostHog server-side tracking ---
   const posthog = getPostHogClient();
-  posthog.capture({
+  posthog?.capture({
     distinctId: email,
     event: "contact_form_submission_received",
     properties: {
@@ -103,7 +103,7 @@ export async function POST(req: NextRequest) {
       has_whatsapp: !!whatsapp,
     },
   });
-  await posthog.shutdown();
+  await posthog?.shutdown();
 
   return NextResponse.json({ success: true });
 }
