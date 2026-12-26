@@ -2,29 +2,31 @@
 
 ## Domain: unicornmafia.dev
 
-The site moved from unicornmafia.ai to unicornmafia.dev. We have no access to the .ai DNS or the 60x Vercel project, so two pieces of code do the move.
+We moved the site from unicornmafia.ai to unicornmafia.dev without access to the .ai DNS or the 60x Vercel project. Two Vercel projects build this repo from `main`.
 
-| Piece           | File           | Job                                                                                                                                                           |
-| --------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Legacy redirect | `src/proxy.ts` | Vercel still serves unicornmafia.ai and unicrnmafia.com. The app answers every request on those hosts with a 308 to the same path on www.unicornmafia.dev     |
-| .dev edge       | `edge/`        | A Cloudflare Worker on unicornmafia.dev fetches pages from Vercel through www.unicrnmafia.com, marked with `x-um-edge-host` so the redirect lets them through |
+| Vercel project | Hosts                                             | What it serves                                                     |
+| -------------- | ------------------------------------------------- | ------------------------------------------------------------------ |
+| Ours           | unicornmafia.dev, www.unicornmafia.dev            | The site                                                           |
+| 60x            | unicornmafia.ai, unicrnmafia.com, and www on both | A 308 from `src/proxy.ts` to the same path on www.unicornmafia.dev |
 
-Order matters. Merging the redirect before .dev serves pages sends every visitor to a parked domain.
+Get .dev serving the site before you merge the redirect. Otherwise visitors to the old hosts land on a parked page.
 
-| Step                           | Command or action                                                                                                                                                                                                      |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Move .dev DNS to Cloudflare    | Add unicornmafia.dev to the Cloudflare account, then set its nameservers at Porkbun to the two Cloudflare gives you                                                                                                    |
-| Deploy the Worker from `edge/` | `npx wrangler deploy`                                                                                                                                                                                                  |
-| Check .dev serves the site     | `curl -sI https://www.unicornmafia.dev/` returns 200; `curl -sI https://unicornmafia.dev/e` returns 301 to `https://www.unicornmafia.dev/e`                                                                            |
-| Merge the redirect PR          | Vercel deploys main as before                                                                                                                                                                                          |
-| Check the redirect             | `curl -sI https://www.unicornmafia.ai/e` returns 308 to `https://www.unicornmafia.dev/e`                                                                                                                               |
-| Search Console                 | Verify www.unicornmafia.dev. Verify the .ai property with the HTML file method: put the `google….html` file in `public/`, which `src/proxy.ts` serves without redirecting. Then run Change of Address from .ai to .dev |
-| Bing Webmaster Tools           | Same, with `BingSiteAuth.xml`, then Site Move                                                                                                                                                                          |
-| Backlinks                      | Ask partners, sponsors and profile pages (X, LinkedIn, Luma, GitHub) to update links to unicornmafia.dev                                                                                                               |
+| Step                      | Command or action                                                                                                                                                               |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Create the project        | Import `unicorn-mafia/unicorn-mafia` into our Vercel account, production branch `main`                                                                                          |
+| Set environment variables | Add the Vercel variables in `docs/environment.md`, then redeploy, because Next.js reads `NEXT_PUBLIC_*` at build time                                                           |
+| Add the domains           | Add www.unicornmafia.dev as the primary domain and set unicornmafia.dev to redirect to it                                                                                       |
+| Point DNS                 | At Porkbun, replace the parking records for the apex and `www` with the records Vercel shows. Leave the nameservers and MX records alone: Google Workspace mail depends on them |
+| Check .dev                | `curl -sI https://www.unicornmafia.dev/e` returns 200. The events page and contact form work                                                                                    |
+| Merge the redirect PR     | Both projects deploy `main`                                                                                                                                                     |
+| Check the redirect        | `curl -sI https://www.unicornmafia.ai/e` returns 308 to `https://www.unicornmafia.dev/e`                                                                                        |
+| Search Console            | Verify both sites, then run Change of Address from .ai to .dev. To verify .ai, put Google's `google….html` file in `public/`; `src/proxy.ts` does not redirect it               |
+| Bing Webmaster Tools      | Verify both sites with `BingSiteAuth.xml`, then run Site Move                                                                                                                   |
+| Backlinks                 | Ask partners and sponsors to link to unicornmafia.dev, and update our X, LinkedIn, Luma and GitHub profiles                                                                     |
 
-The redirect lasts only while 60x keeps the Vercel project and the .ai domain renews. Google transfers ranking within months of seeing the 308s, so the backlink updates matter more than the redirect's lifespan.
+The redirect stops if 60x deletes its project, disconnects this repo, or lets the .ai domain expire.
 
-Run wrangler from `edge/` or `relay/`, never the repo root: at the root it starts OpenNext setup for the whole Next app.
+Run wrangler from `relay/`. At the repo root it starts OpenNext setup for the whole Next app.
 
 ## Contact relay
 

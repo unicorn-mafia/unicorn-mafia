@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { EDGE_HOST_HEADER, SITE_HOST } from "./app/_lib/seo";
+import { SITE_HOST } from "./app/_lib/seo";
 
 // Hosts the 60x Vercel project still answers on. We cannot change their DNS
 // or the Vercel domain settings, so the app itself sends them to the new host.
@@ -15,12 +15,6 @@ const LEGACY_HOSTS = new Set([
 const VERIFICATION_FILE = /^\/(google[0-9a-f]+\.html|BingSiteAuth\.xml)$/;
 
 export function proxy(request: NextRequest) {
-  // The unicornmafia.dev Worker fetches pages from this deployment through a
-  // legacy host and marks the request, so it must be served, not redirected.
-  if (request.headers.get(EDGE_HOST_HEADER) === SITE_HOST) {
-    return NextResponse.next();
-  }
-
   const host = request.headers.get("host")?.split(":")[0].toLowerCase();
   if (!host || !LEGACY_HOSTS.has(host)) return NextResponse.next();
 

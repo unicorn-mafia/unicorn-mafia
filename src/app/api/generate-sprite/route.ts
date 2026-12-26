@@ -160,10 +160,7 @@ export async function POST(req: NextRequest) {
   }
 
   // 1. Rate limit — checked before touching the body
-  // Requests via the unicornmafia.dev Worker all arrive from Cloudflare's
-  // addresses, so the Worker passes the visitor's own in x-um-client-ip.
   const ip =
-    req.headers.get("x-um-client-ip") ??
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     req.headers.get("x-real-ip") ??
     "unknown";
