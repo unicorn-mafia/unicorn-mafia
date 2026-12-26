@@ -6,8 +6,8 @@ import ContactForm from "@/components/contact-form";
 
 const ORGANIZATION = {
   name: "Unicorn Mafia",
-  website: "https://www.unicornmafia.ai",
-  email: "stable@unicornmafia.ai",
+  website: "https://www.unicornmafia.dev",
+  email: "stable@unicornmafia.dev",
   linkedInCompanyId: "108478332",
 };
 

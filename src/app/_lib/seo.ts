@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 
-// Both www.unicrnmafia.com and www.unicornmafia.ai serve the site. Every
-// canonical points here so search engines index one copy, not two.
-export const SITE_URL = "https://www.unicornmafia.ai";
+// The old hosts (unicornmafia.ai, unicrnmafia.com) redirect here from
+// src/proxy.ts. Every canonical points here so search engines index one copy.
+export const SITE_HOST = "www.unicornmafia.dev";
+export const SITE_URL = `https://${SITE_HOST}`;
 export const SITE_NAME = "Unicorn Mafia";
 export const X_HANDLE = "@unicorn_mafia";
 

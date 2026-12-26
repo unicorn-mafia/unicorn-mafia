@@ -339,7 +339,7 @@ export default function BrandPage() {
                   website (e.g. &quot;Member of Unicorn Mafia&quot;)
                 </li>
                 <li>
-                  Linking to unicornmafia.ai from your own site or project
+                  Linking to unicornmafia.dev from your own site or project
                 </li>
                 <li>
                   Referencing Unicorn Mafia when talking about events
