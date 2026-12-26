@@ -4,6 +4,7 @@ import { useState, useRef, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { OrnamentalFrame } from "./card-ornaments";
 import { teamDeckUrl } from "./deck-assets";
+import { SocialLinks } from "./social-links";
 
 const GOLD_UNICORN = teamDeckUrl("/team-deck/gold-unicorn.png");
 const UM_LOGO_ICON = teamDeckUrl("/team-deck/um-logo-icon.png");
@@ -21,6 +22,8 @@ export interface YugiohCardProps {
   pixelArt?: boolean;
   personalIcon?: string;
   linkedinUrl?: string;
+  xUrl?: string;
+  size?: "md" | "sm";
 }
 
 const factionColors: Record<
@@ -50,7 +53,10 @@ export default function YugiohCard({
   pixelArt = false,
   personalIcon,
   linkedinUrl,
+  xUrl,
+  size = "md",
 }: YugiohCardProps) {
+  const sm = size === "sm";
   const [isHovered, setIsHovered] = useState(false);
   const [scanDone, setScanDone] = useState(false);
   const [tilt, setTilt] = useState({
@@ -98,20 +104,10 @@ export default function YugiohCard({
   return (
     <motion.div
       ref={cardRef}
-      className={`relative w-full max-w-[290px] aspect-[29/45] mx-auto select-none ${linkedinUrl ? "cursor-pointer" : ""}`}
+      className={`relative w-full ${sm ? "max-w-[190px]" : "max-w-[290px]"} aspect-[29/45] mx-auto select-none ${linkedinUrl ? "cursor-pointer" : ""}`}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onClick={openLinkedin}
-      onKeyDown={(e) => {
-        if (!linkedinUrl) return;
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openLinkedin();
-        }
-      }}
-      role={linkedinUrl ? "link" : undefined}
-      tabIndex={linkedinUrl ? 0 : undefined}
-      aria-label={linkedinUrl ? `Open ${name} LinkedIn profile` : undefined}
       animate={{
         rotateX: tilt.rotateX,
         rotateY: tilt.rotateY,
@@ -220,9 +216,11 @@ export default function YugiohCard({
                   }}
                 />
 
-                <div className="px-3 pt-3 pb-1 relative z-10">
+                <div
+                  className={`${sm ? "px-2 pt-2" : "px-3 pt-3"} pb-1 relative z-10`}
+                >
                   <div
-                    className="relative flex items-center justify-between gap-2 px-2.5 py-2"
+                    className={`relative flex items-center justify-between gap-2 ${sm ? "px-1.5 py-1" : "px-2.5 py-2"}`}
                     style={{
                       background: `linear-gradient(135deg, rgba(6,6,12,0.94), rgba(6,6,12,0.85))`,
                       borderTop: `2px solid ${accentColor}70`,
@@ -235,7 +233,7 @@ export default function YugiohCard({
                     }}
                   >
                     <h3
-                      className="font-deck-pixel text-[14px] tracking-wider leading-tight flex-1"
+                      className={`font-deck-pixel ${sm ? "text-[8px]" : "text-[14px]"} tracking-wider leading-tight flex-1`}
                       style={{
                         color: accentColor,
                         textShadow: `0 0 14px ${accentColor}60, 0 0 28px ${accentColor}25`,
@@ -245,12 +243,18 @@ export default function YugiohCard({
                       {name}
                     </h3>
                     {personalIcon ? (
-                      <div className="flex-shrink-0 flex items-center justify-center w-11 h-11">
+                      <div
+                        className={`flex-shrink-0 flex items-center justify-center ${sm ? "w-7 h-7" : "w-11 h-11"}`}
+                      >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={teamDeckUrl(personalIcon)}
                           alt=""
-                          className="w-9 h-9 object-contain"
+                          className={
+                            sm
+                              ? "w-6 h-6 object-contain"
+                              : "w-9 h-9 object-contain"
+                          }
                           style={{
                             filter: pixelArt
                               ? `drop-shadow(0 0 10px ${accentColor}90) brightness(1.05) contrast(1.2) saturate(1.4)`
@@ -265,9 +269,11 @@ export default function YugiohCard({
                   </div>
                 </div>
 
-                <div className="px-3 pb-3 relative z-10 flex flex-1 min-h-0 flex-col gap-1.5">
+                <div
+                  className={`${sm ? "px-2 pb-2" : "px-3 pb-3"} relative z-10 flex flex-1 min-h-0 flex-col gap-1.5`}
+                >
                   <div
-                    className="relative min-h-[168px] w-full flex-1 cursor-pointer overflow-hidden"
+                    className={`relative ${sm ? "min-h-0" : "min-h-[168px]"} w-full flex-1 cursor-pointer overflow-hidden`}
                     style={{
                       border: `1px solid ${accentColor}20`,
                       background: pixelArt
@@ -382,21 +388,31 @@ export default function YugiohCard({
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
                           transition={{ duration: 0.3 }}
-                          className="absolute inset-0 flex items-center justify-center p-4 z-20 overflow-y-auto"
+                          className={`absolute inset-0 flex items-center justify-center ${sm ? "p-2" : "p-4"} ${linkedinUrl || xUrl ? "pb-8" : ""} z-20 overflow-y-auto`}
                           style={{ background: "rgba(0,0,0,0.88)" }}
                         >
-                          <p className="font-mono text-[11px] sm:text-[12px] leading-relaxed text-left text-white/95">
+                          <p
+                            className={`font-mono ${sm ? "text-[9px] leading-snug" : "text-[11px] sm:text-[12px] leading-relaxed"} text-left text-white/95`}
+                          >
                             {description}
                           </p>
                         </motion.div>
                       ) : null}
                     </AnimatePresence>
+                    <SocialLinks
+                      name={name}
+                      linkedinUrl={linkedinUrl}
+                      xUrl={xUrl}
+                      color={accentColor}
+                    />
                   </div>
                 </div>
 
-                <div className="px-3 pb-2 relative z-10 shrink-0">
+                <div
+                  className={`${sm ? "px-2 pb-1.5" : "px-3 pb-2"} relative z-10 shrink-0`}
+                >
                   <div
-                    className="relative px-2.5 py-1.5 text-center"
+                    className={`relative ${sm ? "px-1.5 py-1" : "px-2.5 py-1.5"} text-center`}
                     style={{
                       background: `linear-gradient(135deg, rgba(6,6,12,0.94), rgba(6,6,12,0.85))`,
                       borderTop: `1px solid ${accentColor}30`,
@@ -409,7 +425,7 @@ export default function YugiohCard({
                     }}
                   >
                     <p
-                      className="font-deck-pixel text-[7px] tracking-[0.2em] uppercase"
+                      className={`font-deck-pixel ${sm ? "text-[5px] tracking-[0.15em]" : "text-[7px] tracking-[0.2em]"} uppercase`}
                       style={{
                         color: accentColor + "90",
                         textShadow: `0 0 8px ${accentColor}30`,
