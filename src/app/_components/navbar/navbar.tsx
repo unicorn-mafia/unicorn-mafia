@@ -326,7 +326,7 @@ export default function Navbar() {
         {/* Center - Navigation Links (desktop) */}
         <div
           className={`
-            hidden md:flex items-center justify-center gap-8 flex-1
+            hidden md:flex items-center justify-center gap-4 xl:gap-8 flex-1
             transition-all duration-300 ease-in-out
             font-medium text-lg text-black font-title
           `}
@@ -344,7 +344,9 @@ export default function Navbar() {
               }
             >
               {item.label}
-              <span className="keyboard-badge">{item.shortcut}</span>
+              <span className="keyboard-badge max-lg:hidden!">
+                {item.shortcut}
+              </span>
             </Link>
           ))}
         </div>

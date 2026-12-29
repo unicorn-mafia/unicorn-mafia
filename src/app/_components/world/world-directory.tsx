@@ -16,6 +16,7 @@ import {
   COSTS,
   REGIONS,
   TYPES,
+  cityKey,
   type Filters,
   type Place,
   type PlaceType,
@@ -62,23 +63,21 @@ function Select<T extends string>({
 }
 
 export function WorldDirectoryFromUrl({ places }: { places: Place[] }) {
-  const params = useSearchParams();
   return (
-    <WorldDirectory
-      places={places}
-      initial={filtersFromParams(new URLSearchParams(params))}
-    />
+    <WorldDirectory places={places} urlQuery={useSearchParams().toString()} />
   );
 }
 
+const parse = (query = "") => filtersFromParams(new URLSearchParams(query));
+
 export function WorldDirectory({
   places,
-  initial = NO_FILTERS,
+  urlQuery,
 }: {
   places: Place[];
-  initial?: Filters;
+  urlQuery?: string;
 }) {
-  const [filters, setFilters] = useState(initial);
+  const [filters, setFilters] = useState(() => parse(urlQuery));
   const [view, setView] = useState<"map" | "list">("map");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
@@ -99,6 +98,19 @@ export function WorldDirectory({
       query ? `?${query}` : window.location.pathname,
     );
   }, [filters]);
+
+  // Follows links and the back button. `urlQuery` lags behind the replaceState
+  // above, so a value the address bar has moved past is our own write.
+  useEffect(() => {
+    if (urlQuery === undefined) return;
+    const next = parse(urlQuery);
+    const query = filtersToParams(next);
+    if (
+      query === filtersToParams(parse(window.location.search)) &&
+      query !== filtersToParams(filters)
+    )
+      setFilters(next);
+  }, [urlQuery, filters]);
 
   const shown = useMemo(
     () => places.filter((p) => matches(p, filters)),
@@ -303,7 +315,18 @@ export function WorldDirectory({
                   place={p}
                   matching={visibleLocations(p, filters)}
                   onHover={setHoveredId}
-                  onSelectCity={(city) => selectCities([city])}
+                  onSelectCity={(city) =>
+                    update({
+                      cities: [city],
+                      // Cards also list cities outside the chosen region.
+                      region: p.locations.some(
+                        (l) =>
+                          cityKey(l) === city && l.region === filters.region,
+                      )
+                        ? filters.region
+                        : "",
+                    })
+                  }
                 />
               ))}
             </ul>

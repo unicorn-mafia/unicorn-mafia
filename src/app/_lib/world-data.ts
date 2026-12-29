@@ -105,6 +105,57 @@ type RawPlace = Omit<Place, "id" | "locations" | "focus"> & {
   focus?: string[];
 };
 
+const isText = (v: unknown) => typeof v === "string" && v.trim() !== "";
+const isFlag = (v: unknown) => typeof v === "boolean";
+const isNumber = (v: unknown) => Number.isFinite(v);
+const isObject = (v: unknown) =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+
+type Shape = Record<
+  string,
+  [check: (v: unknown) => boolean, expected: string, optional?: "optional"]
+>;
+
+const PLACE_SHAPE: Shape = {
+  name: [isText, "text"],
+  type: [isText, "text"],
+  tagline: [isText, "text"],
+  url: [isText, "text"],
+  checked: [isText, "text"],
+  access: [isText, "text", "optional"],
+  cost: [isText, "text", "optional"],
+  costNote: [isText, "text", "optional"],
+  remote: [isFlag, "true or false", "optional"],
+  liveIn: [isFlag, "true or false", "optional"],
+  unconfirmed: [isFlag, "true or false", "optional"],
+  focus: [
+    (v) => Array.isArray(v) && v.every(isText),
+    "a list of text",
+    "optional",
+  ],
+  locations: [
+    (v) => Array.isArray(v) && v.every(isObject),
+    "a list of locations",
+    "optional",
+  ],
+};
+
+const LOCATION_SHAPE: Shape = {
+  city: [isText, "text"],
+  country: [isText, "text"],
+  area: [isText, "text", "optional"],
+  lat: [isNumber, "a number"],
+  lng: [isNumber, "a number"],
+};
+
+function checkShape(value: object, shape: Shape, fail: (why: string) => never) {
+  const fields = value as Record<string, unknown>;
+  for (const [field, [check, expected, optional]] of Object.entries(shape)) {
+    if (optional && fields[field] === undefined) continue;
+    if (!check(fields[field])) fail(`needs "${field}" to be ${expected}`);
+  }
+}
+
 const typeOrder = Object.keys(TYPES);
 
 const slug = (s: string) =>
@@ -120,26 +171,32 @@ export function loadPlaces(): Place[] {
   const raw = yaml.load(readFileSync(path.join(process.cwd(), FILE), "utf8"), {
     // Keeps `checked: 2026-12-25` a string; the default schema makes it a Date.
     schema: yaml.JSON_SCHEMA,
-  }) as RawPlace[];
+  });
+  if (!Array.isArray(raw)) throw new Error(`${FILE}: must be a list`);
 
   const seen = new Set<string>();
   return raw
-    .map((p): Place => {
+    .map((entry: unknown, i): Place => {
       const fail = (why: string): never => {
-        throw new Error(`${FILE}: "${p.name}" ${why}`);
+        const name = (entry as RawPlace | null)?.name;
+        throw new Error(
+          `${FILE}: ${name ? `"${name}"` : `entry ${i + 1}`} ${why}`,
+        );
       };
-      const id = slug(p.name ?? "");
-      if (!id) fail("has no name");
+      if (!isObject(entry)) fail("is not a set of fields");
+      checkShape(entry as object, PLACE_SHAPE, fail);
+      const p = entry as RawPlace;
+      const id = slug(p.name);
+      if (!id) fail("needs a letter or number in its name");
       if (seen.has(id)) fail("is listed twice");
       seen.add(id);
       if (!Object.hasOwn(TYPES, p.type)) fail(`has unknown type "${p.type}"`);
-      if (!p.tagline) fail("has no tagline");
-      if (!/^https?:\/\//.test(p.url ?? "")) fail("needs an http(s) url");
+      if (!/^https?:\/\//.test(p.url)) fail("needs an http(s) url");
       if (p.cost && !Object.hasOwn(COSTS, p.cost))
         fail(`has unknown cost "${p.cost}"`);
       if (p.access && !Object.hasOwn(ACCESS, p.access))
         fail(`has unknown access "${p.access}"`);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(p.checked ?? ""))
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(p.checked))
         fail("needs a checked date (YYYY-MM-DD)");
 
       return {
@@ -150,6 +207,7 @@ export function loadPlaces(): Place[] {
         unconfirmed: p.unconfirmed ?? false,
         focus: p.focus ?? [],
         locations: (p.locations ?? []).map((l) => {
+          checkShape(l, LOCATION_SHAPE, fail);
           const region =
             REGION_OF.get(l.country) ??
             fail(

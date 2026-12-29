@@ -186,12 +186,19 @@ export default function WorldMap({
     const cities = groupByCity(points);
 
     const draw = () => {
+      const focused = document.activeElement;
+      const focusedCity =
+        focused instanceof HTMLElement &&
+        containerRef.current?.contains(focused)
+          ? focused.dataset.city
+          : undefined;
       layer.clearLayers();
       for (const c of cluster(cities, map)) {
         const [lead] = c.cities;
         const single = c.cities.length === 1;
         const active = c.cities.every((x) => selectedCities.includes(x.key));
         const highlighted = c.points.some((p) => p.placeId === highlightedId);
+        const refocus = c.cities.some((x) => x.key === focusedCity);
         const label = single
           ? lead.name
           : `${lead.name} + ${c.cities.length - 1} more`;
@@ -204,9 +211,11 @@ export default function WorldMap({
           ),
           title: `${label}: ${count}`,
           alt: `${label}: ${count}`,
+          // Panning to a refocused marker would cut short the zoom to its cities.
+          autoPanOnFocus: !refocus,
           zIndexOffset: active || highlighted ? 1000 : c.points.length,
         });
-        marker.on("click", () => {
+        const select = () => {
           if (active) return onSelectCities([]);
           onSelectCities(c.cities.map((x) => x.key));
           if (!single)
@@ -214,6 +223,13 @@ export default function WorldMap({
               L.latLngBounds(c.cities.map((x) => [x.lat, x.lng])),
               { padding: [80, 80], maxZoom: MAX_ZOOM, duration: 0.6 },
             );
+        };
+        marker.on("click", select);
+        // Leaflet gives markers role="button" but never turns keys into clicks.
+        marker.on("keydown", ({ originalEvent: e }: L.LeafletKeyboardEvent) => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          e.preventDefault();
+          if (!e.repeat) select();
         });
         if (c.points.length >= 12 || map.getZoom() >= 4)
           marker.bindTooltip(single ? lead.name : `${lead.name} +`, {
@@ -223,6 +239,9 @@ export default function WorldMap({
             className: "world-label",
           });
         marker.addTo(layer);
+        const element = marker.getElement();
+        if (element) element.dataset.city = lead.key;
+        if (refocus) element?.focus({ preventScroll: true });
       }
     };
 
