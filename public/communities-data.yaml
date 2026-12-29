@@ -1,0 +1,4050 @@
+- name: "20mish"
+  type: "house"
+  tagline: "Forty-room Mission District coliving house for artists and technologists"
+  url: "https://20mish.com"
+  access: "apply"
+  cost: "paid"
+  costNote: "Rooms from about $1,725/month"
+  liveIn: true
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        area: "Mission District",
+        lat: 37.7599,
+        lng: -122.4148,
+      }
+
+- name: "4Seas"
+  type: "house"
+  tagline: "Ethereum-minded coliving and event community with two Chiang Mai sites"
+  url: "https://4seas.xyz"
+  liveIn: true
+  focus: ["crypto", "ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Chiang Mai",
+        country: "Thailand",
+        area: "Nimman",
+        lat: 18.7961,
+        lng: 98.967,
+      }
+
+- name: "Accelr8"
+  type: "house"
+  tagline: "Furnished rooms and shared space for founders living in San Francisco"
+  url: "https://joinaccelr8.com"
+  access: "apply"
+  cost: "paid"
+  liveIn: true
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+
+- name: "AGI House SF"
+  type: "house"
+  tagline: "AI residency and hackathon house in San Francisco"
+  url: "https://agihouse.ai"
+  access: "apply"
+  liveIn: true
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        area: "Twin Peaks",
+        lat: 37.754,
+        lng: -122.448,
+      }
+
+- name: "Akiya Collective"
+  type: "house"
+  tagline: "Non-profit turning empty Japanese houses into residencies and a makerspace"
+  url: "https://www.akiyacollective.org"
+  liveIn: true
+  checked: "2026-12-25"
+  locations:
+    - { city: "Komoro", country: "Japan", lat: 36.3275, lng: 138.4258 }
+
+- name: "Casa212"
+  type: "house"
+  tagline: "Twelve-week live-in programme in Caracas that invests in six teams a cohort"
+  url: "https://casa212.com"
+  access: "apply"
+  cost: "equity"
+  costNote: "$150k per startup"
+  liveIn: true
+  checked: "2026-12-25"
+  locations:
+    - { city: "Caracas", country: "Venezuela", lat: 10.4806, lng: -66.9036 }
+
+- name: "Commons Hub"
+  type: "house"
+  tagline: "Shared guesthouse and event space in the Austrian Alps for hackers and artists"
+  url: "https://www.commons-hub.at"
+  access: "open"
+  cost: "paid"
+  liveIn: true
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Reichenau an der Rax",
+        country: "Austria",
+        lat: 47.699,
+        lng: 15.845,
+      }
+
+- name: "European Robotics House"
+  type: "house"
+  tagline: "Three-month Zurich residency for 15 robotics builders living together"
+  url: "https://luma.com/d3pjvggt"
+  access: "apply"
+  liveIn: true
+  focus: ["robotics", "hardware"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Zurich", country: "Switzerland", lat: 47.3769, lng: 8.5417 }
+
+- name: "Fontaine Founders"
+  type: "house"
+  tagline: "Non-profit San Francisco house for French founders on three-month stays"
+  url: "https://www.linkedin.com/company/fontaine-founders/"
+  access: "apply"
+  liveIn: true
+  unconfirmed: true
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        area: "Potrero Hill",
+        lat: 37.7605,
+        lng: -122.4009,
+      }
+
+- name: "Foundry Coliving"
+  type: "house"
+  tagline: "Group of founder houses with private rooms and weekly dinners"
+  url: "https://foundry.today"
+  access: "apply"
+  cost: "paid"
+  costNote: "Rooms from $1,990/month"
+  liveIn: true
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        area: "Mission District",
+        lat: 37.7599,
+        lng: -122.4148,
+      }
+
+- name: "FR8"
+  type: "house"
+  tagline: "Three-month live-in hardware residency near Helsinki for young builders"
+  url: "https://fr8.so"
+  access: "apply"
+  cost: "free"
+  costNote: "Housing, meals and flights covered; no equity"
+  liveIn: true
+  focus: ["hardware", "robotics", "students"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Espoo",
+        country: "Finland",
+        area: "Otaniemi",
+        lat: 60.1841,
+        lng: 24.8301,
+      }
+
+- name: "HackerHouse (Georgia Tech)"
+  type: "house"
+  tagline: "Student builder community with a shared house and round-the-clock workspace"
+  url: "https://hackerhousecampus.com"
+  access: "apply"
+  liveIn: true
+  focus: ["students", "ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Atlanta",
+        country: "United States",
+        area: "Midtown",
+        lat: 33.7756,
+        lng: -84.3963,
+      }
+
+- name: "Harvard St Commons"
+  type: "house"
+  tagline: "Community house in Cambridge for people working on their own projects"
+  url: "https://harvardst.co"
+  access: "apply"
+  liveIn: true
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Cambridge",
+        country: "United States",
+        lat: 42.3736,
+        lng: -71.1097,
+      }
+
+- name: "Haus"
+  type: "house"
+  tagline: "Live-in biotech houses with nearby lab access, including one for women"
+  url: "https://haus.fund"
+  access: "apply"
+  costNote: "Its fund backs some residents; residency price not published"
+  liveIn: true
+  focus: ["bio", "women"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+    - { city: "Kobe", country: "Japan", lat: 34.6901, lng: 135.1955 }
+
+- name: "HF0"
+  type: "house"
+  tagline: "Live-in residency in San Francisco for repeat technical founders"
+  url: "https://www.hf0.com"
+  access: "apply"
+  costNote: "Terms not published"
+  liveIn: true
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        area: "Alamo Square",
+        lat: 37.7764,
+        lng: -122.4346,
+      }
+
+- name: "homebrew"
+  type: "house"
+  tagline: "New York clubhouse and home for people in science and technology"
+  url: "https://homebrew.nyc"
+  access: "apply"
+  costNote: "Membership free; live-in cost not published"
+  liveIn: true
+  unconfirmed: true
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "New York",
+        country: "United States",
+        area: "Two Bridges",
+        lat: 40.7112,
+        lng: -73.9967,
+      }
+
+- name: "Lift House"
+  type: "house"
+  tagline: "East London townhouse shared by six founders, for stays of a month or more"
+  url: "https://thelift.fyi"
+  access: "apply"
+  cost: "paid"
+  costNote: "Rent not published"
+  liveIn: true
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "London",
+        country: "United Kingdom",
+        area: "East London",
+        lat: 51.529,
+        lng: -0.055,
+      }
+
+- name: "Mission Control"
+  type: "house"
+  tagline: "Self-governed ten-bedroom community house in the Mission, running since 2013"
+  url: "https://www.missioncontrol.house"
+  access: "apply"
+  liveIn: true
+  unconfirmed: true
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        area: "Mission District",
+        lat: 37.7599,
+        lng: -122.4148,
+      }
+
+- name: "Network School"
+  type: "house"
+  tagline: "Residential campus for remote workers and founders, now in Astana"
+  url: "https://ns.com"
+  access: "apply"
+  cost: "paid"
+  costNote: "Room, food and gym included"
+  liveIn: true
+  focus: ["crypto", "ai"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Astana", country: "Kazakhstan", lat: 51.089, lng: 71.416 }
+
+- name: "nonce"
+  type: "house"
+  tagline: "Seoul cohousing and coworking community for start-up and blockchain builders"
+  url: "https://nonce.community"
+  access: "apply"
+  liveIn: true
+  focus: ["crypto"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Seoul",
+        country: "South Korea",
+        area: "Gangnam",
+        lat: 37.4979,
+        lng: 127.0276,
+      }
+
+- name: "The Bridge"
+  type: "house"
+  tagline: "Eight-week live-in San Francisco residency for founders from outside the US"
+  url: "https://www.join-thebridge.com"
+  access: "apply"
+  cost: "equity"
+  costNote: "$250k for the best teams"
+  liveIn: true
+  focus: ["ai", "hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        area: "Mission District",
+        lat: 37.7599,
+        lng: -122.4148,
+      }
+
+- name: "The Residency"
+  type: "house"
+  tagline: "Network of live-in houses running three-month residencies for young builders"
+  url: "https://www.livetheresidency.com"
+  access: "apply"
+  cost: "paid"
+  costNote: "From about $2,000/month; some tracks funded or for equity"
+  liveIn: true
+  focus: ["ai", "robotics", "bio", "hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+    - { city: "New York", country: "United States", lat: 40.7128, lng: -74.006 }
+    - {
+        city: "Berkeley",
+        country: "United States",
+        lat: 37.8715,
+        lng: -122.273,
+      }
+    - { city: "Vancouver", country: "Canada", lat: 49.2827, lng: -123.1207 }
+    - { city: "Berlin", country: "Germany", lat: 52.52, lng: 13.405 }
+    - { city: "Vienna", country: "Austria", lat: 48.2082, lng: 16.3738 }
+    - { city: "Hyderabad", country: "India", lat: 17.385, lng: 78.4867 }
+
+- name: "The Residency Bangalore"
+  type: "house"
+  tagline: "Live-in house with 30-day builder and 50-day founder tracks"
+  url: "https://www.residencyblr.com"
+  access: "apply"
+  costNote: "Founders track fully funded; builders track price not published"
+  liveIn: true
+  focus: ["ai", "hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Bangalore",
+        country: "India",
+        area: "Koramangala",
+        lat: 12.9352,
+        lng: 77.6245,
+      }
+
+- name: "Vibe House SF"
+  type: "house"
+  tagline: "House for experienced founders, with short stays and Friday gatherings"
+  url: "https://www.sfvibehouse.com"
+  cost: "paid"
+  costNote: "Rate not published; stays up to two weeks"
+  liveIn: true
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        area: "West Portal",
+        lat: 37.7407,
+        lng: -122.4656,
+      }
+
+- name: "ZuCity Japan"
+  type: "house"
+  tagline: "Houses and shared workspace in rural Nagano for builders and visitors"
+  url: "https://zucity.org"
+  access: "open"
+  cost: "paid"
+  costNote: "Day passes and longer stays"
+  liveIn: true
+  focus: ["crypto"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Komoro", country: "Japan", lat: 36.3275, lng: 138.4258 }
+
+- name: "ZuKaş City"
+  type: "house"
+  tagline: "Live-in community on the Turkish coast for public goods and open tech builders"
+  url: "https://zukas.city"
+  access: "open"
+  liveIn: true
+  focus: ["crypto", "ai"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Kaş", country: "Türkiye", lat: 36.2018, lng: 29.6377 }
+
+- name: "Ârc"
+  type: "house"
+  tagline: "Beachside base in Sri Lanka where founders and engineers live and work"
+  url: "https://www.thearccity.com"
+  access: "apply"
+  cost: "paid"
+  costNote: "$295/month to work; from $995/month with a room"
+  liveIn: true
+  focus: ["crypto"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Mirissa", country: "Sri Lanka", lat: 5.9483, lng: 80.4716 }
+
+- name: "1871"
+  type: "hub"
+  tagline: "Membership hub linking Chicago founders with mentors and corporates"
+  url: "https://1871.com"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Chicago",
+        country: "United States",
+        area: "West Loop",
+        lat: 41.8841,
+        lng: -87.6394,
+      }
+
+- name: "BeCentral"
+  type: "hub"
+  tagline: "Digital campus above Brussels Central station with schools and desks"
+  url: "https://www.becentral.org"
+  cost: "paid"
+  costNote: "Co-working €129 a month"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Brussels", country: "Belgium", lat: 50.8456, lng: 4.3575 }
+
+- name: "Beirut Digital District"
+  type: "hub"
+  tagline: "Cluster of offices and co-working for Lebanese tech firms"
+  url: "https://beirutdigitaldistrict.com"
+  cost: "paid"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Beirut",
+        country: "Lebanon",
+        area: "Bachoura",
+        lat: 33.8892,
+        lng: 35.5026,
+      }
+
+- name: "Bitcoin Park"
+  type: "hub"
+  tagline: "Bitcoin campus with members, meetups and events in two cities"
+  url: "https://bitcoinpark.com"
+  access: "apply"
+  costNote: "Monthly meetups are free"
+  focus: ["crypto"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Nashville",
+        country: "United States",
+        lat: 36.1623,
+        lng: -86.7743,
+      }
+    - { city: "Austin", country: "United States", lat: 30.2649, lng: -97.7474 }
+
+- name: "BLOCK71"
+  type: "hub"
+  tagline: "NUS-run startup spaces linking Singapore with Asia and the US"
+  url: "https://nusx.edu.sg/startups/b71"
+  access: "apply"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Singapore",
+        country: "Singapore",
+        area: "one-north",
+        lat: 1.2968,
+        lng: 103.7865,
+      }
+    - { city: "Chongqing", country: "China", lat: 29.563, lng: 106.5516 }
+    - { city: "Suzhou", country: "China", lat: 31.3111, lng: 120.6213 }
+    - { city: "Guangzhou", country: "China", lat: 23.1288, lng: 113.259 }
+    - { city: "Tokyo", country: "Japan", lat: 35.6769, lng: 139.7639 }
+    - { city: "Nagoya", country: "Japan", lat: 35.1528, lng: 136.9185 }
+    - { city: "Jakarta", country: "Indonesia", lat: -6.1754, lng: 106.8272 }
+    - { city: "Bandung", country: "Indonesia", lat: -6.9218, lng: 107.6071 }
+    - { city: "Yogyakarta", country: "Indonesia", lat: -7.7953, lng: 110.3673 }
+
+- name: "CcHUB"
+  type: "hub"
+  tagline: "Innovation centre in Yaba backing African tech ventures"
+  url: "https://cchub.africa"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Lagos",
+        country: "Nigeria",
+        area: "Yaba",
+        lat: 6.5042,
+        lng: 3.3779,
+      }
+
+- name: "Centro de Innovación UC"
+  type: "hub"
+  tagline: "University innovation centre in Santiago with startup programmes"
+  url: "https://centrodeinnovacion.uc.cl"
+  focus: ["climate", "students"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Santiago",
+        country: "Chile",
+        area: "San Joaquín",
+        lat: -33.4977,
+        lng: -70.6153,
+      }
+
+- name: "Cicada Innovations"
+  type: "hub"
+  tagline: "Deep-tech incubator with labs in former Sydney rail workshops"
+  url: "https://www.cicadainnovations.com"
+  access: "apply"
+  focus: ["bio", "hardware", "climate"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Sydney",
+        country: "Australia",
+        area: "Eveleigh",
+        lat: -33.894,
+        lng: 151.1972,
+      }
+
+- name: "Communitech"
+  type: "hub"
+  tagline: "Founder support centre for Waterloo Region tech companies"
+  url: "https://communitech.ca"
+  checked: "2026-12-25"
+  locations:
+    - { city: "Kitchener", country: "Canada", lat: 43.451, lng: -80.4982 }
+
+- name: "Cubo Itaú"
+  type: "hub"
+  tagline: "Bank-founded São Paulo hub linking startups with large companies"
+  url: "https://cubo.itau"
+  access: "apply"
+  cost: "paid"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "São Paulo",
+        country: "Brazil",
+        area: "Vila Olímpia",
+        lat: -23.5967,
+        lng: -46.6866,
+      }
+
+- name: "Cyberport"
+  type: "hub"
+  tagline: "Government-owned digital tech campus with a funded incubator"
+  url: "https://www.cyberport.hk/en/"
+  access: "apply"
+  cost: "funded"
+  costNote: "Up to HK$500,000 over 24 months"
+  focus: ["ai", "crypto"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Hong Kong",
+        country: "Hong Kong",
+        area: "Telegraph Bay",
+        lat: 22.2608,
+        lng: 114.1302,
+      }
+
+- name: "dcamp"
+  type: "hub"
+  tagline: "Seoul startup foundation with workspace and equity investment"
+  url: "https://dcamp.kr/en"
+  access: "apply"
+  cost: "equity"
+  costNote: "Up to KRW 2bn, with up to 18 months of space"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Seoul",
+        country: "South Korea",
+        area: "Mapo",
+        lat: 37.5454,
+        lng: 126.9526,
+      }
+    - {
+        city: "Seoul",
+        country: "South Korea",
+        area: "Seolleung",
+        lat: 37.5048,
+        lng: 127.0505,
+      }
+
+- name: "DMZ"
+  type: "hub"
+  tagline: "Startup incubator at Toronto Metropolitan University"
+  url: "https://dmz.torontomu.ca"
+  access: "apply"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Toronto",
+        country: "Canada",
+        area: "Downtown",
+        lat: 43.6585,
+        lng: -79.3785,
+      }
+
+- name: "Dogpatch Labs"
+  type: "hub"
+  tagline: "Startup hub in the CHQ building in Dublin docklands"
+  url: "https://dogpatchlabs.com"
+  access: "apply"
+  unconfirmed: true
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Dublin",
+        country: "Ireland",
+        area: "Docklands",
+        lat: 53.3488,
+        lng: -6.2478,
+      }
+
+- name: "Encode Hub"
+  type: "hub"
+  tagline: "Shoreditch co-working and event space for AI and web3 developers"
+  url: "https://hub.encode.club"
+  cost: "paid"
+  focus: ["ai", "crypto"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "London",
+        country: "United Kingdom",
+        area: "Shoreditch",
+        lat: 51.5276,
+        lng: -0.0838,
+      }
+
+- name: "Epicenter"
+  type: "hub"
+  tagline: "Membership workspace and event houses for tech companies"
+  url: "https://www.weareepicenter.com"
+  cost: "paid"
+  costNote: "Stockholm from about SEK 3,750 a month"
+  checked: "2026-12-25"
+  locations:
+    - { city: "Stockholm", country: "Sweden", lat: 59.3342, lng: 18.0662 }
+    - { city: "Helsinki", country: "Finland", lat: 60.1666, lng: 24.9435 }
+    - { city: "Oslo", country: "Norway", lat: 59.9133, lng: 10.739 }
+    - { city: "Amsterdam", country: "Netherlands", lat: 52.3731, lng: 4.8925 }
+
+- name: "ETH Student Project House"
+  type: "hub"
+  tagline: "Makerspace and project space for ETH Zurich students"
+  url: "https://sph.ethz.ch"
+  cost: "free"
+  costNote: "For ETH students"
+  focus: ["students", "hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Zurich",
+        country: "Switzerland",
+        area: "Zentrum",
+        lat: 47.3817,
+        lng: 8.5445,
+      }
+    - {
+        city: "Zurich",
+        country: "Switzerland",
+        area: "Hönggerberg",
+        lat: 47.4083,
+        lng: 8.5102,
+      }
+
+- name: "Founders, Inc."
+  type: "hub"
+  tagline: "Waterfront campus and investor for early founders, strong on hardware"
+  url: "https://f.inc"
+  access: "apply"
+  cost: "equity"
+  costNote: "Up to $200k on Frontier I"
+  focus: ["hardware", "robotics", "ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        area: "Fort Mason",
+        lat: 37.8065,
+        lng: -122.4316,
+      }
+
+- name: "Frontier Tower"
+  type: "hub"
+  tagline: "Sixteen-floor tower with floors for AI, biotech, crypto and robotics"
+  url: "https://frontiertower.io"
+  access: "apply"
+  cost: "paid"
+  costNote: "$250 a month or $2,500 a year"
+  focus: ["ai", "bio", "crypto", "robotics"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        area: "Mid-Market",
+        lat: 37.7822,
+        lng: -122.41,
+      }
+
+- name: "Greentown Labs"
+  type: "hub"
+  tagline: "Climate-tech incubator with desks, labs and prototyping space"
+  url: "https://greentownlabs.com"
+  access: "apply"
+  cost: "paid"
+  costNote: "Houston desks from about $450 a month"
+  focus: ["climate", "hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Somerville",
+        country: "United States",
+        lat: 42.3814,
+        lng: -71.1036,
+      }
+    - {
+        city: "Houston",
+        country: "United States",
+        area: "Midtown",
+        lat: 29.7337,
+        lng: -95.3802,
+      }
+
+- name: "GridAKL"
+  type: "hub"
+  tagline: "Auckland waterfront co-working and event space for startups"
+  url: "https://gridakl.com"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Auckland",
+        country: "New Zealand",
+        area: "Wynyard Quarter",
+        lat: -36.8435,
+        lng: 174.757,
+      }
+
+- name: "Hackhouse Africa"
+  type: "hub"
+  tagline: "Nairobi workspace for builders, with a 12-week residency"
+  url: "https://www.hackhouse.africa"
+  cost: "paid"
+  costNote: "Day pass KES 1,000; KES 8,000/month"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Nairobi",
+        country: "Kenya",
+        area: "Lavington",
+        lat: -1.28,
+        lng: 36.77,
+      }
+
+- name: "Hub71"
+  type: "hub"
+  tagline: "Abu Dhabi tech ecosystem for startups that relocate a founder"
+  url: "https://www.hub71.com"
+  access: "apply"
+  focus: ["ai", "crypto", "climate"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Abu Dhabi",
+        country: "United Arab Emirates",
+        area: "Al Maryah Island",
+        lat: 24.5018,
+        lng: 54.3896,
+      }
+
+- name: "iHub"
+  type: "hub"
+  tagline: "Long-running Nairobi co-working and startup support space"
+  url: "https://ihub.co.ke"
+  access: "open"
+  cost: "paid"
+  costNote: "Day pass KES 2,000; desk KES 28,000 a month"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Nairobi",
+        country: "Kenya",
+        area: "Lavington",
+        lat: -1.2782,
+        lng: 36.7703,
+      }
+
+- name: "Innovation City Cape Town"
+  type: "hub"
+  tagline: "Members club and workspace for Cape Town founders and corporates"
+  url: "https://www.innovationcity.co.za"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Cape Town",
+        country: "South Africa",
+        area: "Gardens",
+        lat: -33.9328,
+        lng: 18.4097,
+      }
+
+- name: "LaunchLab"
+  type: "hub"
+  tagline: "Stellenbosch University incubator with co-working space"
+  url: "https://www.launchlab.co.za"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Stellenbosch",
+        country: "South Africa",
+        lat: -33.9251,
+        lng: 18.8658,
+      }
+
+- name: "Level39"
+  type: "hub"
+  tagline: "Canary Wharf workspace for fintech and cyber security companies"
+  url: "https://level39.co"
+  cost: "paid"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "London",
+        country: "United Kingdom",
+        area: "Canary Wharf",
+        lat: 51.5049,
+        lng: -0.0195,
+      }
+
+- name: "LIFT99"
+  type: "hub"
+  tagline: "Founder co-working community in the Telliskivi quarter"
+  url: "https://lift99.co"
+  cost: "paid"
+  costNote: "€175 to €285 a month; day pass €28.50"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Tallinn",
+        country: "Estonia",
+        area: "Telliskivi",
+        lat: 59.4406,
+        lng: 24.7319,
+      }
+
+- name: "Lighthaven"
+  type: "hub"
+  tagline: "Residential conference campus for writers, forecasters and AI researchers"
+  url: "https://lighthaven.space"
+  cost: "paid"
+  costNote: "Lodging $100 to $250 per person a day"
+  liveIn: true
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Berkeley",
+        country: "United States",
+        lat: 37.8599,
+        lng: -122.2596,
+      }
+
+- name: "London Initiative for Safe AI"
+  type: "hub"
+  tagline: "Office and events for AI safety researchers and organisations"
+  url: "https://www.safeai.org.uk"
+  access: "apply"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "London",
+        country: "United Kingdom",
+        area: "Shoreditch",
+        lat: 51.5228,
+        lng: -0.0821,
+      }
+
+- name: "Maria 01"
+  type: "hub"
+  tagline: "Startup campus in a former hospital in central Helsinki"
+  url: "https://maria.io"
+  access: "apply"
+  cost: "paid"
+  costNote: "€50 to €150 a month"
+  checked: "2026-12-25"
+  locations:
+    - { city: "Helsinki", country: "Finland", lat: 60.167, lng: 24.9217 }
+
+- name: "MaRS Discovery District"
+  type: "hub"
+  tagline: "Large innovation centre for health, climate and software ventures"
+  url: "https://www.marsdd.com"
+  focus: ["bio", "climate"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Toronto",
+        country: "Canada",
+        area: "Discovery District",
+        lat: 43.6599,
+        lng: -79.3881,
+      }
+
+- name: "Merantix AI Campus"
+  type: "hub"
+  tagline: "Shared campus for AI startups, researchers and investors"
+  url: "https://www.merantix-aicampus.com"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Berlin",
+        country: "Germany",
+        area: "Gesundbrunnen",
+        lat: 52.5394,
+        lng: 13.3838,
+      }
+
+- name: "mHUB"
+  type: "hub"
+  tagline: "Hardware innovation centre with prototyping labs and accelerators"
+  url: "https://mhub.org"
+  access: "apply"
+  focus: ["hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Chicago",
+        country: "United States",
+        area: "Near West Side",
+        lat: 41.8865,
+        lng: -87.6676,
+      }
+
+- name: "Mox"
+  type: "hub"
+  tagline: "Co-working and event space for AI safety, startups and charities"
+  url: "https://moxsf.com"
+  access: "apply"
+  cost: "paid"
+  costNote: "Day passes also sold"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        area: "Mission",
+        lat: 37.7708,
+        lng: -122.42,
+      }
+
+- name: "Munich Urban Colab"
+  type: "hub"
+  tagline: "City and UnternehmerTUM building with co-working and a makerspace"
+  url: "https://www.munich-urban-colab.de"
+  focus: ["hardware", "climate"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Munich", country: "Germany", lat: 48.1572, lng: 11.5513 }
+
+- name: "Newlab"
+  type: "hub"
+  tagline: "Workspace, labs and pilot sites for hardware and climate startups"
+  url: "https://www.newlab.com"
+  focus: ["hardware", "climate", "robotics"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "New York",
+        country: "United States",
+        area: "Brooklyn Navy Yard",
+        lat: 40.6993,
+        lng: -73.9756,
+      }
+    - {
+        city: "Detroit",
+        country: "United States",
+        area: "Michigan Central",
+        lat: 42.3287,
+        lng: -83.0778,
+      }
+    - {
+        city: "New Orleans",
+        country: "United States",
+        lat: 29.9575,
+        lng: -90.0629,
+      }
+    - { city: "Riyadh", country: "Saudi Arabia", lat: 24.6389, lng: 46.716 }
+
+- name: "Newspeak House"
+  type: "hub"
+  tagline: "Residential college and event space for politics and technology"
+  url: "https://newspeak.house"
+  access: "apply"
+  liveIn: true
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "London",
+        country: "United Kingdom",
+        area: "Bethnal Green",
+        lat: 51.5253,
+        lng: -0.0712,
+      }
+
+- name: "Norrsken House"
+  type: "hub"
+  tagline: "Co-working houses for founders working on social and climate problems"
+  url: "https://www.norrsken.org"
+  access: "apply"
+  cost: "paid"
+  costNote: "Stockholm from SEK 2,600 a month; Brussels day pass €35"
+  focus: ["climate"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Stockholm", country: "Sweden", lat: 59.3412, lng: 18.0646 }
+    - {
+        city: "Barcelona",
+        country: "Spain",
+        area: "Barceloneta",
+        lat: 41.3691,
+        lng: 2.1889,
+      }
+    - { city: "Brussels", country: "Belgium", lat: 50.843, lng: 4.3687 }
+    - { city: "Kigali", country: "Rwanda", lat: -1.9511, lng: 30.06 }
+
+- name: "Plexal"
+  type: "hub"
+  tagline: "Innovation centre and workspace on the Olympic Park"
+  url: "https://www.plexal.com"
+  cost: "paid"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "London",
+        country: "United Kingdom",
+        area: "Stratford",
+        lat: 51.548,
+        lng: -0.0236,
+      }
+    - {
+        city: "London",
+        country: "United Kingdom",
+        area: "Shoreditch",
+        lat: 51.5267,
+        lng: -0.0799,
+      }
+
+- name: "Presidio Bitcoin"
+  type: "hub"
+  tagline: "Co-working and event space for people building on Bitcoin"
+  url: "https://www.presidiobitcoin.org"
+  focus: ["crypto"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        area: "Presidio",
+        lat: 37.7996,
+        lng: -122.4567,
+      }
+
+- name: "Ruta N"
+  type: "hub"
+  tagline: "Medellín innovation centre with startup programmes and workspace"
+  url: "https://rutanmedellin.org"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Medellín",
+        country: "Colombia",
+        area: "Aranjuez",
+        lat: 6.2651,
+        lng: -75.5668,
+      }
+
+- name: "SHACK15"
+  type: "hub"
+  tagline: "Members' club and workspace for founders in the Ferry Building"
+  url: "https://www.shack15.com"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        area: "Embarcadero",
+        lat: 37.7955,
+        lng: -122.3935,
+      }
+
+- name: "SHIBUYA QWS"
+  type: "hub"
+  tagline: "Project space above Shibuya station for people exploring a question"
+  url: "https://shibuya-qws.com/en"
+  access: "apply"
+  cost: "paid"
+  costNote: "JPY 11,000 to register, then from JPY 16,500 a month"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Tokyo",
+        country: "Japan",
+        area: "Shibuya",
+        lat: 35.6584,
+        lng: 139.7022,
+      }
+
+- name: "STATION Ai"
+  type: "hub"
+  tagline: "Open innovation campus in Nagoya run by a SoftBank company"
+  url: "https://stationai.co.jp/en"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Nagoya",
+        country: "Japan",
+        area: "Tsurumai",
+        lat: 35.1528,
+        lng: 136.9185,
+      }
+
+- name: "Station Austin"
+  type: "hub"
+  tagline: "Downtown founder centre for Austin, run with Capital Factory"
+  url: "https://stationaustin.org"
+  access: "open"
+  checked: "2026-12-25"
+  locations:
+    - { city: "Austin", country: "United States", lat: 30.2649, lng: -97.7474 }
+
+- name: "STATION F"
+  type: "hub"
+  tagline: "Startup campus in a former rail depot, with over 30 programmes"
+  url: "https://stationf.co"
+  access: "apply"
+  cost: "paid"
+  costNote: "In-house programme from €259 per desk a month"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Paris",
+        country: "France",
+        area: "13th arrondissement",
+        lat: 48.8341,
+        lng: 2.3712,
+      }
+
+- name: "Stone & Chalk"
+  type: "hub"
+  tagline: "Non-profit startup hubs with desks and residency programmes"
+  url: "https://www.stoneandchalk.com.au"
+  access: "apply"
+  cost: "paid"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Sydney",
+        country: "Australia",
+        area: "Tech Central",
+        lat: -33.8802,
+        lng: 151.2064,
+      }
+    - { city: "Melbourne", country: "Australia", lat: -37.8142, lng: 144.9632 }
+    - { city: "Adelaide", country: "Australia", lat: -34.9282, lng: 138.5999 }
+
+- name: "Sustainable Ventures"
+  type: "hub"
+  tagline: "Workspace and support for climate startups"
+  url: "https://www.sustainableventures.co.uk"
+  cost: "paid"
+  focus: ["climate"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "London",
+        country: "United Kingdom",
+        area: "South Bank",
+        lat: 51.502,
+        lng: -0.1187,
+      }
+    - {
+        city: "Manchester",
+        country: "United Kingdom",
+        lat: 53.4749,
+        lng: -2.2336,
+      }
+
+- name: "T-Hub"
+  type: "hub"
+  tagline: "Large state-backed startup campus in Hyderabad"
+  url: "https://www.t-hub.co"
+  access: "apply"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Hyderabad",
+        country: "India",
+        area: "Madhapur",
+        lat: 17.4342,
+        lng: 78.3793,
+      }
+
+- name: "Taiwan Tech Arena"
+  type: "hub"
+  tagline: "Government-backed base for deep-tech startups and foreign founders"
+  url: "https://www.taiwanarena.tech/en/"
+  access: "apply"
+  focus: ["hardware", "ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Taipei",
+        country: "Taiwan",
+        area: "Taipei Arena",
+        lat: 25.0507,
+        lng: 121.5501,
+      }
+    - { city: "Tainan", country: "Taiwan", lat: 22.9912, lng: 120.185 }
+
+- name: "Technopark Morocco"
+  type: "hub"
+  tagline: "State-backed network of startup buildings across five cities"
+  url: "https://www.technopark.ma"
+  access: "apply"
+  checked: "2026-12-25"
+  locations:
+    - { city: "Casablanca", country: "Morocco", lat: 33.5429, lng: -7.6405 }
+    - { city: "Rabat", country: "Morocco", lat: 34.0197, lng: -6.8345 }
+    - { city: "Tangier", country: "Morocco", lat: 35.7695, lng: -5.8045 }
+    - { city: "Agadir", country: "Morocco", lat: 30.4205, lng: -9.5839 }
+    - { city: "Essaouira", country: "Morocco", lat: 31.5118, lng: -9.7621 }
+
+- name: "The Delta Campus"
+  type: "hub"
+  tagline: "Neukölln campus with desks, studios and builder events"
+  url: "https://www.thedelta.io"
+  cost: "paid"
+  costNote: "Co-working day €11.90"
+  focus: ["ai", "hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Berlin",
+        country: "Germany",
+        area: "Neukölln",
+        lat: 52.4798,
+        lng: 13.4394,
+      }
+
+- name: "The Engine"
+  type: "hub"
+  tagline: "Labs, workshops and offices for early hard-tech companies"
+  url: "https://engine.xyz"
+  access: "apply"
+  cost: "paid"
+  costNote: "Monthly residency fee"
+  focus: ["hardware", "bio", "climate"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Cambridge",
+        country: "United States",
+        area: "Kendall Square",
+        lat: 42.3629,
+        lng: -71.0962,
+      }
+
+- name: "The Garage"
+  type: "hub"
+  tagline: "Startup district on the KACST campus in Riyadh"
+  url: "https://thegarage.sa"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Riyadh",
+        country: "Saudi Arabia",
+        area: "KACST campus",
+        lat: 24.7196,
+        lng: 46.6424,
+      }
+
+- name: "Tokyo Innovation Base"
+  type: "hub"
+  tagline: "Tokyo government startup base for events and prototyping"
+  url: "https://tib.metro.tokyo.lg.jp/en"
+  focus: ["students", "hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Tokyo",
+        country: "Japan",
+        area: "Marunouchi",
+        lat: 35.6756,
+        lng: 139.765,
+      }
+
+- name: "True Digital Park"
+  type: "hub"
+  tagline: "Bangkok tech campus with co-working, offices and events"
+  url: "https://www.truedigitalpark.com/en"
+  cost: "paid"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Bangkok",
+        country: "Thailand",
+        area: "Sukhumvit",
+        lat: 13.6856,
+        lng: 100.6113,
+      }
+
+- name: "Unicorn Factory Lisboa"
+  type: "hub"
+  tagline: "City-backed startup and scaleup programmes in the Beato district"
+  url: "https://unicornfactorylisboa.com"
+  access: "apply"
+  costNote: "Takes no equity"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Lisbon",
+        country: "Portugal",
+        area: "Beato",
+        lat: 38.7309,
+        lng: -9.1066,
+      }
+
+- name: "UNIT.City"
+  type: "hub"
+  tagline: "Innovation park for tech companies in a former motorcycle factory"
+  url: "https://unit.city/en/"
+  checked: "2026-12-25"
+  locations:
+    - { city: "Kyiv", country: "Ukraine", lat: 50.4675, lng: 30.4625 }
+
+- name: "Velocity"
+  type: "hub"
+  tagline: "University of Waterloo incubator with labs, desks and advisers"
+  url: "https://www.velocityincubator.com"
+  access: "apply"
+  cost: "free"
+  costNote: "No fees and no equity"
+  focus: ["hardware", "bio"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Kitchener", country: "Canada", lat: 43.4518, lng: -80.5013 }
+
+- name: "Volta"
+  type: "hub"
+  tagline: "Atlantic Canada AI founder hub with residency and co-working"
+  url: "https://voltaeffect.com"
+  access: "apply"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Halifax",
+        country: "Canada",
+        area: "Downtown",
+        lat: 44.6482,
+        lng: -63.5767,
+      }
+
+- name: "YES!Delft"
+  type: "hub"
+  tagline: "Deep-tech incubator beside the TU Delft campus"
+  url: "https://yesdelft.com"
+  access: "apply"
+  costNote: "Takes no equity"
+  focus: ["hardware", "robotics", "climate"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Delft", country: "Netherlands", lat: 51.9934, lng: 4.3866 }
+
+- name: "1517 Medici Project"
+  type: "programme"
+  tagline: "Small grants for students and people without degrees"
+  url: "https://www.1517fund.com/medici"
+  access: "apply"
+  cost: "funded"
+  costNote: "Grants from $1k; not an investment"
+  remote: true
+  focus: ["students"]
+  checked: "2026-12-25"
+
+- name: "500 Fellowship"
+  type: "programme"
+  tagline: "Four-month in-person programme for early founders, run by 500 Global"
+  url: "https://500.co"
+  access: "apply"
+  cost: "equity"
+  costNote: "Up to $50k at first, up to $1M more later; stake not published"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+
+- name: "5050"
+  type: "programme"
+  tagline: "Twelve-week programme for scientists and engineers starting companies"
+  url: "https://fiftyyears.com"
+  access: "apply"
+  cost: "free"
+  costNote: "Free, no equity; event travel and lodging covered"
+  remote: true
+  focus: ["bio", "hardware", "climate"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+    - { city: "Boston", country: "United States", lat: 42.3601, lng: -71.0589 }
+    - { city: "London", country: "United Kingdom", lat: 51.5074, lng: -0.1278 }
+
+- name: "a16z speedrun"
+  type: "programme"
+  tagline: "Twelve-week accelerator for early-stage startups"
+  url: "https://speedrun.a16z.com"
+  access: "apply"
+  cost: "equity"
+  costNote: "Up to $1M: $500k for 10%, then up to $500k in the next round"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+
+- name: "a16z speedrun Alpha Fellowship"
+  type: "programme"
+  tagline: "Investment and support for technical students and recent graduates"
+  url: "https://speedrun.a16z.com/alpha"
+  access: "apply"
+  cost: "equity"
+  costNote: "Up to $250k investment"
+  focus: ["students", "ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+
+- name: "Accel Atoms"
+  type: "programme"
+  tagline: "Pre-seed programme for Indian and Indian-origin founders"
+  url: "https://atoms.accel.com"
+  access: "apply"
+  cost: "equity"
+  costNote: "Up to $2M by equity or convertible note"
+  remote: true
+  focus: ["ai"]
+  checked: "2026-12-25"
+
+- name: "Activate Fellowship"
+  type: "programme"
+  tagline: "Two-year fellowship for scientists starting hard tech companies"
+  url: "https://activate.org"
+  access: "apply"
+  cost: "funded"
+  costNote: "More than $300k over two years, no equity"
+  remote: true
+  focus: ["hardware", "bio", "climate"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Berkeley",
+        country: "United States",
+        lat: 37.8715,
+        lng: -122.273,
+      }
+    - { city: "Boston", country: "United States", lat: 42.3601, lng: -71.0589 }
+    - { city: "Houston", country: "United States", lat: 29.7604, lng: -95.3698 }
+    - { city: "New York", country: "United States", lat: 40.7128, lng: -74.006 }
+
+- name: "Afore Founders in Residence"
+  type: "programme"
+  tagline: "Pre-seed programme for founders at the idea stage"
+  url: "https://www.afore.vc"
+  access: "apply"
+  cost: "equity"
+  costNote: "Terms not published"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+
+- name: "AI Grant"
+  type: "programme"
+  tagline: "Accelerator for startups building AI products"
+  url: "https://aigrant.com"
+  access: "apply"
+  cost: "equity"
+  costNote: "$250k on an uncapped SAFE"
+  unconfirmed: true
+  focus: ["ai"]
+  checked: "2026-12-25"
+
+- name: "Alliance"
+  type: "programme"
+  tagline: "Ten-week accelerator for crypto and frontier tech startups"
+  url: "https://alliance.xyz"
+  access: "apply"
+  cost: "equity"
+  costNote: "$150k for 6% by SAFE with a token side letter"
+  focus: ["crypto", "ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "New York",
+        country: "United States",
+        area: "SoHo",
+        lat: 40.7233,
+        lng: -74.003,
+      }
+
+- name: "Antler"
+  type: "programme"
+  tagline: "Residencies that help founders find a team and raise a first cheque"
+  url: "https://www.antler.co"
+  access: "apply"
+  cost: "equity"
+  costNote: "Varies by city. UK: £125k for 8.5% plus £85k note, less £40k fee"
+  checked: "2026-12-25"
+  locations:
+    - { city: "Austin", country: "United States", lat: 30.2672, lng: -97.7431 }
+    - { city: "New York", country: "United States", lat: 40.7128, lng: -74.006 }
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+    - { city: "Toronto", country: "Canada", lat: 43.6532, lng: -79.3832 }
+    - { city: "São Paulo", country: "Brazil", lat: -23.5505, lng: -46.6333 }
+    - { city: "London", country: "United Kingdom", lat: 51.5074, lng: -0.1278 }
+    - { city: "Berlin", country: "Germany", lat: 52.52, lng: 13.405 }
+    - { city: "Stockholm", country: "Sweden", lat: 59.3293, lng: 18.0686 }
+    - { city: "Bangalore", country: "India", lat: 12.9716, lng: 77.5946 }
+    - { city: "Sydney", country: "Australia", lat: -33.8688, lng: 151.2093 }
+    - { city: "Singapore", country: "Singapore", lat: 1.3521, lng: 103.8198 }
+    - { city: "Nairobi", country: "Kenya", lat: -1.2921, lng: 36.8219 }
+
+- name: "AppWorks Accelerator"
+  type: "programme"
+  tagline: "Three-month accelerator for startups in Taiwan and Southeast Asia"
+  url: "https://appworks.tw"
+  access: "apply"
+  cost: "free"
+  costNote: "Free, takes no equity or tokens"
+  focus: ["ai", "crypto", "hardware"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Taipei", country: "Taiwan", lat: 25.033, lng: 121.5654 }
+
+- name: "ARIA"
+  type: "programme"
+  tagline: "UK agency funding ambitious research, including small seed projects"
+  url: "https://aria.org.uk"
+  access: "apply"
+  cost: "funded"
+  costNote: "Opportunity seeds up to an initial £500k"
+  focus: ["ai", "bio", "climate", "robotics"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "London", country: "United Kingdom", lat: 51.5074, lng: -0.1278 }
+
+- name: "Astera Residency"
+  type: "programme"
+  tagline: "Salaried residency for open science and technology projects"
+  url: "https://astera.org"
+  access: "apply"
+  cost: "funded"
+  costNote: "$125k to $250k salary for 12 to 18 months"
+  focus: ["bio", "ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Emeryville",
+        country: "United States",
+        lat: 37.8313,
+        lng: -122.2852,
+      }
+
+- name: "Basis Fellowship"
+  type: "programme"
+  tagline: "No-strings grants for people pursuing their own projects"
+  url: "https://basisfellowship.org"
+  access: "apply"
+  cost: "funded"
+  costNote: "$50k fellowship, plus $1k and $3k awards"
+  remote: true
+  checked: "2026-12-25"
+
+- name: "Betaworks Camp"
+  type: "programme"
+  tagline: "Twelve-week themed residency for early AI startups"
+  url: "https://www.betaworks.com/camp"
+  access: "apply"
+  cost: "equity"
+  costNote: "Up to $500k: uncapped SAFEs plus 5% common stock"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "New York",
+        country: "United States",
+        area: "Meatpacking District",
+        lat: 40.741,
+        lng: -74.0076,
+      }
+
+- name: "Cansbridge Fellowship"
+  type: "programme"
+  tagline: "Sends Canadian students to work in Asia for a summer"
+  url: "https://cansbridgefellowship.com"
+  access: "apply"
+  cost: "funded"
+  costNote: "$10k per fellow"
+  focus: ["students"]
+  checked: "2026-12-25"
+
+- name: "Carbon13 Venture Builder"
+  type: "programme"
+  tagline: "Five-month programme for starting a climate company"
+  url: "https://carbonthirteen.com"
+  access: "apply"
+  cost: "equity"
+  costNote: "No fee or stipend; invests in selected teams, terms not published"
+  focus: ["climate"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Cambridge",
+        country: "United Kingdom",
+        lat: 52.2053,
+        lng: 0.1218,
+      }
+    - { city: "Amsterdam", country: "Netherlands", lat: 52.3676, lng: 4.9041 }
+    - { city: "Berlin", country: "Germany", lat: 52.52, lng: 13.405 }
+
+- name: "Colosseum"
+  type: "programme"
+  tagline: "Online crypto hackathons that feed a twelve-week accelerator"
+  url: "https://colosseum.com"
+  access: "apply"
+  cost: "equity"
+  costNote: "Accelerator invests $250k by SAFE and token warrant, or STAMP"
+  remote: true
+  focus: ["crypto"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+
+- name: "Conception X"
+  type: "programme"
+  tagline: "Nine-month startup programme for PhD researchers in the UK and Europe"
+  url: "https://www.conceptionx.org"
+  access: "apply"
+  cost: "free"
+  costNote: "Free, no equity to join; optional investment for top teams"
+  remote: true
+  focus: ["students", "bio", "ai"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "London", country: "United Kingdom", lat: 51.5074, lng: -0.1278 }
+
+- name: "Conviction Embed"
+  type: "programme"
+  tagline: "Programme and investment for early AI startups"
+  url: "https://embed.conviction.com"
+  access: "apply"
+  cost: "equity"
+  costNote: "$250k on an uncapped MFN SAFE, no discount"
+  remote: true
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+
+- name: "Creative Destruction Lab"
+  type: "programme"
+  tagline: "Mentoring programme for science and technology startups"
+  url: "https://creativedestructionlab.com"
+  access: "apply"
+  focus: ["ai", "bio", "climate", "robotics", "crypto"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Berlin", country: "Germany", lat: 52.52, lng: 13.405 }
+    - { city: "Calgary", country: "Canada", lat: 51.0447, lng: -114.0719 }
+    - { city: "Halifax", country: "Canada", lat: 44.6488, lng: -63.5752 }
+    - { city: "London", country: "United Kingdom", lat: 51.5074, lng: -0.1278 }
+    - { city: "Melbourne", country: "Australia", lat: -37.8136, lng: 144.9631 }
+    - { city: "Milan", country: "Italy", lat: 45.4642, lng: 9.19 }
+    - { city: "Montreal", country: "Canada", lat: 45.5019, lng: -73.5674 }
+    - { city: "Paris", country: "France", lat: 48.8342, lng: 2.3708 }
+    - {
+        city: "Seattle",
+        country: "United States",
+        lat: 47.6062,
+        lng: -122.3321,
+      }
+    - { city: "Toronto", country: "Canada", lat: 43.6532, lng: -79.3832 }
+    - { city: "Vancouver", country: "Canada", lat: 49.2827, lng: -123.1207 }
+
+- name: "Creator Fund Student Programme"
+  type: "programme"
+  tagline: "Trains European students, mainly PhDs, in deep tech venture investing"
+  url: "https://thecreatorfund.com"
+  access: "apply"
+  remote: true
+  focus: ["students", "bio", "ai", "robotics"]
+  checked: "2026-12-25"
+
+- name: "Dorm Room Fund"
+  type: "programme"
+  tagline: "First investment for student and recent graduate founders in the US"
+  url: "https://dormroomfund.com"
+  access: "apply"
+  cost: "equity"
+  costNote: "Cheque size not confirmed"
+  remote: true
+  focus: ["students"]
+  checked: "2026-12-25"
+
+- name: "Emergent Ventures"
+  type: "programme"
+  tagline: "Grants for people anywhere with ambitious ideas, open from age 13"
+  url: "https://www.mercatus.org/emergent-ventures"
+  access: "apply"
+  cost: "funded"
+  costNote: "Grant size varies and is not published"
+  remote: true
+  focus: ["students"]
+  checked: "2026-12-25"
+
+- name: "Entrepreneurs First"
+  type: "programme"
+  tagline: "Full-time programme for finding a co-founder and starting a company"
+  url: "https://www.joinef.com"
+  access: "apply"
+  cost: "equity"
+  costNote: "Equity-free living grant first, then up to $250k for equity"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "London", country: "United Kingdom", lat: 51.5074, lng: -0.1278 }
+    - { city: "Bangalore", country: "India", lat: 12.9716, lng: 77.5946 }
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+
+- name: "EWOR Fellowship"
+  type: "programme"
+  tagline: "Online-first founder fellowship with regular in-person gatherings"
+  url: "https://www.ewor.com"
+  access: "apply"
+  cost: "equity"
+  costNote: "Ideation takes 3%; Traction invests up to €500k"
+  remote: true
+  checked: "2026-12-25"
+
+- name: "F/ai"
+  type: "programme"
+  tagline: "AI startup accelerator based at Station F"
+  url: "https://stationf.co"
+  access: "invite"
+  focus: ["ai", "robotics"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Paris",
+        country: "France",
+        area: "13e",
+        lat: 48.8342,
+        lng: 2.3708,
+      }
+
+- name: "Foresight Institute Grants"
+  type: "programme"
+  tagline: "Grants for work on AI for science and AI safety"
+  url: "https://foresight.org"
+  access: "apply"
+  cost: "funded"
+  costNote: "Amounts vary by call"
+  remote: true
+  focus: ["ai", "bio"]
+  checked: "2026-12-25"
+
+- name: "fullscale"
+  type: "programme"
+  tagline: "Three-month stipend fellowship for turning an idea into a company"
+  url: "https://fullscale.at"
+  access: "apply"
+  cost: "funded"
+  costNote: "€6k stipend per founder, no equity"
+  checked: "2026-12-25"
+  locations:
+    - { city: "Vienna", country: "Austria", lat: 48.2082, lng: 16.3738 }
+
+- name: "gener8tor"
+  type: "programme"
+  tagline: "Twelve-week accelerators for small cohorts across US cities"
+  url: "https://www.gener8tor.com"
+  access: "apply"
+  cost: "equity"
+  costNote: "$100k; the Wisconsin programme takes 7.5%"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Milwaukee",
+        country: "United States",
+        lat: 43.0389,
+        lng: -87.9065,
+      }
+    - { city: "Madison", country: "United States", lat: 43.0731, lng: -89.4012 }
+    - {
+        city: "Birmingham",
+        country: "United States",
+        lat: 33.5186,
+        lng: -86.8104,
+      }
+    - { city: "Atlanta", country: "United States", lat: 33.749, lng: -84.388 }
+    - { city: "Chicago", country: "United States", lat: 41.8781, lng: -87.6298 }
+    - { city: "Omaha", country: "United States", lat: 41.2565, lng: -95.9345 }
+    - {
+        city: "Modesto",
+        country: "United States",
+        lat: 37.6391,
+        lng: -120.9969,
+      }
+
+- name: "Google Summer of Code"
+  type: "programme"
+  tagline: "Online programme for newcomers contributing to open source"
+  url: "https://summerofcode.withgoogle.com"
+  access: "apply"
+  remote: true
+  focus: ["students"]
+  checked: "2026-12-25"
+
+- name: "gradCapital"
+  type: "programme"
+  tagline: "Grants and investment for students in India"
+  url: "https://www.gradcapital.in"
+  access: "apply"
+  cost: "equity"
+  costNote: "$60k to $300k investment; separate grants of $1k to $5k"
+  remote: true
+  focus: ["students"]
+  checked: "2026-12-25"
+
+- name: "Halcyon"
+  type: "programme"
+  tagline: "Accelerators for climate, health and social impact startups"
+  url: "https://halcyonaccelerator.org"
+  access: "apply"
+  remote: true
+  focus: ["climate", "bio"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Washington",
+        country: "United States",
+        lat: 38.9072,
+        lng: -77.0369,
+      }
+
+- name: "HAX"
+  type: "programme"
+  tagline: "Programme for hard tech startups with labs and engineers on site"
+  url: "https://hax.co"
+  access: "apply"
+  cost: "equity"
+  costNote: "$500k initial investment; stake not confirmed"
+  focus: ["hardware", "robotics", "climate"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Newark", country: "United States", lat: 40.7357, lng: -74.1724 }
+
+- name: "Inflection Grants"
+  type: "programme"
+  tagline: "Small grants for ambitious people under 25"
+  url: "https://www.inflectiongrants.com"
+  access: "apply"
+  cost: "funded"
+  costNote: "$2k"
+  remote: true
+  focus: ["students"]
+  checked: "2026-12-25"
+
+- name: "Interact Fellowship"
+  type: "programme"
+  tagline: "Fellowship of young technologists with two sponsored retreats a year"
+  url: "https://joininteract.com"
+  access: "apply"
+  cost: "free"
+  costNote: "Retreats are fully sponsored"
+  remote: true
+  checked: "2026-12-25"
+
+- name: "Iterative SF Fellowship"
+  type: "programme"
+  tagline: "Four weeks in San Francisco for founders, run by a Southeast Asia fund"
+  url: "https://www.iterative.vc"
+  access: "apply"
+  cost: "equity"
+  costNote: "$50k investment; stake not stated"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+
+- name: "Kleiner Perkins Fellows"
+  type: "programme"
+  tagline: "Places students in jobs at Kleiner Perkins portfolio companies"
+  url: "https://www.kleinerperkins.com/fellows/"
+  access: "apply"
+  focus: ["students"]
+  checked: "2026-12-25"
+
+- name: "LocalHost"
+  type: "programme"
+  tagline: "Bangalore lab giving young inventors workspace, housing and grants"
+  url: "https://www.localhosthq.com"
+  access: "apply"
+  costNote: "No equity to join; grants or investment decided case by case"
+  liveIn: true
+  focus: ["students", "hardware", "ai"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Bangalore", country: "India", lat: 12.9716, lng: 77.5946 }
+
+- name: "Lossfunk"
+  type: "programme"
+  tagline: "Six-week AI research residency in Bangalore, plus a paid fellowship"
+  url: "https://lossfunk.com"
+  access: "apply"
+  cost: "free"
+  costNote: "No fees or equity; separate six-month fellowship is paid"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Bangalore", country: "India", lat: 12.9716, lng: 77.5946 }
+
+- name: "Magnificent Grants"
+  type: "programme"
+  tagline: "Grants for people aged 25 or under with an ambitious project"
+  url: "https://www.magnificentgrants.com"
+  access: "apply"
+  cost: "funded"
+  costNote: "$10k or more, no equity"
+  remote: true
+  unconfirmed: true
+  focus: ["students"]
+  checked: "2026-12-25"
+
+- name: "MATS"
+  type: "programme"
+  tagline: "Twelve-week AI safety research fellowship with mentors"
+  url: "https://www.matsprogram.org"
+  access: "apply"
+  cost: "funded"
+  costNote: "$6,400 a month plus housing, meals, travel and compute"
+  liveIn: true
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Berkeley",
+        country: "United States",
+        lat: 37.8715,
+        lng: -122.273,
+      }
+    - { city: "London", country: "United Kingdom", lat: 51.5074, lng: -0.1278 }
+
+- name: "MEST Africa"
+  type: "programme"
+  tagline: "Funded residential training for African software founders"
+  url: "https://meltwater.org"
+  access: "apply"
+  cost: "equity"
+  costNote: "Training funded; up to $100k pre-seed"
+  liveIn: true
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Accra",
+        country: "Ghana",
+        area: "Osu",
+        lat: 5.5606,
+        lng: -0.1824,
+      }
+
+- name: "MLH Fellowship"
+  type: "programme"
+  tagline: "Twelve-week online programme contributing to open source projects"
+  url: "https://fellowship.mlh.com"
+  access: "apply"
+  cost: "funded"
+  costNote: "Educational stipend; amount not confirmed"
+  remote: true
+  focus: ["students"]
+  checked: "2026-12-25"
+
+- name: "Neo Residency"
+  type: "programme"
+  tagline: "Three-month residency for early startups and student builders"
+  url: "https://neo.com/residency"
+  access: "apply"
+  cost: "equity"
+  costNote: "Startups: $750k uncapped. Student projects: $40k grant, no equity"
+  focus: ["students", "ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+
+- name: "Neo Scholars"
+  type: "programme"
+  tagline: "Mentoring and community for computer science undergraduates"
+  url: "https://neo.com/scholars"
+  access: "apply"
+  remote: true
+  focus: ["students", "ai"]
+  checked: "2026-12-25"
+
+- name: "NEXT 36"
+  type: "programme"
+  tagline: "Eight-month founder programme for young Canadians"
+  url: "https://www.nextcanada.com"
+  access: "apply"
+  costNote: "No equity since September 2025; summer living costs not covered"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Toronto", country: "Canada", lat: 43.6532, lng: -79.3832 }
+
+- name: "NLnet"
+  type: "programme"
+  tagline: "Grants for open source and open internet technology"
+  url: "https://nlnet.nl"
+  access: "apply"
+  cost: "funded"
+  costNote: "Grant size not confirmed"
+  remote: true
+  focus: ["hardware"]
+  checked: "2026-12-25"
+
+- name: "Non-Trivial"
+  type: "programme"
+  tagline: "Online research programme for people aged 14 to 20"
+  url: "https://www.non-trivial.org"
+  access: "apply"
+  cost: "funded"
+  costNote: "No fees; $10k scholarships and project funding"
+  remote: true
+  focus: ["students"]
+  checked: "2026-12-25"
+
+- name: "O'Shaughnessy Fellowships"
+  type: "programme"
+  tagline: "One-year fellowship for independent researchers, builders and makers"
+  url: "https://www.osvfellowship.com"
+  access: "apply"
+  cost: "funded"
+  costNote: "Up to $100k for a year, no equity"
+  remote: true
+  checked: "2026-12-25"
+
+- name: "ODF"
+  type: "programme"
+  tagline: "One-week in-person fellowship for people starting a company"
+  url: "https://joinodf.com"
+  access: "apply"
+  costNote: "Takes no equity; fee not stated on the site"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+
+- name: "Outreachy"
+  type: "programme"
+  tagline: "Remote open source internships for underrepresented people"
+  url: "https://www.outreachy.org"
+  access: "apply"
+  cost: "funded"
+  costNote: "$7k stipend for three months"
+  remote: true
+  focus: ["women", "students"]
+  checked: "2026-12-25"
+
+- name: "Paradigm Fellowship"
+  type: "programme"
+  tagline: "Four-day retreat for early-career technical builders"
+  url: "https://www.paradigm.xyz"
+  access: "apply"
+  cost: "free"
+  costNote: "Travel, lodging and meals covered"
+  liveIn: true
+  focus: ["crypto", "ai", "robotics", "bio", "students"]
+  checked: "2026-12-25"
+
+- name: "PearX"
+  type: "programme"
+  tagline: "Twelve-week accelerator for pre-seed founders"
+  url: "https://pear.vc"
+  access: "apply"
+  cost: "equity"
+  costNote: "$500k to $2M; stake not published"
+  focus: ["ai", "bio"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+    - {
+        city: "Menlo Park",
+        country: "United States",
+        lat: 37.453,
+        lng: -122.1817,
+      }
+
+- name: "Pivotal Research Fellowship"
+  type: "programme"
+  tagline: "Fifteen-week research fellowship on AI safety and biosecurity"
+  url: "https://www.pivotal-research.org"
+  access: "apply"
+  cost: "funded"
+  costNote: "£15k to £18k stipend, plus travel and housing support"
+  focus: ["ai", "bio"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "London", country: "United Kingdom", lat: 51.5074, lng: -0.1278 }
+
+- name: "Project Europe"
+  type: "programme"
+  tagline: "Backs young technical founders building in Europe"
+  url: "https://www.projecteurope.co"
+  access: "apply"
+  cost: "equity"
+  costNote: "€200k for 6.66% per March 2025 press; not on the official site"
+  focus: ["students"]
+  checked: "2026-12-25"
+
+- name: "Prototype Fund"
+  type: "programme"
+  tagline: "German grants for open source software projects"
+  url: "https://www.prototypefund.de"
+  access: "apply"
+  cost: "funded"
+  costNote: "Grant size not confirmed"
+  remote: true
+  checked: "2026-12-25"
+
+- name: "Public Interest Lab (hackNY)"
+  type: "programme"
+  tagline: "Ten-week New York summer fellowship for students, with subsidised housing"
+  url: "https://hackny.org"
+  access: "apply"
+  costNote: "Housing subsidised"
+  liveIn: true
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "New York",
+        country: "United States",
+        lat: 40.7295,
+        lng: -73.9965,
+      }
+
+- name: "Recurse Center"
+  type: "programme"
+  tagline: "Self-directed programming retreat of 6 or 12 weeks"
+  url: "https://www.recurse.com"
+  access: "apply"
+  cost: "free"
+  costNote: "Free for everyone"
+  remote: true
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "New York",
+        country: "United States",
+        area: "Brooklyn",
+        lat: 40.6782,
+        lng: -73.9442,
+      }
+
+- name: "South Park Commons Founder Fellowship"
+  type: "programme"
+  tagline: "Fellowship for founders still working out what to build"
+  url: "https://www.southparkcommons.com"
+  access: "apply"
+  cost: "equity"
+  costNote: "$400k for 7% plus $600k in the next round. Membership is free"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+    - { city: "New York", country: "United States", lat: 40.7128, lng: -74.006 }
+    - { city: "Bangalore", country: "India", lat: 12.9716, lng: 77.5946 }
+
+- name: "Sovereign Tech Fellowship"
+  type: "programme"
+  tagline: "Pays maintainers of widely used open source software"
+  url: "https://www.sovereign.tech"
+  access: "apply"
+  cost: "funded"
+  costNote: "Contracts, or a German salaried post at €64k to €82k"
+  remote: true
+  checked: "2026-12-25"
+
+- name: "Start-Up Chile"
+  type: "programme"
+  tagline: "Public accelerator open to founders of any nationality"
+  url: "https://startupchile.org"
+  access: "apply"
+  cost: "funded"
+  costNote: "CLP 15M to 75M equity-free; founders co-fund 10% to 50%"
+  focus: ["women"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Santiago", country: "Chile", lat: -33.4489, lng: -70.6693 }
+
+- name: "Startmate Accelerator"
+  type: "programme"
+  tagline: "Australian accelerator, online first with three weeks in person"
+  url: "https://www.startmate.com"
+  access: "apply"
+  cost: "equity"
+  costNote: "A$120k for 8%"
+  remote: true
+  focus: ["climate"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Sydney",
+        country: "Australia",
+        area: "Surry Hills",
+        lat: -33.8861,
+        lng: 151.2111,
+      }
+    - {
+        city: "Melbourne",
+        country: "Australia",
+        area: "Cremorne",
+        lat: -37.829,
+        lng: 144.993,
+      }
+
+- name: "Surge"
+  type: "programme"
+  tagline: "Seed programme for startups, run by Peak XV"
+  url: "https://surge.peakxv.com"
+  access: "apply"
+  cost: "equity"
+  costNote: "$500k to $5M seed investment; stake not published"
+  focus: ["ai"]
+  checked: "2026-12-25"
+
+- name: "Techstars"
+  type: "programme"
+  tagline: "Thirteen-week accelerators run in cities and online"
+  url: "https://www.techstars.com"
+  access: "apply"
+  cost: "equity"
+  costNote: "$220k: $20k for 5% plus $200k uncapped SAFE; $120k in Asia-Pacific"
+  remote: true
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Baltimore",
+        country: "United States",
+        lat: 39.2904,
+        lng: -76.6122,
+      }
+    - { city: "Boston", country: "United States", lat: 42.3601, lng: -71.0589 }
+    - { city: "Boulder", country: "United States", lat: 40.015, lng: -105.2705 }
+    - { city: "Chicago", country: "United States", lat: 41.8781, lng: -87.6298 }
+    - {
+        city: "Columbus",
+        country: "United States",
+        lat: 39.9612,
+        lng: -82.9988,
+      }
+    - { city: "London", country: "United Kingdom", lat: 51.5074, lng: -0.1278 }
+    - {
+        city: "Los Angeles",
+        country: "United States",
+        lat: 34.0522,
+        lng: -118.2437,
+      }
+    - { city: "New York", country: "United States", lat: 40.7128, lng: -74.006 }
+    - { city: "Tokyo", country: "Japan", lat: 35.6762, lng: 139.6503 }
+
+- name: "Thiel Fellowship"
+  type: "programme"
+  tagline: "Two-year grant for people aged 22 or under who leave college to build"
+  url: "https://thielfellowship.org"
+  access: "apply"
+  cost: "funded"
+  costNote: "$250k over two years, no equity"
+  remote: true
+  focus: ["students"]
+  checked: "2026-12-25"
+
+- name: "TKS"
+  type: "programme"
+  tagline: "Ten-month weekend programme on emerging technology for ages 13 to 17"
+  url: "https://www.tks.world"
+  access: "apply"
+  cost: "paid"
+  costNote: "Tuition charged; need-based aid available"
+  remote: true
+  focus: ["students", "ai"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Calgary", country: "Canada", lat: 51.0447, lng: -114.0719 }
+    - { city: "New York", country: "United States", lat: 40.7128, lng: -74.006 }
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+    - { city: "Toronto", country: "Canada", lat: 43.6532, lng: -79.3832 }
+    - { city: "Vancouver", country: "Canada", lat: 49.2827, lng: -123.1207 }
+    - {
+        city: "Dubai",
+        country: "United Arab Emirates",
+        lat: 25.2048,
+        lng: 55.2708,
+      }
+    - {
+        city: "Seattle",
+        country: "United States",
+        lat: 47.6062,
+        lng: -122.3321,
+      }
+
+- name: "Tony Elumelu Foundation Programme"
+  type: "programme"
+  tagline: "Training and seed grants for entrepreneurs across Africa"
+  url: "https://www.tonyelumelufoundation.org"
+  access: "apply"
+  cost: "funded"
+  costNote: "$5k non-refundable seed capital"
+  remote: true
+  checked: "2026-12-25"
+
+- name: "Y Combinator"
+  type: "programme"
+  tagline: "Startup accelerator that invests the same standard deal in every company"
+  url: "https://www.ycombinator.com"
+  access: "apply"
+  cost: "equity"
+  costNote: "$500k: $125k for 7% plus $375k on an uncapped MFN SAFE"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+
+- name: "Z Fellows"
+  type: "programme"
+  tagline: "One-week founder programme, mostly online with a final day in person"
+  url: "https://www.zfellows.com"
+  access: "apply"
+  cost: "equity"
+  costNote: "Optional $10k at a $1B valuation cap; you can join without it"
+  remote: true
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+    - { city: "New York", country: "United States", lat: 40.7128, lng: -74.006 }
+
+- name: "Aaltoes"
+  type: "community"
+  tagline: "Student-run entrepreneurship society at Aalto University"
+  url: "https://aaltoes.com/"
+  access: "open"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Espoo",
+        country: "Finland",
+        area: "Otaniemi",
+        lat: 60.1883,
+        lng: 24.824,
+      }
+
+- name: "AI Builders"
+  type: "community"
+  tagline: "Hackathons and coding jams for AI developers in Asia and the Bay Area"
+  url: "https://www.theaibuilders.dev/"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Singapore", country: "Singapore", lat: 1.3667, lng: 103.8 }
+    - { city: "Tokyo", country: "Japan", lat: 35.6895, lng: 139.6917 }
+    - { city: "Seoul", country: "South Korea", lat: 37.566, lng: 126.9784 }
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+
+- name: "AI Tinkerers"
+  type: "community"
+  tagline: "City meetups where AI engineers demo working code, with no pitches"
+  url: "https://aitinkerers.org/"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "New York", country: "United States", lat: 40.7143, lng: -74.006 }
+    - { city: "London", country: "United Kingdom", lat: 51.5085, lng: -0.1257 }
+    - { city: "Paris", country: "France", lat: 48.8534, lng: 2.3488 }
+    - { city: "Munich", country: "Germany", lat: 48.1374, lng: 11.5755 }
+    - {
+        city: "Seattle",
+        country: "United States",
+        lat: 47.6062,
+        lng: -122.3321,
+      }
+    - { city: "Ottawa", country: "Canada", lat: 45.4112, lng: -75.6981 }
+    - { city: "Seoul", country: "South Korea", lat: 37.566, lng: 126.9784 }
+    - { city: "Austin", country: "United States", lat: 30.2672, lng: -97.7431 }
+    - { city: "Copenhagen", country: "Denmark", lat: 55.6759, lng: 12.5655 }
+    - { city: "Puebla", country: "Mexico", lat: 19.0478, lng: -98.2072 }
+    - {
+        city: "Columbus",
+        country: "United States",
+        lat: 39.9612,
+        lng: -82.9988,
+      }
+    - {
+        city: "Leicester",
+        country: "United Kingdom",
+        lat: 52.6386,
+        lng: -1.1317,
+      }
+
+- name: "Bond AI"
+  type: "community"
+  tagline: "Weekly guide to AI events, plus its own hackathons and chapter meetups"
+  url: "https://luma.com/bond-paris"
+  access: "open"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+    - { city: "New York", country: "United States", lat: 40.7143, lng: -74.006 }
+    - {
+        city: "Seattle",
+        country: "United States",
+        lat: 47.6062,
+        lng: -122.3321,
+      }
+    - { city: "London", country: "United Kingdom", lat: 51.5085, lng: -0.1257 }
+    - { city: "Paris", country: "France", lat: 48.8534, lng: 2.3488 }
+    - { city: "Berlin", country: "Germany", lat: 52.5244, lng: 13.4105 }
+    - { city: "Amsterdam", country: "Netherlands", lat: 52.374, lng: 4.8897 }
+
+- name: "Build Club"
+  type: "community"
+  tagline: "AI learning community with online courses and volunteer-led city groups"
+  url: "https://buildclub.ai/"
+  access: "open"
+  cost: "free"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+    - { city: "Singapore", country: "Singapore", lat: 1.3667, lng: 103.8 }
+    - { city: "Melbourne", country: "Australia", lat: -37.814, lng: 144.9633 }
+    - { city: "Brisbane", country: "Australia", lat: -27.4679, lng: 153.0281 }
+    - { city: "Perth", country: "Australia", lat: -31.9522, lng: 115.8614 }
+    - { city: "Adelaide", country: "Australia", lat: -34.9287, lng: 138.5986 }
+    - { city: "Canberra", country: "Australia", lat: -35.2835, lng: 149.1281 }
+    - { city: "Gold Coast", country: "Australia", lat: -28.0003, lng: 153.4309 }
+    - { city: "Jakarta", country: "Indonesia", lat: -6.2146, lng: 106.8451 }
+
+- name: "Builders NYC"
+  type: "community"
+  tagline: "Brooklyn group running hack nights, demo days and buildathons"
+  url: "https://luma.com/builders-nyc"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "New York",
+        country: "United States",
+        area: "Brooklyn",
+        lat: 40.6782,
+        lng: -73.9442,
+      }
+
+- name: "Cambridge University Entrepreneurs"
+  type: "community"
+  tagline: "Student-run entrepreneurship society at the University of Cambridge"
+  url: "https://ie.cam.ac.uk/support_article/cambridge-university-entrepreneurs-cue/"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Cambridge", country: "United Kingdom", lat: 52.2, lng: 0.1167 }
+
+- name: "Cerebral Valley"
+  type: "community"
+  tagline: "AI community, events listing and organiser of hackathons with AI labs"
+  url: "https://cerebralvalley.ai/"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+    - { city: "New York", country: "United States", lat: 40.7143, lng: -74.006 }
+    - { city: "Boston", country: "United States", lat: 42.3584, lng: -71.0598 }
+    - {
+        city: "Seattle",
+        country: "United States",
+        lat: 47.6062,
+        lng: -122.3321,
+      }
+    - { city: "London", country: "United Kingdom", lat: 51.5085, lng: -0.1257 }
+    - { city: "Paris", country: "France", lat: 48.8534, lng: 2.3488 }
+
+- name: "ColorStack"
+  type: "community"
+  tagline: "US community supporting Black and Latinx computer science students"
+  url: "https://www.colorstack.org/"
+  remote: true
+  focus: ["students"]
+  checked: "2026-12-25"
+
+- name: "Crafter Station"
+  type: "community"
+  tagline: "Open source builder community in Peru with hackathons and meetups"
+  url: "https://crafter.run/en"
+  access: "open"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Lima", country: "Peru", lat: -12.0432, lng: -77.0282 }
+
+- name: "Deep Learning Indaba"
+  type: "community"
+  tagline: "African machine learning community with an annual gathering and local events"
+  url: "https://deeplearningindaba.com/"
+  remote: true
+  focus: ["ai"]
+  checked: "2026-12-25"
+
+- name: "Dubai AI Hub"
+  type: "community"
+  tagline: "AI engineering community in Dubai with hands-on labs and paper talks"
+  url: "https://luma.com/dubai-ai-hub"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Dubai",
+        country: "United Arab Emirates",
+        lat: 25.0772,
+        lng: 55.3093,
+      }
+
+- name: "EleutherAI"
+  type: "community"
+  tagline: "Non-profit AI research lab with an open community of volunteers"
+  url: "https://eleuther.ai/"
+  access: "open"
+  remote: true
+  focus: ["ai"]
+  checked: "2026-12-25"
+
+- name: "Encode Club"
+  type: "community"
+  tagline: "AI and Web3 education community with a hub and events programme in Shoreditch"
+  url: "https://www.encodeclub.com/"
+  access: "apply"
+  cost: "free"
+  costNote: "Encode Hub membership is free, subject to approval"
+  focus: ["ai", "crypto"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "London",
+        country: "United Kingdom",
+        area: "Shoreditch",
+        lat: 51.5276,
+        lng: -0.0838,
+      }
+
+- name: "ETH Entrepreneur Club"
+  type: "community"
+  tagline: "Student startup society in Zurich with talks, pitches and an accelerator"
+  url: "https://www.entrepreneur-club.org/"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Zurich", country: "Switzerland", lat: 47.3667, lng: 8.55 }
+
+- name: "European Defense Tech Hub"
+  type: "community"
+  tagline: "European network running defence technology hackathons and meetups"
+  url: "https://eurodefense.tech/"
+  focus: ["robotics"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Brussels", country: "Belgium", lat: 50.8505, lng: 4.3488 }
+    - { city: "Alameda", country: "United States", lat: 37.771, lng: -122.2609 }
+    - {
+        city: "San Diego",
+        country: "United States",
+        lat: 32.7157,
+        lng: -117.1647,
+      }
+
+- name: "FOSS United"
+  type: "community"
+  tagline: "Indian open source foundation with city meetups, student clubs and grants"
+  url: "https://fossunited.org/"
+  access: "open"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Bangalore", country: "India", lat: 12.9719, lng: 77.5937 }
+    - { city: "Chennai", country: "India", lat: 13.0878, lng: 80.2785 }
+    - { city: "Delhi", country: "India", lat: 28.6519, lng: 77.2315 }
+    - { city: "Mangaluru", country: "India", lat: 12.8465, lng: 74.8406 }
+    - { city: "Lucknow", country: "India", lat: 26.8393, lng: 80.9231 }
+
+- name: "Fractal NYC"
+  type: "community"
+  tagline: "Brooklyn community of friends who live, learn and build nearby, with a tech campus"
+  url: "https://fractalnyc.com/"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "New York",
+        country: "United States",
+        area: "Williamsburg, Brooklyn",
+        lat: 40.7081,
+        lng: -73.9571,
+      }
+
+- name: "g0v"
+  type: "community"
+  tagline: "Open civic tech community in Taiwan with regular one-day hackathons"
+  url: "https://g0v.tw/intl/en/"
+  access: "open"
+  checked: "2026-12-25"
+  locations:
+    - { city: "Taipei", country: "Taiwan", lat: 25.0531, lng: 121.5264 }
+
+- name: "Garage48"
+  type: "community"
+  tagline: "Estonian organiser of 48-hour hackathons around the world"
+  url: "https://garage48.org/"
+  checked: "2026-12-25"
+  locations:
+    - { city: "Tallinn", country: "Estonia", lat: 59.437, lng: 24.7535 }
+
+- name: "Hack Club"
+  type: "community"
+  tagline: "Non-profit network of teenage makers with school clubs, grants and hackathons"
+  url: "https://hackclub.com/"
+  access: "open"
+  cost: "free"
+  costNote: "For ages 13 to 18"
+  remote: true
+  focus: ["students"]
+  checked: "2026-12-25"
+
+- name: "Hardware Meetup"
+  type: "community"
+  tagline: "Monthly meetups for people who design and build hardware"
+  url: "https://www.hardwaremeetup.com/"
+  focus: ["hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+    - { city: "New York", country: "United States", lat: 40.7143, lng: -74.006 }
+    - { city: "Boston", country: "United States", lat: 42.3584, lng: -71.0598 }
+    - {
+        city: "Los Angeles",
+        country: "United States",
+        lat: 34.0522,
+        lng: -118.2437,
+      }
+    - {
+        city: "San Jose",
+        country: "United States",
+        lat: 37.3394,
+        lng: -121.895,
+      }
+    - { city: "London", country: "United Kingdom", lat: 51.5085, lng: -0.1257 }
+    - { city: "Paris", country: "France", lat: 48.8534, lng: 2.3488 }
+    - { city: "Berlin", country: "Germany", lat: 52.5244, lng: 13.4105 }
+    - { city: "Sydney", country: "Australia", lat: -33.8678, lng: 151.2073 }
+    - { city: "Bologna", country: "Italy", lat: 44.4938, lng: 11.3387 }
+    - {
+        city: "Charlotte",
+        country: "United States",
+        lat: 35.2271,
+        lng: -80.8431,
+      }
+    - { city: "Chicago", country: "United States", lat: 41.85, lng: -87.65 }
+
+- name: "HomeBrew Robotics Club"
+  type: "community"
+  tagline: "Bay Area hobby robotics club with monthly hybrid meetings and member demos"
+  url: "https://hbrobotics.org/"
+  focus: ["robotics", "hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Sunnyvale",
+        country: "United States",
+        lat: 37.3688,
+        lng: -122.0363,
+      }
+
+- name: "Imperial Entrepreneurs"
+  type: "community"
+  tagline: "Founder community for Imperial College London students and alumni"
+  url: "https://www.imperialentrepreneurs.com/"
+  access: "apply"
+  cost: "free"
+  costNote: "Imperial students and verified alumni"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "London",
+        country: "United Kingdom",
+        area: "South Kensington",
+        lat: 51.4988,
+        lng: -0.1749,
+      }
+
+- name: "Indie Hackers"
+  type: "community"
+  tagline: "Forum and stories for founders of small, self-funded online businesses"
+  url: "https://www.indiehackers.com/"
+  access: "open"
+  remote: true
+  unconfirmed: true
+  checked: "2026-12-25"
+
+- name: "Interintellect"
+  type: "community"
+  tagline: "Hosted salons on ideas, online and in person, with an optional membership"
+  url: "https://interintellect.com/"
+  access: "open"
+  remote: true
+  unconfirmed: true
+  checked: "2026-12-25"
+
+- name: "Kernel"
+  type: "community"
+  tagline: "Peer learning community for people building a better web, run in cohorts"
+  url: "https://www.kernel.community/"
+  access: "apply"
+  remote: true
+  unconfirmed: true
+  focus: ["crypto"]
+  checked: "2026-12-25"
+
+- name: "Latent Space"
+  type: "community"
+  tagline: "AI engineering publication with a Discord and a weekly paper club"
+  url: "https://www.latent.space/"
+  access: "open"
+  remote: true
+  focus: ["ai"]
+  checked: "2026-12-25"
+
+- name: "Major League Hacking"
+  type: "community"
+  tagline: "Organises the student hackathon season and runs developer programmes"
+  url: "https://www.mlh.com/"
+  access: "open"
+  remote: true
+  focus: ["students"]
+  checked: "2026-12-25"
+
+- name: "MakersLounge"
+  type: "community"
+  tagline: "Toronto builder community running meetups, workshops and hackathons"
+  url: "https://makerslounge.ca/"
+  access: "open"
+  cost: "free"
+  costNote: "Basic membership is free"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Toronto", country: "Canada", lat: 43.6533, lng: -79.3839 }
+
+- name: "Nerdearla"
+  type: "community"
+  tagline: "Free multi-day tech gatherings with talks, workshops and co-working"
+  url: "https://nerdearla.com/"
+  access: "open"
+  cost: "free"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Buenos Aires",
+        country: "Argentina",
+        lat: -34.6131,
+        lng: -58.3772,
+      }
+    - { city: "Santiago", country: "Chile", lat: -33.4569, lng: -70.6483 }
+    - { city: "Mexico City", country: "Mexico", lat: 19.4285, lng: -99.1277 }
+    - { city: "Madrid", country: "Spain", lat: 40.4165, lng: -3.7026 }
+
+- name: "Nucleate"
+  type: "community"
+  tagline: "Student-led biotech founder community with regional chapters"
+  url: "https://nucleate.org/"
+  cost: "free"
+  focus: ["bio", "students"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Boston", country: "United States", lat: 42.3584, lng: -71.0598 }
+    - { city: "New York", country: "United States", lat: 40.7143, lng: -74.006 }
+    - { city: "Chicago", country: "United States", lat: 41.85, lng: -87.65 }
+    - {
+        city: "San Diego",
+        country: "United States",
+        lat: 32.7157,
+        lng: -117.1647,
+      }
+    - {
+        city: "Los Angeles",
+        country: "United States",
+        lat: 34.0522,
+        lng: -118.2437,
+      }
+    - {
+        city: "New Haven",
+        country: "United States",
+        lat: 41.3081,
+        lng: -72.9282,
+      }
+    - {
+        city: "Philadelphia",
+        country: "United States",
+        lat: 39.9524,
+        lng: -75.1636,
+      }
+    - {
+        city: "Pittsburgh",
+        country: "United States",
+        lat: 40.4406,
+        lng: -79.9959,
+      }
+    - { city: "Atlanta", country: "United States", lat: 33.749, lng: -84.388 }
+    - {
+        city: "New Orleans",
+        country: "United States",
+        lat: 29.9547,
+        lng: -90.0751,
+      }
+    - { city: "Paris", country: "France", lat: 48.8534, lng: 2.3488 }
+
+- name: "NUS Hackers"
+  type: "community"
+  tagline: "Student group in Singapore behind Friday Hacks talks and Hack&Roll"
+  url: "https://www.nushackers.org/"
+  access: "open"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Singapore",
+        country: "Singapore",
+        area: "Kent Ridge",
+        lat: 1.2966,
+        lng: 103.7764,
+      }
+
+- name: "Open Source Community Africa"
+  type: "community"
+  tagline: "Open source community with city chapters, mostly in Nigeria"
+  url: "https://oscafrica.org/"
+  access: "open"
+  unconfirmed: true
+  checked: "2026-12-25"
+  locations:
+    - { city: "Abeokuta", country: "Nigeria", lat: 7.1557, lng: 3.3451 }
+    - { city: "Abuja", country: "Nigeria", lat: 9.0579, lng: 7.4951 }
+    - { city: "Enugu", country: "Nigeria", lat: 6.4413, lng: 7.4988 }
+    - { city: "Dar es Salaam", country: "Tanzania", lat: -6.8235, lng: 39.2695 }
+    - { city: "Cotonou", country: "Benin", lat: 6.3654, lng: 2.4183 }
+    - { city: "Eldoret", country: "Kenya", lat: 0.5204, lng: 35.2699 }
+
+- name: "Oxford Founders Society"
+  type: "community"
+  tagline: "Student society hosting founder talks at the University of Oxford"
+  url: "https://enspire.ox.ac.uk/student-societies"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Oxford", country: "United Kingdom", lat: 51.7522, lng: -1.256 }
+
+- name: "Papers We Love"
+  type: "community"
+  tagline: "Chapters that meet to read and discuss computer science papers"
+  url: "https://paperswelove.org/"
+  access: "open"
+  remote: true
+  checked: "2026-12-25"
+
+- name: "Ramen Club"
+  type: "community"
+  tagline: "Community for bootstrapped founders, with classes, demo days and a Dalston space"
+  url: "https://ramenclub.com/"
+  cost: "paid"
+  costNote: "Subscription with a 30-day money-back guarantee"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "London",
+        country: "United Kingdom",
+        area: "Dalston",
+        lat: 51.5462,
+        lng: -0.0751,
+      }
+
+- name: "Release Before Ready"
+  type: "community"
+  tagline: "Twelve-hour Saturday build sessions that end in demos"
+  url: "https://www.releasebeforeready.com/"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Buenos Aires",
+        country: "Argentina",
+        lat: -34.6131,
+        lng: -58.3772,
+      }
+
+- name: "Rewriting the Code"
+  type: "community"
+  tagline: "Network for women in tech from university through early career"
+  url: "https://rewritingthecode.org/"
+  access: "open"
+  cost: "free"
+  remote: true
+  focus: ["women", "students"]
+  checked: "2026-12-25"
+
+- name: "She Code Africa"
+  type: "community"
+  tagline: "Non-profit network for African women in technology"
+  url: "https://shecodeafrica.org/"
+  focus: ["women"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Lagos", country: "Nigeria", lat: 6.4541, lng: 3.3947 }
+
+- name: "Socratica"
+  type: "community"
+  tagline: "Weekly co-working sessions for people making personal projects, run by local nodes"
+  url: "https://www.socratica.info/"
+  access: "open"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Waterloo", country: "Canada", lat: 43.4668, lng: -80.5164 }
+    - { city: "Toronto", country: "Canada", lat: 43.6533, lng: -79.3839 }
+    - { city: "New York", country: "United States", lat: 40.7143, lng: -74.006 }
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+    - { city: "Oxford", country: "United Kingdom", lat: 51.7522, lng: -1.256 }
+    - { city: "Cambridge", country: "United Kingdom", lat: 52.2, lng: 0.1167 }
+    - { city: "Munich", country: "Germany", lat: 48.1374, lng: 11.5755 }
+    - { city: "Dublin", country: "Ireland", lat: 53.3331, lng: -6.2489 }
+    - { city: "Tokyo", country: "Japan", lat: 35.6895, lng: 139.6917 }
+    - { city: "Melbourne", country: "Australia", lat: -37.814, lng: 144.9633 }
+    - { city: "Lagos", country: "Nigeria", lat: 6.4541, lng: 3.3947 }
+    - { city: "Barcelona", country: "Spain", lat: 41.3888, lng: 2.159 }
+
+- name: "South Park Commons"
+  type: "community"
+  tagline: "Membership community for technologists working out what to build next"
+  url: "https://www.southparkcommons.com/"
+  access: "apply"
+  cost: "free"
+  costNote: "Membership takes no fee or equity; funding is separate"
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+    - { city: "New York", country: "United States", lat: 40.7143, lng: -74.006 }
+    - { city: "Bangalore", country: "India", lat: 12.9719, lng: 77.5937 }
+
+- name: "START Berlin"
+  type: "community"
+  tagline: "Student community connecting Berlin universities with startups"
+  url: "https://www.start-berlin.com/"
+  access: "apply"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Berlin", country: "Germany", lat: 52.5244, lng: 13.4105 }
+
+- name: "START Global"
+  type: "community"
+  tagline: "Student entrepreneurship network with chapters, a summit and a hackathon"
+  url: "https://www.startglobal.org/"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "St Gallen", country: "Switzerland", lat: 47.4239, lng: 9.3748 }
+    - { city: "Lausanne", country: "Switzerland", lat: 46.516, lng: 6.6328 }
+    - { city: "Barcelona", country: "Spain", lat: 41.3888, lng: 2.159 }
+    - { city: "Helsinki", country: "Finland", lat: 60.1695, lng: 24.9354 }
+    - { city: "Lisbon", country: "Portugal", lat: 38.7251, lng: -9.1498 }
+    - { city: "Vienna", country: "Austria", lat: 48.2085, lng: 16.3721 }
+    - { city: "Paris", country: "France", lat: 48.8534, lng: 2.3488 }
+    - { city: "London", country: "United Kingdom", lat: 51.5085, lng: -0.1257 }
+    - { city: "Milan", country: "Italy", lat: 45.4643, lng: 9.1895 }
+    - { city: "Warsaw", country: "Poland", lat: 52.2298, lng: 21.0118 }
+    - { city: "São Paulo", country: "Brazil", lat: -23.5475, lng: -46.6361 }
+    - { city: "Bogotá", country: "Colombia", lat: 4.6097, lng: -74.0817 }
+
+- name: "START Munich"
+  type: "community"
+  tagline: "Student-run entrepreneurship community for Munich universities"
+  url: "https://www.startmunich.de/"
+  access: "apply"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Munich", country: "Germany", lat: 48.1374, lng: 11.5755 }
+
+- name: "Stockholm AI"
+  type: "community"
+  tagline: "Volunteer-run association hosting AI meetups in Stockholm"
+  url: "https://www.stockholm.ai/"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Stockholm", country: "Sweden", lat: 59.3294, lng: 18.0687 }
+
+- name: "Sundai Club"
+  type: "community"
+  tagline: "Boston group that builds and launches AI prototypes on Sundays"
+  url: "https://www.sundai.club/"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Boston", country: "United States", lat: 42.3584, lng: -71.0598 }
+
+- name: "Superteam"
+  type: "community"
+  tagline: "Solana talent network with national chapters, bounties and co-working days"
+  url: "https://superteam.fun/"
+  focus: ["crypto"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "London", country: "United Kingdom", lat: 51.5085, lng: -0.1257 }
+    - { city: "Bangkok", country: "Thailand", lat: 13.754, lng: 100.5014 }
+
+- name: "The AI Collective"
+  type: "community"
+  tagline: "AI community with local chapters running demo nights and meetups"
+  url: "https://www.aicollective.com/"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        lat: 37.7749,
+        lng: -122.4194,
+      }
+    - { city: "New York", country: "United States", lat: 40.7143, lng: -74.006 }
+    - {
+        city: "Stamford",
+        country: "United States",
+        lat: 41.0534,
+        lng: -73.5387,
+      }
+
+- name: "Tokyo AI"
+  type: "community"
+  tagline: "Community of AI engineers, researchers and founders in Tokyo"
+  url: "https://www.tokyoai.jp/"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Tokyo", country: "Japan", lat: 35.6895, lng: 139.6917 }
+
+- name: "TUM.ai"
+  type: "community"
+  tagline: "Student AI initiative in Munich running research, hackathons and an incubator"
+  url: "https://www.tum-ai.com/"
+  access: "apply"
+  focus: ["ai", "students"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Munich", country: "Germany", lat: 48.1374, lng: 11.5755 }
+
+- name: "Unicorn Mafia"
+  type: "community"
+  tagline: "Invite-only community of 1,000+ developers and founders who win hackathons"
+  url: "https://www.unicornmafia.ai"
+  access: "invite"
+  checked: "2026-12-25"
+  locations:
+    - { city: "London", country: "United Kingdom", lat: 51.5085, lng: -0.1257 }
+
+- name: "WIP"
+  type: "community"
+  tagline: "Online group of makers who post daily to-dos and keep each other accountable"
+  url: "https://wip.co/"
+  remote: true
+  checked: "2026-12-25"
+
+- name: "Women Defining AI"
+  type: "community"
+  tagline: "Community teaching women and non-binary people to build with AI"
+  url: "https://www.womendefiningai.org/"
+  access: "open"
+  cost: "paid"
+  costNote: "Paid membership, 30-day money-back guarantee"
+  remote: true
+  focus: ["women", "ai"]
+  checked: "2026-12-25"
+
+- name: "Work on Climate"
+  type: "community"
+  tagline: "Online community for professionals moving into climate work"
+  url: "https://workonclimate.org/"
+  access: "open"
+  remote: true
+  focus: ["climate"]
+  checked: "2026-12-25"
+
+- name: "Zindi"
+  type: "community"
+  tagline: "Data science competitions and forum for AI builders"
+  url: "https://zindi.world/"
+  access: "open"
+  cost: "free"
+  remote: true
+  focus: ["ai"]
+  checked: "2026-12-25"
+
+- name: "{Tech: Europe}"
+  type: "community"
+  tagline: "Hackathon and meetup series for engineers and founders in European cities"
+  url: "https://techeurope.io/"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "London", country: "United Kingdom", lat: 51.5085, lng: -0.1257 }
+    - { city: "Paris", country: "France", lat: 48.8534, lng: 2.3488 }
+    - { city: "Berlin", country: "Germany", lat: 52.5244, lng: 13.4105 }
+    - { city: "Munich", country: "Germany", lat: 48.1374, lng: 11.5755 }
+    - { city: "Stockholm", country: "Sweden", lat: 59.3294, lng: 18.0687 }
+    - { city: "Warsaw", country: "Poland", lat: 52.2298, lng: 21.0118 }
+    - { city: "Prague", country: "Czechia", lat: 50.088, lng: 14.4208 }
+
+- name: "DurHack"
+  type: "hackathon"
+  tagline: "24-hour student hackathon run by Durham University Computing Society"
+  url: "https://durhack.com/"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Durham", country: "United Kingdom", lat: 54.7768, lng: -1.5757 }
+
+- name: "ETHGlobal"
+  type: "hackathon"
+  tagline: "Ethereum hackathon series with a large developer community"
+  url: "https://ethglobal.com/"
+  access: "apply"
+  focus: ["crypto"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Cannes", country: "France", lat: 43.5513, lng: 7.0127 }
+    - { city: "New York", country: "United States", lat: 40.7143, lng: -74.006 }
+    - { city: "Tokyo", country: "Japan", lat: 35.6895, lng: 139.6917 }
+    - { city: "Lisbon", country: "Portugal", lat: 38.7251, lng: -9.1498 }
+
+- name: "Hack the North"
+  type: "hackathon"
+  tagline: "Annual 36-hour student hackathon at the University of Waterloo"
+  url: "https://hackthenorth.com/"
+  access: "apply"
+  cost: "free"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Waterloo", country: "Canada", lat: 43.4668, lng: -80.5164 }
+
+- name: "hackaTUM"
+  type: "hackathon"
+  tagline: "Annual hackathon from the computer science department at TU Munich"
+  url: "https://hack.tum.de/"
+  access: "apply"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Garching", country: "Germany", lat: 48.249, lng: 11.651 }
+
+- name: "HackMIT"
+  type: "hackathon"
+  tagline: "Annual student hackathon at MIT"
+  url: "https://hackmit.org/"
+  access: "apply"
+  cost: "free"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Cambridge",
+        country: "United States",
+        lat: 42.3751,
+        lng: -71.1056,
+      }
+
+- name: "HackUPC"
+  type: "hackathon"
+  tagline: "Student hackathon in Barcelona, held every spring"
+  url: "https://hackupc.com/"
+  access: "apply"
+  cost: "free"
+  costNote: "Contributes to travel costs"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Barcelona", country: "Spain", lat: 41.3888, lng: 2.159 }
+
+- name: "HackYeah"
+  type: "hackathon"
+  tagline: "Annual 24-hour hackathon at the Tauron Arena in Kraków"
+  url: "https://hackyeah.pl/"
+  checked: "2026-12-25"
+  locations:
+    - { city: "Kraków", country: "Poland", lat: 50.0614, lng: 19.9366 }
+
+- name: "IC Hack"
+  type: "hackathon"
+  tagline: "Student-run hackathon at Imperial College London"
+  url: "https://ichack.org/"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "London",
+        country: "United Kingdom",
+        area: "South Kensington",
+        lat: 51.4988,
+        lng: -0.1749,
+      }
+
+- name: "Junction"
+  type: "hackathon"
+  tagline: "Annual 48-hour hackathon in the Helsinki region with 2,000 builders"
+  url: "https://www.hackjunction.com/"
+  access: "apply"
+  cost: "free"
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Espoo", country: "Finland", lat: 60.2052, lng: 24.6522 }
+
+- name: "LauzHack"
+  type: "hackathon"
+  tagline: "Student-run hackathon and workshops at EPFL"
+  url: "https://lauzhack.com/"
+  cost: "free"
+  costNote: "Travel partly reimbursed"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Lausanne",
+        country: "Switzerland",
+        area: "EPFL",
+        lat: 46.5191,
+        lng: 6.5668,
+      }
+
+- name: "TreeHacks"
+  type: "hackathon"
+  tagline: "Annual 36-hour hackathon at Stanford for students from any university"
+  url: "https://treehacks.com/"
+  access: "apply"
+  cost: "free"
+  costNote: "Food and travel covered"
+  focus: ["students"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Stanford",
+        country: "United States",
+        lat: 37.4241,
+        lng: -122.1661,
+      }
+
+- name: "Aleph (Crecimiento)"
+  type: "popup"
+  tagline: "Month-long Buenos Aires gathering for crypto and AI, with a year-round hub"
+  url: "https://crecimiento.build"
+  focus: ["crypto", "ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Buenos Aires",
+        country: "Argentina",
+        lat: -34.6037,
+        lng: -58.3816,
+      }
+
+- name: "Edge City"
+  type: "popup"
+  tagline: "Month-long pop-up villages for people in technology, science and culture"
+  url: "https://www.edgecity.live"
+  access: "apply"
+  cost: "paid"
+  liveIn: true
+  focus: ["ai", "crypto", "bio"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Paro", country: "Bhutan", lat: 27.4287, lng: 89.4164 }
+    - { city: "Hudson", country: "United States", lat: 42.2529, lng: -73.791 }
+    - {
+        city: "Mandrem",
+        country: "India",
+        area: "Goa",
+        lat: 15.659,
+        lng: 73.713,
+      }
+
+- name: "Edge Esmeralda"
+  type: "popup"
+  tagline: "Month-long summer village in Healdsburg, California"
+  url: "https://www.edgeesmeralda.com"
+  access: "apply"
+  cost: "paid"
+  focus: ["ai", "crypto", "bio"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Healdsburg",
+        country: "United States",
+        lat: 38.6105,
+        lng: -122.8692,
+      }
+
+- name: "EWOR Hacker House"
+  type: "popup"
+  tagline: "Two-week funded house in Tallinn for founders in sovereignty technology"
+  url: "https://hackerhouse.ewor.com"
+  access: "apply"
+  cost: "free"
+  costNote: "Costs covered"
+  liveIn: true
+  checked: "2026-12-25"
+  locations:
+    - { city: "Tallinn", country: "Estonia", lat: 59.437, lng: 24.7536 }
+
+- name: "Futura Camp"
+  type: "popup"
+  tagline: "Ten-day Berlin camp on crypto and AI, formerly ZuBerlin"
+  url: "https://futura.camp"
+  access: "apply"
+  focus: ["crypto", "ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Berlin",
+        country: "Germany",
+        area: "Funkhaus",
+        lat: 52.496,
+        lng: 13.499,
+      }
+
+- name: "Hacker Cottage"
+  type: "popup"
+  tagline: "Four-day live-in AI build weekend at a lakeside chalet in Quebec"
+  url: "https://www.hackercottage.com"
+  access: "apply"
+  liveIn: true
+  focus: ["ai"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Saint-Sauveur", country: "Canada", lat: 45.89, lng: -74.17 }
+
+- name: "Hacker House Goa"
+  type: "popup"
+  tagline: "Four-day beach resort hackathon for AI and crypto builders"
+  url: "https://hacker-house-goa-2026.devfolio.co"
+  access: "apply"
+  focus: ["ai", "crypto"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Goa", country: "India", lat: 15.2993, lng: 74.124 }
+
+- name: "Hacker Paradise"
+  type: "popup"
+  tagline: "Organised group trips for remote workers and freelancers"
+  url: "https://www.hackerparadise.org"
+  cost: "paid"
+  liveIn: true
+  checked: "2026-12-25"
+  locations:
+    - { city: "Hoi An", country: "Vietnam", lat: 15.8801, lng: 108.338 }
+    - { city: "Osaka", country: "Japan", lat: 34.6937, lng: 135.5023 }
+
+- name: "Hacker Residency Group"
+  type: "popup"
+  tagline: "Free month-long villa residency for ten founders in Da Nang"
+  url: "https://www.hackerresidencygroup.com"
+  access: "apply"
+  cost: "free"
+  costNote: "Villa and food covered; you pay flights; no equity"
+  liveIn: true
+  checked: "2026-12-25"
+  locations:
+    - { city: "Da Nang", country: "Vietnam", lat: 16.0544, lng: 108.2022 }
+
+- name: "Ipê Village"
+  type: "popup"
+  tagline: "Month-long builder village in Florianópolis, with shorter stays all year"
+  url: "https://www.ipe.city"
+  access: "apply"
+  liveIn: true
+  focus: ["crypto", "ai"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Florianópolis",
+        country: "Brazil",
+        area: "Jurerê Internacional",
+        lat: -27.439,
+        lng: -48.496,
+      }
+
+- name: "mtnDAO"
+  type: "popup"
+  tagline: "Month-long Solana hacker house in Salt Lake City each February"
+  url: "https://lnk.bio/mtndao"
+  focus: ["crypto"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Salt Lake City",
+        country: "United States",
+        lat: 40.7608,
+        lng: -111.891,
+      }
+
+- name: "muShanghai"
+  type: "popup"
+  tagline: "Month-long pop-up village in Shanghai for AI, bio and robotics builders"
+  url: "https://mushanghai.xyz"
+  cost: "paid"
+  costNote: "2026 month ticket $149"
+  focus: ["ai", "bio", "robotics"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Shanghai", country: "China", lat: 31.2304, lng: 121.4737 }
+
+- name: "ShanHaiWoo"
+  type: "popup"
+  tagline: "Month-long build programme across Shenzhen, Mumbai and Hong Kong"
+  url: "https://www.shanhaiwoo.com"
+  access: "apply"
+  focus: ["ai", "hardware", "crypto"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Shenzhen", country: "China", lat: 22.5431, lng: 114.0579 }
+    - { city: "Mumbai", country: "India", lat: 19.076, lng: 72.8777 }
+    - { city: "Hong Kong", country: "Hong Kong", lat: 22.3193, lng: 114.1694 }
+
+- name: "SOTI House"
+  type: "popup"
+  tagline: "One and two-week travelling houses where builders live and work together"
+  url: "https://www.soti.house"
+  access: "apply"
+  liveIn: true
+  checked: "2026-12-25"
+  locations:
+    - { city: "Shenzhen", country: "China", lat: 22.5431, lng: 114.0579 }
+
+- name: "Zanzalu"
+  type: "popup"
+  tagline: "Three-week summer village for builders in Zanzibar"
+  url: "https://zanzalu.super.site"
+  access: "open"
+  cost: "paid"
+  costNote: "2026 tickets: $300, or $150 for a week"
+  focus: ["crypto"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Fumba",
+        country: "Tanzania",
+        area: "Fumba Town",
+        lat: -6.317,
+        lng: 39.283,
+      }
+
+- name: "ZuAfrique"
+  type: "popup"
+  tagline: "Twenty-one-day residency for African builders on the Kenyan coast"
+  url: "https://zuafrique.com"
+  access: "apply"
+  costNote: "Sponsor-funded"
+  liveIn: true
+  focus: ["crypto"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Kilifi", country: "Kenya", lat: -3.6305, lng: 39.8499 }
+
+- name: "Zuitzerland"
+  type: "popup"
+  tagline: "Residency village in the Swiss Alps for technology and governance builders"
+  url: "https://ns.com/dashboard/zuitzerland"
+  unconfirmed: true
+  focus: ["crypto"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Swiss Alps", country: "Switzerland", lat: 46.8182, lng: 8.2275 }
+
+- name: "Artisan's Asylum"
+  type: "hackerspace"
+  tagline: "Large non-profit makerspace in Allston with studios and classes"
+  url: "https://www.artisansasylum.com"
+  cost: "paid"
+  focus: ["hardware", "robotics"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Boston",
+        country: "United States",
+        area: "Allston",
+        lat: 42.3596,
+        lng: -71.1395,
+      }
+
+- name: "c-base"
+  type: "hackerspace"
+  tagline: "Berlin hackerspace styled as a crashed space station"
+  url: "https://www.c-base.org"
+  focus: ["hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Berlin",
+        country: "Germany",
+        area: "Mitte",
+        lat: 52.5127,
+        lng: 13.4199,
+      }
+
+- name: "CCHS"
+  type: "hackerspace"
+  tagline: "Melbourne hackerspace with electronics and fabrication tools"
+  url: "https://www.hackmelbourne.org"
+  access: "open"
+  cost: "paid"
+  costNote: "$80 a month; casual visit $30"
+  focus: ["hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Melbourne",
+        country: "Australia",
+        area: "Hawthorn",
+        lat: -37.8244,
+        lng: 145.0317,
+      }
+
+- name: "Chaihuo Makerspace"
+  type: "hackerspace"
+  tagline: "Shenzhen makerspace for hardware prototyping and events"
+  url: "https://www.chaihuo.org"
+  focus: ["hardware", "ai"]
+  checked: "2026-12-25"
+  locations:
+    - { city: "Shenzhen", country: "China", lat: 22.5446, lng: 114.0545 }
+
+- name: "CRASH Space"
+  type: "hackerspace"
+  tagline: "Los Angeles hackerspace with mostly public events"
+  url: "https://blog.crashspace.org"
+  cost: "paid"
+  focus: ["hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Los Angeles",
+        country: "United States",
+        area: "Culver City",
+        lat: 34.0193,
+        lng: -118.4053,
+      }
+
+- name: "Dim Sum Labs"
+  type: "hackerspace"
+  tagline: "Hong Kong hackerspace with a weekly open HackJam"
+  url: "https://www.dimsumlabs.com"
+  cost: "paid"
+  costNote: "HK$700 a month, HK$300 for students"
+  focus: ["hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Hong Kong",
+        country: "Hong Kong",
+        area: "Sheung Wan",
+        lat: 22.2851,
+        lng: 114.1507,
+      }
+
+- name: "Foulab"
+  type: "hackerspace"
+  tagline: "Montreal hackerspace with free open nights twice a week"
+  url: "https://foulab.org"
+  access: "open"
+  costNote: "Open nights are free"
+  focus: ["hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Montreal",
+        country: "Canada",
+        area: "Saint-Henri",
+        lat: 45.4792,
+        lng: -73.5896,
+      }
+
+- name: "Garoa Hacker Clube"
+  type: "hackerspace"
+  tagline: "São Paulo hackerspace with free events open to anyone"
+  url: "https://garoa.net.br"
+  access: "open"
+  cost: "free"
+  costNote: "Funded by members"
+  focus: ["hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "São Paulo",
+        country: "Brazil",
+        area: "Pinheiros",
+        lat: -23.5695,
+        lng: -46.6997,
+      }
+
+- name: "Hacker Dojo"
+  type: "hackerspace"
+  tagline: "Community workspace for programmers and makers in Silicon Valley"
+  url: "https://hackerdojo.org"
+  access: "open"
+  cost: "paid"
+  costNote: "From $150 a month, $75 for students"
+  focus: ["ai", "hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Santa Clara",
+        country: "United States",
+        lat: 37.3958,
+        lng: -121.9827,
+      }
+
+- name: "HackerspaceSG"
+  type: "hackerspace"
+  tagline: "Singapore community space for tech meetups and desk use"
+  url: "https://hackerspace.sg"
+  access: "open"
+  cost: "paid"
+  costNote: "From $128 a month; day desk $16"
+  focus: ["hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Singapore",
+        country: "Singapore",
+        area: "Kampong Glam",
+        lat: 1.3038,
+        lng: 103.8615,
+      }
+
+- name: "HackLab.TO"
+  type: "hackerspace"
+  tagline: "Toronto hackerspace with weekly open nights for newcomers"
+  url: "https://hacklab.to"
+  cost: "paid"
+  costNote: "$75 a month; two member sponsors needed"
+  focus: ["hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Toronto",
+        country: "Canada",
+        area: "Stockyards",
+        lat: 43.6744,
+        lng: -79.4583,
+      }
+
+- name: "Imperial College Advanced Hackspace"
+  type: "hackerspace"
+  tagline: "Prototyping labs for Imperial students, staff and startups"
+  url: "https://imperialhackspace.com"
+  cost: "free"
+  costNote: "Free for Imperial students and staff"
+  focus: ["students", "hardware", "bio"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "London",
+        country: "United Kingdom",
+        area: "White City",
+        lat: 51.5136,
+        lng: -0.2252,
+      }
+
+- name: "London Hackspace"
+  type: "hackerspace"
+  tagline: "Member-run workshop in Park Royal with weekly public tours"
+  url: "https://london.hackspace.org.uk"
+  access: "open"
+  cost: "paid"
+  costNote: "Members choose what to pay"
+  focus: ["hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "London",
+        country: "United Kingdom",
+        area: "Park Royal",
+        lat: 51.5282,
+        lng: -0.2633,
+      }
+
+- name: "Maker's Asylum"
+  type: "hackerspace"
+  tagline: "Goa makerspace with maker residencies and hardware programmes"
+  url: "https://www.makersasylum.com"
+  cost: "paid"
+  costNote: "Day passes and memberships sold"
+  focus: ["hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Moira",
+        country: "India",
+        area: "North Goa",
+        lat: 15.6006,
+        lng: 73.8442,
+      }
+
+- name: "Makespace"
+  type: "hackerspace"
+  tagline: "Member-run community workshop in central Cambridge"
+  url: "https://web.makespace.org"
+  cost: "paid"
+  costNote: "£40 a month"
+  focus: ["hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Cambridge",
+        country: "United Kingdom",
+        lat: 52.2018,
+        lng: 0.1166,
+      }
+
+- name: "Metalab"
+  type: "hackerspace"
+  tagline: "Vienna hackerspace with public events most days"
+  url: "https://metalab.at"
+  access: "open"
+  cost: "paid"
+  costNote: "€30 a month; events mostly free"
+  focus: ["hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Vienna",
+        country: "Austria",
+        area: "Innere Stadt",
+        lat: 48.2094,
+        lng: 16.3561,
+      }
+
+- name: "Noisebridge"
+  type: "hackerspace"
+  tagline: "Donation-run hackerspace open to anyone in the Mission"
+  url: "https://www.noisebridge.net"
+  access: "open"
+  cost: "free"
+  costNote: "Runs on donations"
+  focus: ["hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "San Francisco",
+        country: "United States",
+        area: "Mission",
+        lat: 37.7624,
+        lng: -122.4187,
+      }
+
+- name: "Nottingham Hackspace"
+  type: "hackerspace"
+  tagline: "Large member-run workshop with free weekly open nights"
+  url: "https://nottinghack.org.uk"
+  access: "open"
+  cost: "paid"
+  costNote: "Open hack nights are free"
+  focus: ["hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Nottingham",
+        country: "United Kingdom",
+        area: "Sneinton",
+        lat: 52.9558,
+        lng: -1.1351,
+      }
+
+- name: "NYC Resistor"
+  type: "hackerspace"
+  tagline: "Brooklyn hacker collective with public craft nights and classes"
+  url: "https://www.nycresistor.com"
+  cost: "paid"
+  costNote: "Members pay monthly dues; craft nights are public"
+  focus: ["hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "New York",
+        country: "United States",
+        area: "Boerum Hill",
+        lat: 40.6836,
+        lng: -73.9816,
+      }
+
+- name: "Pumping Station: One"
+  type: "hackerspace"
+  tagline: "Chicago hackerspace with wood, metal and electronics shops"
+  url: "https://pumpingstationone.org"
+  access: "open"
+  cost: "paid"
+  unconfirmed: true
+  focus: ["hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Chicago",
+        country: "United States",
+        area: "Avondale",
+        lat: 41.9453,
+        lng: -87.7066,
+      }
+
+- name: "Robots & Dinosaurs"
+  type: "hackerspace"
+  tagline: "Sydney hackerspace for electronics, code and craft"
+  url: "https://robodino.org"
+  focus: ["hardware", "robotics"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Sydney",
+        country: "Australia",
+        area: "Meadowbank",
+        lat: -33.8156,
+        lng: 151.0895,
+      }
+
+- name: "TOG"
+  type: "hackerspace"
+  tagline: "Dublin hackerspace with workshops and public open evenings"
+  url: "https://www.tog.ie"
+  cost: "paid"
+  costNote: "€55 a month"
+  focus: ["hardware"]
+  checked: "2026-12-25"
+  locations:
+    - {
+        city: "Dublin",
+        country: "Ireland",
+        area: "Ballyfermot",
+        lat: 53.327,
+        lng: -6.3429,
+      }
