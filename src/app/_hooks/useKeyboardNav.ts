@@ -14,6 +14,7 @@ export const menuItems: MenuItem[] = [
   { label: "Events", href: "/e", shortcut: "E" },
   { label: "News", href: "/n", shortcut: "N" },
   { label: "Demos", href: "/d", shortcut: "D" },
+  { label: "World", href: "/w", shortcut: "W" },
   { label: "Team", href: "/t", shortcut: "T" },
 ];
 

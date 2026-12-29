@@ -78,6 +78,36 @@ A direct link to your logo works fine:
 logo_url: "https://yoursite.com/logo.svg"
 ```
 
+## World Map Submissions
+
+The [world map](https://www.unicornmafia.ai/w) reads `public/communities-data.yaml`. Add an entry and open a Pull Request:
+
+```yaml
+- name: "Station F"
+  type: "hub"
+  tagline: "Startup campus in a former railway depot"
+  url: "https://stationf.co"
+  access: "apply"
+  cost: "paid"
+  checked: "2026-12-25"
+  locations:
+    - { city: "Paris", country: "France", lat: 48.8342, lng: 2.3708 }
+```
+
+| Field       | Required | Values                                                                        |
+| ----------- | -------- | ----------------------------------------------------------------------------- |
+| `type`      | Yes      | `house`, `hub`, `programme`, `community`, `hackathon`, `popup`, `hackerspace` |
+| `checked`   | Yes      | The date you last confirmed it is running                                     |
+| `locations` | No       | One line per city. Leave out if there is no fixed place                       |
+| `access`    | No       | `open`, `apply`, `invite`                                                     |
+| `cost`      | No       | `free`, `paid`, `funded` (grant), `equity` (invests for a stake)              |
+| `costNote`  | No       | Short terms, such as `"$100k grant"`                                          |
+| `liveIn`    | No       | `true` when it includes a bed                                                 |
+| `focus`     | No       | Search words, such as `["ai", "students"]`                                    |
+
+- Hacker houses are homes. Give the neighbourhood or city centre, never the street address.
+- The build fails on an invalid entry and names the field.
+
 ## Development Process
 
 We use GitHub flow, so all code changes happen through Pull Requests:
