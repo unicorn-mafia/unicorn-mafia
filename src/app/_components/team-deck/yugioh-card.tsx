@@ -244,7 +244,7 @@ export default function YugiohCard({
                     </h3>
                     {personalIcon ? (
                       <div
-                        className={`flex-shrink-0 flex items-center justify-center ${sm ? "w-7 h-7" : "w-11 h-11"}`}
+                        className={`flex-shrink-0 items-center justify-center ${sm ? "hidden sm:flex w-7 h-7" : "flex w-11 h-11"}`}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -343,7 +343,7 @@ export default function YugiohCard({
 
                     {!hideBadge && (
                       <div
-                        className="absolute top-2 left-2 z-20"
+                        className={`absolute top-2 left-2 z-20 ${sm ? "hidden sm:block" : ""}`}
                         style={{
                           background: `linear-gradient(135deg, rgba(0,0,0,0.9) 0%, ${accentColor}08 100%)`,
                           border: `1px solid ${accentColor}40`,

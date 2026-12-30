@@ -35,7 +35,7 @@ export function SocialLinks({
           aria-label={`${name} on ${network}`}
           // The whole card opens LinkedIn on click, so stop this click reaching it.
           onClick={(e) => e.stopPropagation()}
-          className="flex h-6 w-6 items-center justify-center rounded-sm transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-1"
+          className="flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-sm transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-1"
           style={{
             color,
             background: "rgba(6,6,12,0.9)",

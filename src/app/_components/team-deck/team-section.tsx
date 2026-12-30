@@ -30,12 +30,10 @@ const theTeam: YugiohCardProps[] = [
   {
     name: "CORDELIA KNIGHT-WEBB",
     title: "Director of Operations",
-    // No portrait yet: swap in /team-deck/avatar-cordelia.png once it lands.
-    avatar: "/team-deck/um-logo-icon.png",
+    avatar: "/team-deck/avatar-cordelia.png",
     description: "",
     faction: "green",
     isFounder: false,
-    pixelArt: true,
     linkedinUrl: "https://www.linkedin.com/in/cordelia-knight-webb-25745a252/",
   },
   {
@@ -241,7 +239,7 @@ function Deck({
       : "w-[calc(50%-0.5rem)] sm:w-[158px]";
 
   return (
-    <section className="py-8 px-6 md:px-12 lg:px-20 border-b border-neutral-200 last:border-b-0">
+    <section className="py-8 px-3 sm:px-6 md:px-12 lg:px-20 border-b border-neutral-200 last:border-b-0">
       <div className="max-w-6xl mx-auto mb-6 flex items-end justify-between gap-4">
         <div
           className="border border-neutral-300 bg-neutral-50 p-4 inline-block"
