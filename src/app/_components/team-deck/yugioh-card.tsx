@@ -388,11 +388,11 @@ export default function YugiohCard({
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
                           transition={{ duration: 0.3 }}
-                          className={`absolute inset-0 flex items-center justify-center ${sm ? "p-2" : "p-4"} ${linkedinUrl || xUrl ? "pb-8" : ""} z-20 overflow-y-auto`}
+                          className={`absolute inset-0 flex justify-center ${sm ? "p-2" : "p-4"} ${linkedinUrl || xUrl ? "pb-8" : ""} z-20 overflow-y-auto`}
                           style={{ background: "rgba(0,0,0,0.88)" }}
                         >
                           <p
-                            className={`font-mono ${sm ? "text-[9px] leading-snug" : "text-[11px] sm:text-[12px] leading-relaxed"} text-left text-white/95`}
+                            className={`my-auto font-mono ${sm ? "text-[9px] leading-snug" : "text-[11px] sm:text-[12px] leading-relaxed"} text-left text-white/95`}
                           >
                             {description}
                           </p>
